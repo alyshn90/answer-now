@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Sonucu</title>
+<style>
+:root{--bg:#f8fafc;--fg:#0f172a;--card:#fff;--line:#e2e8f0;--acc:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--card:#111c33;--line:#243049;--acc:#60a5fa}}
+body{margin:0;font:16px system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
+main{max-width:640px;margin:auto}h1{font-size:22px;margin:0 0 4px}small{opacity:.7}
+.big{font-size:56px;font-weight:900;margin:8px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.row:first-child{border:0}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{padding:12px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+@media print{.btns{display:none}}
+</style></head><body><main id="app"><p>Yükleniyor…</p></main>
+<script>
+(async()=>{
+const app=document.getElementById('app');
+try{
+  const b=location.hash.replace(/^#d=/,'').replace(/-/g,'+').replace(/_/g,'/');
+  const bin=Uint8Array.from(atob(b+'='.repeat((4-b.length%4)%4)),c=>c.charCodeAt(0));
+  const txt=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  const d=JSON.parse(txt), when=new Date(d.t).toLocaleString('tr-TR');
+  const rows=d.st.map(([n,c,w,t,tot])=>({n,c,w,t,tot,p:tot?Math.round(c/tot*100):0})).sort((a,b)=>b.p-a.p||b.c-a.c||a.n.localeCompare(b.n,'tr'));
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  app.innerHTML=`<h1>Quiz Sonucu</h1><small>${when}</small><div class="big">${d.s} / ${d.n}</div>
+  <div class="btns"><button id="png">PNG</button><button id="pdf">PDF</button><button id="json">JSON</button></div>
+  ${rows.length?`<div class="card"><b>Öğrenci sıralaması</b>${rows.map((r,i)=>`<div class="row"><span>${i+1}. ${esc(r.n)}</span><span>${r.c}D ${r.w}Y ${r.t}S · %${r.p}</span></div>`).join('')}</div>`:''}`;
+  const save=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+  const stamp='quiz-sonuc-'+new Date(d.t).toISOString().slice(0,16).replace(/[:T]/g,'-');
+  document.getElementById('json').onclick=()=>save(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),stamp+'.json');
+  document.getElementById('pdf').onclick=()=>window.print();
+  document.getElementById('png').onclick=()=>{
+    const W=900,H=200+rows.length*56+40,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#2563eb';x.fillRect(0,0,W,90);x.fillStyle='#fff';x.font='bold 30px system-ui';x.fillText('Quiz Sonucu',30,55);
+    x.font='16px system-ui';x.textAlign='right';x.fillText(when,W-30,55);x.textAlign='left';
+    x.fillStyle='#0f172a';x.font='bold 56px system-ui';x.fillText(d.s+' / '+d.n,30,160);
+    rows.forEach((r,i)=>{const y=200+i*56;x.fillStyle=i%2?'#fff':'#f8fafc';x.fillRect(20,y,W-40,52);x.fillStyle='#0f172a';x.font='bold 18px system-ui';x.fillText((i+1)+'. '+r.n,34,y+32);x.font='16px system-ui';x.textAlign='right';x.fillText(`${r.c}D ${r.w}Y ${r.t}S · %${r.p}`,W-34,y+32);x.textAlign='left';});
+    c.toBlob(bl=>save(bl,stamp+'.png'));
+  };
+}catch(e){app.innerHTML='<h1>Sonuç okunamadı</h1><p>QR\'ı yeniden okutun. ('+e.message+')</p>'}
+})();
+</script></body></html>
