@@ -18,3 +18,7 @@ Depo → Settings → Pages → Branch: `main` / root. QR ile telefona gönderme
 ## Kullanım notları
 - Bonus Soru: hedeften fazla soru (JSON'daki fazlalık) bonus havuzudur. Düğme sıradaki soruyu aynı öğrenci için bonusla değiştirir, süre baştan başlar, toplam soru ve istatistikler değişmez.
 - Duraklat: her şeyi (süre, tanıtım, sonraki-soru sayacı) durdurur. "Ana sayfa" ilerlemeyi kaydeder; ana ekrandan "Kaldığı yerden devam et".
+
+## Tahtaya kurulum (PWA)
+Chrome/Edge ile adresi açın → adres çubuğundaki **Yükle (⊕)** simgesi ya da menü → "Answer Now'ı yükle". Uygulama kendi penceresinde, tam ekran ve internetsiz açılır; quiz sürerken ekran kapanmaz.
+Dosyaları güncelledikten sonra `sw.js` içindeki `answer-now-v1` numarasını artırın (v2, v3…), tahtalar yeni sürümü alır.

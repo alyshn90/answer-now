@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Doğru–Yanlış Quiz — Sınıf Sürümü</title>
+<title>Answer Now – Sınıf Quiz</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
   :root{
     --body-bg1:#1e3a8a; --body-bg2:#0f172a; --body-bg3:#020617;
@@ -747,13 +753,80 @@
     .student-rank-card{ grid-template-columns: auto 1fr auto; gap:.5vw; }
     .student-rank-card .mini-stat{ display:none; }
   }
+
+  /* ===== Sade ana ekran + sonuç ekranı (piksel tabanlı, yakınlaştırma gerektirmez) ===== */
+  body.setup-mode{ padding:0; align-items:stretch; overflow:auto; }
+  body.setup-mode .stage{ width:100vw; height:100vh; aspect-ratio:auto; border-radius:0; padding:12px 24px 0; }
+  body.setup-mode .brand{ font-size:14px; }
+  #setupScreen{ max-width:1040px; width:100%; margin:0 auto; gap:12px; padding:0 4px; }
+  #setupScreen *{ font-size:14px; }
+  #setupScreen .dash-header{ align-items:center; }
+  #setupScreen .dash-header h1{ font-size:26px; }
+  #setupScreen .dash-header p, #setupScreen small{ font-size:13px; }
+  #setupScreen .dash-tabs{ gap:6px; }
+  #setupScreen .dash-tab{ font-size:15px; padding:10px 18px; }
+  #setupScreen .dash-tab-body{ padding:0; }
+  #setupScreen .tab-panel{ gap:12px; }
+  #setupScreen .dash-section{ padding:14px 16px; gap:10px; border-radius:12px; }
+  #setupScreen .sec-title{ font-size:16px; gap:8px; }
+  #setupScreen .btn{ font-size:14px; padding:9px 14px; }
+  #setupScreen .btn-big{ font-size:17px; padding:12px 30px; }
+  #setupScreen .dash-textarea{ min-height:150px; font-size:13px; }
+  #setupScreen .dash-textarea.prompt{ min-height:120px; }
+  #setupScreen .dash-actions{ position:sticky; bottom:0; z-index:6; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 0; margin-top:auto; background:linear-gradient(to bottom, transparent, var(--stage-bg1) 35%); }
+  #setupScreen .dash-actions .dash-stats{ display:flex; gap:8px; flex-wrap:wrap; }
+  #setupScreen .stat-card{ flex-direction:row; align-items:baseline; gap:6px; min-width:0; padding:6px 12px; }
+  #setupScreen .stat-card .s-label{ font-size:12px; }
+  #setupScreen .stat-card .s-value{ font-size:15px; }
+  #setupScreen .topic-hint{ color:var(--dash-text-dim); }
+  .set-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; align-items:start; }
+  .set-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:4px 0; }
+  .set-row input[type=number]{ width:84px; padding:6px 8px; border-radius:8px; border:1px solid var(--dash-input-border); background:var(--dash-input-bg); color:var(--dash-input-text); }
+  .set-row input[type=checkbox]{ width:20px; height:20px; accent-color:var(--accent); }
+  .set-row .seg{ display:flex; gap:10px; flex-wrap:wrap; }
+  .set-row .seg label{ display:flex; align-items:center; gap:4px; }
+  .row-btns{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  label.btn{ display:inline-flex; align-items:center; cursor:pointer; }
+  details.fold > summary{ cursor:pointer; font-weight:800; list-style:none; display:flex; align-items:center; gap:6px; }
+  details.fold > summary::before, details.result-section > summary::before{ content:'▸'; display:inline-block; transition:transform .15s; }
+  details[open].fold > summary::before, details[open].result-section > summary::before{ transform:rotate(90deg); }
+  details.fold > summary::-webkit-details-marker, details.result-section > summary::-webkit-details-marker{ display:none; }
+  details.manual-topic-area{ padding:12px 16px; }
+  details.manual-topic-area[open] > summary{ margin-bottom:8px; }
+
+  body.setup-mode .hud .pill{ display:none; }
+  body.setup-mode .toast-container{ bottom:84px; }
+  #setupScreen .dash-header h1 .accent{ font-size:inherit; }
+  #setupScreen .grade-card .g-badge{ display:none; }
+  #setupScreen .grade-card{ padding:14px 12px; }
+  #setupScreen .grade-card .g-name{ font-size:18px; font-weight:900; }
+  #setupScreen .students-input-row, #setupScreen .manual-topic-input-row{ display:flex; gap:10px; align-items:flex-start; }
+  #setupScreen .students-input-row .btn, #setupScreen .manual-topic-input-row .btn{ aspect-ratio:auto; width:auto; height:auto; border-radius:999px; padding:9px 16px; white-space:nowrap; flex:0 0 auto; align-self:flex-start; }
+  #setupScreen .students-input-row textarea, #setupScreen .manual-topic-input-row textarea{ flex:1 1 auto; min-width:0; }
+  #setupScreen .student-chips{ display:none; }
+  .result-page .result-container *{ font-size:14px; }
+  .result-page .result-container{ max-width:980px; gap:14px; }
+  .result-page .rbar{ position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 12px; border-radius:12px; background:var(--dash-panel-bg); border:1px solid var(--dash-panel-border); backdrop-filter:blur(8px); }
+  .result-page .rbtns{ display:flex; gap:8px; flex-wrap:wrap; }
+  .result-page .btn{ padding:9px 14px; }
+  .result-page .result-summary-box{ display:grid; grid-template-columns:auto 1fr; gap:4px 28px; text-align:left; align-items:center; padding:18px 26px; }
+  .result-page .result-summary-box h2{ grid-column:1/-1; font-size:20px; }
+  .result-page .result-summary-box .bigscore{ font-size:64px; grid-row:2/5; }
+  .result-page .result-summary-box .stat, .result-page .result-summary-box .badges, .result-page .result-summary-box .message{ grid-column:2; }
+  .result-page .result-summary-box .badges{ justify-content:flex-start; }
+  .result-page .result-summary-box .stat{ font-size:15px; }
+  .result-page .result-summary-box .message{ font-size:16px; }
+  .result-page .result-section{ padding:14px 16px; }
+  .result-page .result-section-title{ font-size:17px; cursor:default; }
+  .result-page details.result-section > summary{ cursor:pointer; list-style:none; }
+  @media (max-width: 700px){ .result-page .result-summary-box{ grid-template-columns:1fr; text-align:center; } .result-page .result-summary-box .bigscore{ grid-row:auto; } .result-page .result-summary-box .stat, .result-page .result-summary-box .badges, .result-page .result-summary-box .message{ grid-column:1; } .result-page .result-summary-box .badges{ justify-content:center; } }
 </style>
 </head>
 <body>
 <div class="stage" id="stage">
   <canvas id="confettiCanvas"></canvas>
   <div class="topbar">
-    <div class="brand"><span class="dot"></span>DOĞRU–YANLIŞ QUIZ</div>
+    <div class="brand"><span class="dot"></span>ANSWER NOW</div>
     <div class="hud">
       <div class="pill" id="hudQuestion"><span class="label">Soru</span> <span id="questionCounter">0 / 0</span></div>
       <div class="pill student-pill" id="hudStudent">👤 <span id="studentName">—</span></div>
@@ -769,141 +842,70 @@
     <div id="setupScreen" class="dash-full">
       <div class="dash-header">
         <div class="dash-title-block">
-          <h1>Quiz <span class="accent">Dashboard</span></h1>
-          <p>⚡ Sınıf seç → Konu seç → Prompt kopyala → JSON yapıştır → Başlat</p>
+          <h1>Answer <span class="accent">Now</span></h1>
+          <p>Konu seç → soruları hazırla → sınıfı seç → başlat</p>
         </div>
-        <div class="dash-stats">
-          <div class="stat-card"><span class="s-label">Konu</span><span class="s-value" id="statTopicCount">0</span></div>
-          <div class="stat-card"><span class="s-label">Soru</span><span class="s-value" id="statQuestionCount">0</span></div>
-          <div class="stat-card"><span class="s-label">Öğrenci</span><span class="s-value" id="statStudentCount">0</span></div>
-          <div class="stat-card"><span class="s-label">Süre</span><span class="s-value" id="statTimePerQ">20s</span></div>
-        </div>
+        <div class="dash-section hidden" id="resumeBox" style="display:flex;gap:.8vw;align-items:center;flex-wrap:wrap"><button class="btn" id="btnResumeSession">▶ Kaldığı yerden devam et</button><small id="resumeInfo" style="margin:0"></small><button class="btn ghost" id="btnDropSession">🗑️ Kaydı sil</button></div>
       </div>
 
       <div class="dash-tabs">
-        <button class="dash-tab active" data-tab="topic">📚 Konu <span class="tab-count" id="tabTopicCount">0</span></button>
+        <button class="dash-tab active" data-tab="topic">📚 1 · Konu <span class="tab-count" id="tabTopicCount">0</span></button>
+        <button class="dash-tab" data-tab="questions">📄 2 · Sorular <span class="tab-count" id="tabQuestionCount">0</span></button>
+        <button class="dash-tab" data-tab="students">👥 3 · Sınıf <span class="tab-count" id="tabStudentCount">0</span></button>
         <button class="dash-tab" data-tab="settings">⚙️ Ayarlar</button>
-        <button class="dash-tab" data-tab="prompt">🤖 AI Prompt</button>
-        <button class="dash-tab" data-tab="questions">📄 Sorular <span class="tab-count" id="tabQuestionCount">0</span></button>
-        <button class="dash-tab" data-tab="students">👥 Öğrenci <span class="tab-count" id="tabStudentCount">0</span></button>
       </div>
 
       <div class="dash-tab-body">
         <div id="tab-topic" class="tab-panel">
-          <div class="topic-help">
-            <span class="icon">💡</span>
-            <div>
-              <b>Fen Bilimleri:</b> Sınıf kartına tıkla → ünite/bölüm seç.
-              <b>Diğer dersler:</b> Aşağıdaki "Manuel Konu Ekle" alanına yaz.
-            </div>
-          </div>
+          <small class="topic-hint">Fen Bilimleri: sınıf kartına tıklayıp ünite/bölüm seçin. Diğer dersler için aşağıdaki "Manuel konu" bölümünü açın.</small>
           <div class="grade-selector" id="gradeSelector"></div>
           <div class="topic-detail" id="topicDetail"></div>
-          <div class="manual-topic-area">
-            <div class="mt-title">✏️ Manuel Konu Ekle <span style="color:var(--dash-text-dim); font-weight:600; font-size:.85em;">(Fen dışı dersler için)</span></div>
+          <details class="manual-topic-area fold"><summary class="mt-title">✏️ Manuel Konu Ekle <span style="color:var(--dash-text-dim); font-weight:600; font-size:.85em;">(Fen dışı dersler için)</span></summary>
             <small>Her satıra bir konu yazın (örn. <code>Matematik - Kesirler</code>). AI prompt'a aynen eklenir. Enter'a basarak da ekleyebilirsiniz.</small>
             <div class="manual-topic-input-row">
               <textarea id="manualTopicInput" class="dash-textarea plain" placeholder="Matematik - Kesirler&#10;Türkçe - Şiir Bilgisi&#10;Sosyal - Coğrafya"></textarea>
               <button class="btn" id="btnAddManualTopics">➕ Konuları Ekle</button>
             </div>
             <div class="manual-topic-chips" id="manualTopicChips"></div>
-          </div>
+          </details>
         </div>
 
-        <div id="tab-settings" class="tab-panel hidden">
-          <div class="dash-section">
-            <div class="sec-title"><span class="num">1</span> Soru Sayısı</div>
-            <small>AI prompt'a eklenecek hedef soru sayısı.</small>
-            <div class="settings-row">
-              <label>Hedef soru sayısı:
-                <input type="number" id="questionCountInput" min="1" max="100" value="10">
-              </label>
-            </div>
+        <div id="tab-settings" class="tab-panel hidden"><div class="set-grid">
+          <div class="dash-section"><div class="sec-title">⏱️ Quiz</div>
+            <label class="set-row">Hedef soru sayısı <input type="number" id="questionCountInput" min="1" max="100" value="10"></label>
+            <label class="set-row">Soru süresi (sn) <input type="number" id="timePerQuestion" min="5" max="300" value="20"></label>
+            <label class="set-row">Öğrenci tanıtımı (sn, 0 = kapalı) <input type="number" id="studentIntroSec" min="0" max="10" value="3"></label>
           </div>
-          <div class="dash-section">
-            <div class="sec-title"><span class="num">2</span> Süre</div>
-            <div class="settings-row">
-              <label>Soru başına süre (sn):
-                <input type="number" id="timePerQuestion" min="5" max="300" value="20">
-              </label>
-            </div>
+          <div class="dash-section"><div class="sec-title">🎛️ Davranış</div>
+            <label class="set-row">Soruları karıştır <input type="checkbox" id="shuffleQuestions"></label>
+            <label class="set-row">Atlama hakkı <input type="checkbox" id="allowSkip" checked></label>
+            <label class="set-row">Önceki soruya dönüş <input type="checkbox" id="allowPrev" checked></label>
+            <label class="set-row">Bonus havuzu (hedeften fazla sorular) <input type="checkbox" id="useBonusPool" checked></label>
           </div>
-          <div class="dash-section">
-            <div class="sec-title"><span class="num">3</span> Zorluk</div>
-            <div class="settings-row">
-              <label><input type="radio" name="difficulty" value="kolay"> Kolay</label>
-              <label><input type="radio" name="difficulty" value="orta" checked> Orta</label>
-              <label><input type="radio" name="difficulty" value="zor"> Zor</label>
-              <label><input type="radio" name="difficulty" value="karisik"> Karışık</label>
-            </div>
+          <div class="dash-section"><div class="sec-title">🤖 AI Prompt</div>
+            <div class="set-row">Zorluk <span class="seg"><label><input type="radio" name="difficulty" value="kolay"> Kolay</label><label><input type="radio" name="difficulty" value="orta" checked> Orta</label><label><input type="radio" name="difficulty" value="zor"> Zor</label><label><input type="radio" name="difficulty" value="karisik"> Karışık</label></span></div>
+            <label class="set-row">Her soruya açıklama eklensin <input type="checkbox" id="includeExplanation" checked></label>
           </div>
-          <div class="dash-section">
-            <div class="sec-title"><span class="num">4</span> Açıklama</div>
-            <div class="settings-row">
-              <label><input type="checkbox" id="includeExplanation" checked> AI her soruya kısa açıklama eklesin</label>
-            </div>
-          </div>
-          <div class="dash-section">
-            <div class="sec-title"><span class="num">5</span> Quiz Davranışı</div>
-            <div class="settings-row">
-              <label><input type="checkbox" id="shuffleQuestions"> Soruları karıştır</label>
-              <label><input type="checkbox" id="allowSkip" checked> Atlama hakkı</label>
-              <label><input type="checkbox" id="allowPrev" checked> Önceki soruya dönüş</label>
-            </div>
-          </div>
-          <div class="dash-section">
-            <div class="sec-title"><span class="num">6</span> Bonus Soru Sistemi</div>
-            <small>Öğretmen atlaması durumunda eşit dağılım için yedek soru havuzu. JSON'da fazladan soru varsa (hedef sayıdan fazla) bonus olarak kullanılır.</small>
-            <div class="settings-row">
-              <label><input type="checkbox" id="useBonusPool" checked> Bonus soru havuzu kullan (eşit dağılım için)</label>
-            </div>
-          </div>
-          <div class="dash-section">
-            <div class="sec-title"><span class="num">7</span> Öğrenci Tanıtım Süresi</div>
-            <div class="settings-row">
-              <label>Her sorudan önce öğrenci tanıtımı:
-                <input type="number" id="studentIntroSec" min="0" max="10" value="3">
-                saniye
-              </label>
-            </div>
-          </div>
-        </div>
+        </div></div>
 
-        <div id="tab-prompt" class="tab-panel hidden">
-          <div class="dash-section">
-            <div class="sec-title"><span class="num">🤖</span> AI Prompt</div>
-            <small>Bu prompt'u ChatGPT/Claude/Gemini'ye yapıştırın. AI JSON üretir. Sonra "📄 Sorular" sekmesine yapıştırın.</small>
-            <textarea id="aiPrompt" class="dash-textarea prompt" readonly></textarea>
-            <div style="display:flex; gap:.6vw; flex-wrap:wrap; margin-top:.3vw;">
-              <button class="btn" id="btnCopyPrompt">📋 Prompt'u Kopyala</button>
-              <button class="btn ghost" id="btnDownloadPrompt">📥 İndir</button>
-              <button class="btn ghost" id="btnRefreshPrompt">🔄 Yenile</button>
-            </div>
-          </div>
-        </div>
-
+        <div id="tab-prompt" class="tab-panel hidden"></div>
         <div id="tab-questions" class="tab-panel hidden">
-          <div class="dash-grid-2">
-            <div class="dash-section">
-              <div class="sec-title"><span class="num">1</span> JSON Dosyası Yükle</div>
-              <small>Biçim: <code>[{"question":"...","answer":true}]</code></small>
-              <div class="file-row"><input type="file" id="fileInput" accept=".json,application/json"></div>
-              <div class="template-actions">
-                <button class="btn ghost" id="btnCopyTemplate">📋 Şablonu Kopyala</button>
-                <button class="btn ghost" id="btnDownloadTemplate">📥 Şablonu İndir</button>
-              </div>
-            </div>
-            <div class="dash-section">
-              <div class="sec-title"><span class="num">2</span> Kopyala–Yapıştır</div>
-              <small>JSON içeriğini buraya yapıştırın. Markdown kod bloğu (<code>```json</code>) otomatik temizlenir.</small>
-              <textarea id="jsonText" class="dash-textarea" placeholder='[{"question":"...","answer":true}]'></textarea>
-            </div>
-          </div>
+          <details class="fold dash-section" open>
+            <summary>🤖 Yapay zekâya soru ürettir <small>— prompt, Konu sekmesindeki seçimlerinizden hazırlanır</small></summary>
+            <textarea id="aiPrompt" class="dash-textarea prompt" readonly></textarea>
+            <div class="row-btns"><button class="btn" id="btnCopyPrompt">📋 Prompt'u Kopyala</button><button class="btn ghost" id="btnDownloadPrompt">📥 İndir</button><button class="btn ghost" id="btnRefreshPrompt">🔄 Yenile</button></div>
+          </details>
           <div class="dash-section">
-            <div style="display:flex; gap:.8vw; flex-wrap:wrap; align-items:center;">
-              <button class="btn ghost" id="btnLoadExample">📚 Örnek Soruları Yükle</button>
-              <small style="margin:0;">Test için hazır 8 soru.</small>
+            <div class="sec-title">📄 Sorular <small>— yapay zekânın ürettiği JSON'u yapıştırın (``` işaretleri otomatik temizlenir)</small></div>
+            <textarea id="jsonText" class="dash-textarea" placeholder='[{"question":"...","answer":true}]'></textarea>
+            <div class="row-btns">
+              <button class="btn" id="btnSaveQuestions">💾 Soruları İndir (.json)</button>
+              <label class="btn ghost">📂 Dosyadan Yükle<input type="file" id="fileInput" accept=".json,application/json" hidden></label>
+              <button class="btn ghost" id="btnLoadExample">📚 Örnek Sorular</button>
+              <button class="btn ghost" id="btnCopyTemplate">📋 Şablon</button>
+              <button class="btn ghost" id="btnDownloadTemplate">📥 Şablon İndir</button>
             </div>
+            <small>💡 5-A için hazırladığınız soruları indirin; 5-B'de "Dosyadan Yükle" ile açıp aynen kullanın.</small>
           </div>
         </div>
 
@@ -934,9 +936,14 @@
         </div>
       </div>
 
-      <div class="dash-section hidden" id="resumeBox" style="display:flex;gap:.8vw;align-items:center;flex-wrap:wrap"><button class="btn" id="btnResumeSession">▶ Kaldığı yerden devam et</button><small id="resumeInfo" style="margin:0"></small><button class="btn ghost" id="btnDropSession">🗑️ Kaydı sil</button></div>
       <div class="error" id="setupError"></div>
       <div class="dash-actions">
+        <div class="dash-stats">
+          <div class="stat-card"><span class="s-label">Konu</span><span class="s-value" id="statTopicCount">0</span></div>
+          <div class="stat-card"><span class="s-label">Soru</span><span class="s-value" id="statQuestionCount">0</span></div>
+          <div class="stat-card"><span class="s-label">Öğrenci</span><span class="s-value" id="statStudentCount">0</span></div>
+          <div class="stat-card"><span class="s-label">Süre</span><span class="s-value" id="statTimePerQ">20s</span></div>
+        </div>
         <button class="btn btn-big" id="btnStart">🚀 Quiz'i Başlat</button>
       </div>
     </div>
@@ -987,8 +994,18 @@
 
 <div id="resultScreen" class="result-page hidden">
   <div class="result-container">
-    <div class="result-top-actions">
-      <button class="btn ghost" id="btnCloseResult">✕ Kapat</button>
+    <div class="result-top-actions rbar">
+      <div class="rbtns">
+        <button class="btn" id="btnExportPNG">📸 PNG</button>
+        <button class="btn" id="btnExportPDF">📄 PDF</button>
+        <button class="btn" id="btnQR">📱 QR ile Telefona</button>
+        <button class="btn ghost" id="btnDownloadResult">📥 JSON</button>
+      </div>
+      <div class="rbtns">
+        <button class="btn ghost" id="btnRestartSame">🔁 Tekrar</button>
+        <button class="btn ghost" id="btnNewQuiz">🆕 Yeni Quiz</button>
+        <button class="btn ghost" id="btnCloseResult">✕ Kapat</button>
+      </div>
     </div>
 
     <div class="result-summary-box">
@@ -1007,24 +1024,16 @@
       <div class="student-rank-list" id="studentRankList"></div>
     </div>
 
-    <div class="result-section">
-      <div class="result-section-title">📋 Soru Raporu</div>
+    <details class="result-section">
+      <summary class="result-section-title">📋 Soru Raporu</summary>
       <div class="question-report-list" id="questionReportList"></div>
-    </div>
+    </details>
 
-    <div class="result-section">
-      <div class="result-section-title">🔑 Cevap Anahtarı</div>
+    <details class="result-section">
+      <summary class="result-section-title">🔑 Cevap Anahtarı</summary>
       <div class="answer-key-list" id="answerKeyList"></div>
-    </div>
+    </details>
 
-    <div class="result-actions">
-      <button class="btn" id="btnExportPNG">📸 PNG İndir</button>
-      <button class="btn" id="btnExportPDF">📄 PDF İndir</button>
-      <button class="btn" id="btnQR">📱 QR ile Telefona Gönder</button>
-      <button class="btn ghost" id="btnDownloadResult">📥 JSON İndir</button>
-      <button class="btn ghost" id="btnRestartSame">🔁 Tekrar Dene</button>
-      <button class="btn ghost" id="btnNewQuiz">🆕 Yeni Quiz</button>
-    </div>
   </div>
 </div>
 
@@ -1340,6 +1349,7 @@
     btnPause.classList.toggle('hidden', !inQuiz);
     btnBonus.classList.toggle('hidden', !inQuiz);
     btnPause.textContent = '⏸ Duraklat';
+    document.body.classList.toggle('setup-mode', name === 'setup');
     if(name === 'setup') refreshResumeBox();
     pauseOverlay.classList.add('hidden');
     studentOverlay.classList.add('hidden');
@@ -1354,7 +1364,7 @@
       const name = tab.dataset.tab;
       dashTabs.forEach(t => t.classList.toggle('active', t === tab));
       Object.keys(dashTabPanels).forEach(k => dashTabPanels[k].classList.toggle('hidden', k !== name));
-      if(name === 'prompt') updatePrompt();
+      if(name === 'prompt' || name === 'questions') updatePrompt();
       playClick();
     });
   });
@@ -1882,6 +1892,17 @@
       setTimeout(() => { btnCopyTemplate.textContent = '📋 Şablonu Kopyala'; }, 1600);
     }
   });
+  document.getElementById('btnSaveQuestions').addEventListener('click', () => {
+    try{
+      const list = parseQuestions(jsonText.value.trim());
+      if(!list.length) throw new Error('soru yok');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' }));
+      a.download = `sorular-${presetClassSelect.value || 'sinif'}-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      showToast(`${list.length} soru indirildi. Başka sınıfta "Dosyadan Yükle" ile açın.`, 'success', 4500);
+    }catch(e){ showToast('Önce geçerli soruları yapıştırın', 'warn', 3500); }
+  });
   btnDownloadTemplate.addEventListener('click', () => {
     const blob = new Blob([TEMPLATE_JSON], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -2403,7 +2424,7 @@
         const eff = s.total - s.skipped;
         const p = eff > 0 ? Math.round((s.correct / eff) * 100) : 0;
         return {...s, pct: p, eff};
-      }).sort((a,b) => b.pct - a.pct || b.correct - a.correct || a.name.localeCompare(b.name, 'tr'));  // YENİ: alfabetik tie-breaker
+      }).filter(s => s.total > 0).sort((a,b) => b.pct - a.pct || b.correct - a.correct || a.name.localeCompare(b.name, 'tr'));  // YENİ: alfabetik tie-breaker
       ranked.forEach((s, i) => {
         const card = document.createElement('div');
         card.className = 'student-rank-card';
@@ -2730,6 +2751,21 @@
   hudStudent.classList.remove('show');
   resizeConfetti();
 
+})();
+</script>
+<script>
+// PWA: çevrimdışı çalışma + quiz sırasında ekranın kapanmasını engelleme
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+(function(){
+  let wl = null;
+  async function lock(){ try{ if('wakeLock' in navigator && !wl){ wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } }catch(e){} }
+  function unlock(){ if(wl){ wl.release(); wl = null; } }
+  const qs = document.getElementById('quizScreen');
+  const sync = () => qs.classList.contains('hidden') ? unlock() : lock();
+  new MutationObserver(sync).observe(qs, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') sync(); });
 })();
 </script>
 </body>
