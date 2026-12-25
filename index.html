@@ -895,7 +895,7 @@
           <h1>Answer <span class="accent">Now</span></h1>
           <p>Konu seç → soruları hazırla → sınıfı seç → başlat</p>
         </div>
-        <span class="row-btns"><select id="modeSelect" class="code-input mode-sel"><option value="turn">🎓 Sınıf Sırası (tahta)</option><option value="solo">🏆 Canlı Yarışma · Bireysel</option><option value="team">🏆 Canlı Yarışma · Takım</option></select><button class="btn ghost" id="btnRemote">📱 Telefonla Yönet</button><input id="codeInput" class="code-input" maxlength="6" placeholder="KOD" autocomplete="off"><button class="btn ghost" id="btnCodeConnect">🔗 Kodla Bağlan</button></span>
+        <span class="row-btns"><small>Quiz türü</small><select id="typeSelect" class="code-input mode-sel"><option value="tf">✔✘ Doğru–Yanlış</option><option value="mc">🔤 Çoktan Seçmeli</option></select><select id="modeSelect" class="code-input mode-sel"><option value="turn">🎓 Sınıf Sırası (tahta)</option><option value="solo">🏆 Canlı Yarışma · Bireysel</option><option value="team">🏆 Canlı Yarışma · Takım</option></select><button class="btn ghost" id="btnRemote">📱 Telefonla Yönet</button><input id="codeInput" class="code-input" maxlength="6" placeholder="KOD" autocomplete="off"><button class="btn ghost" id="btnCodeConnect">🔗 Kodla Bağlan</button></span>
         <div class="dash-section hidden" id="resumeBox" style="display:flex;gap:.8vw;align-items:center;flex-wrap:wrap"><button class="btn" id="btnResumeSession">▶ Kaldığı yerden devam et</button><small id="resumeInfo" style="margin:0"></small><button class="btn ghost" id="btnDropSession">🗑️ Kaydı sil</button></div>
       </div>
 
@@ -1749,11 +1749,13 @@
       lines.push('');
     }
     const bonusN = useBonusPoolInput.checked ? Math.max(0, num(bonusCountInput.value, 3)) : 0;
-    const target = count + bonusN, have = getPool().length;
-    if(have >= target) return `✅ Soru havuzu tamam (${have} / ${target}). Ek soru üretmeye gerek yok.\n\nDaha fazla soru için Ayarlar sekmesinden soru sayısını artırın.`;
-    const make = target - have;
+    const pool0 = getPool(), haveN = pool0.filter(q => !q.bonus).length, haveB = pool0.filter(q => q.bonus).length, have = pool0.length;
+    const needN = Math.max(0, count - haveN), needB = Math.max(0, bonusN - haveB - Math.max(0, haveN - count)), target = count + bonusN;
+    if(needN + needB === 0) return `✅ Soru havuzu tamam (${have} soru). Ek soru üretmeye gerek yok.\n\nDaha fazla soru için Ayarlar sekmesinden soru sayısını artırın.`;
+    const make = needN + needB;
     lines.push('## SORU SAYISI');
-    lines.push(`Bu istekte tam **${make}** soru üret. (Toplam hedef: ${target}; hazır: ${have}.)`);
+    lines.push(`Bu istekte tam **${make}** soru üret: **${needN}** normal quiz sorusu` + (needB ? ` + **${needB}** BONUS (yedek) soru.` : '.'));
+    if(needB) lines.push('Bonus sorular normal sorularla aynı biçim ve zorlukta olsun; yalnızca bonus sorulara "bonus": true alanını ekle ve onları dizinin sonuna koy.');
     if(have) lines.push('Daha önce soru üretildi: aynı soruları tekrar etme, kazanımların farklı yönlerini sor.');
     lines.push('Seçilen bölümlerden yaklaşık eşit sayıda soru sor.');
     lines.push('');
@@ -1771,7 +1773,8 @@
     lines.push('```json');
     lines.push('[');
     lines.push('  {"question": "Ses boşlukta yayılır.", "answer": false' + (includeExp ? ', "explanation": "Ses madde ister; boşlukta madde yoktur."' : '') + '},');
-    lines.push('  {"question": "Işık saydam maddelerden geçebilir.", "answer": true' + (includeExp ? ', "explanation": "Saydam maddeler ışığı geçirir."' : '') + '}');
+    lines.push('  {"question": "Işık saydam maddelerden geçebilir.", "answer": true' + (includeExp ? ', "explanation": "Saydam maddeler ışığı geçirir."' : '') + (needB ? '},' : '}'));
+    if(needB) lines.push('  {"question": "Su deniz seviyesinde 100 derecede kaynar.", "answer": true' + (includeExp ? ', "explanation": "Deniz seviyesinde suyun kaynama noktası 100 °C dir."' : '') + ', "bonus": true}');
     lines.push(']');
     lines.push('```');
     lines.push('(Bu iki örnek yalnızca biçimi gösterir; çıktıya ekleme.)');
@@ -1779,6 +1782,7 @@
     lines.push('Alanlar:');
     lines.push('- question: metin (çift tırnak kullanma, gerekirse tek tırnak)');
     lines.push('- answer: tırnaksız true veya false');
+    if(needB) lines.push('- bonus: yalnızca bonus sorularda, tırnaksız true (normal sorularda bu alanı yazma)');
     if(includeExp) lines.push('- explanation: metin (1 cümle)');
     lines.push(`Yasak: yorum, sondaki virgül, ek alan, numara, kesik çıktı. Dizide tam ${make} nesne olsun ve ] ile kapansın.`);
     return lines.join('\n');
@@ -1862,6 +1866,7 @@
       const out = { question: q.trim(), answer: a };
       const exp = item.explanation ?? item.aciklama ?? item.aciklama_metni;
       if(typeof exp === 'string' && exp.trim() !== '') out.explanation = exp.trim();
+      if(item.bonus === true || item.bonus === 'true') out.bonus = true;
       cleaned.push(out);
     });
     return cleaned;
@@ -2038,12 +2043,12 @@
     if(E('poolPage').classList.contains('hidden')) return;
     const list = getPool(), q = Math.max(1, num(questionCountInput.value, 10)), b = Math.max(0, num(bonusCountInput.value, 3)), box = E('poolList');
     E('poolTitle').textContent = `📋 Soru Havuzu (${list.length})`; E('btnToggleAns').textContent = showAns ? '🙈 Cevapları Gizle' : '👁 Cevapları Göster';
-    box.innerHTML = ''; if(!list.length){ box.textContent = 'Havuz boş.'; return; }
+    box.innerHTML = ''; if(!list.length){ box.textContent = 'Havuz boş.'; return; } let nN = 0;
     list.forEach((it, i) => {
       const row = document.createElement('div'); row.className = 'pool-row';
       const mk = (c, t) => { const e = document.createElement('span'); e.className = c; e.textContent = t; return e; };
       row.append(mk('pool-n', (i + 1) + '.'), mk('pool-q', it.question));
-      if(!shuffleInput.checked){ const tag = i < q ? 'Quiz' : i < q + b ? 'Bonus' : 'Fazla'; row.append(mk('pool-tag ' + tag.toLowerCase(), tag)); }
+      { const tag = it.bonus || nN++ >= q ? 'Bonus' : 'Quiz'; row.append(mk('pool-tag ' + tag.toLowerCase(), tag)); }
       if(showAns) row.append(mk('pool-a ' + (it.answer ? 'd' : 'y'), it.answer ? '✔ Doğru' : '✘ Yanlış'));
       const d = document.createElement('button'); d.className = 'pool-del'; d.textContent = '🗑'; d.title = 'Sil';
       d.addEventListener('click', () => { const l = getPool(); l.splice(i, 1); setPool(l); }); row.append(d); box.append(row);
@@ -2177,7 +2182,10 @@
   // ================= QUIZ HAZIRLAMA (DRY) =================
   function prepareQuizQuestions(list, targetCount, useBonusPool, doShuffle){
     const src = doShuffle ? shuffle(list) : list.slice();
-    return { quiz: src.slice(0, targetCount), bonus: useBonusPool ? src.slice(targetCount, targetCount + Math.max(0, num(bonusCountInput.value, 3))) : [] };
+    const normal = src.filter(q => !q.bonus), flagged = src.filter(q => q.bonus), quiz = normal.slice(0, targetCount);
+    while(quiz.length < targetCount && flagged.length) quiz.push(flagged.shift());
+    const b = Math.max(0, num(bonusCountInput.value, 3));
+    return { quiz, bonus: useBonusPool ? flagged.concat(normal.slice(targetCount)).slice(0, b) : [] };
   }
 
   // ================= BAŞLAT =================
@@ -3182,6 +3190,8 @@
   });
   $id('teamCount').addEventListener('input', () => { live.players.forEach(assignTeam); renderLobby(); });
   if(!REMOTE_ID){ if(liveMode() !== 'turn') liveHostStart(); renderLobby(); setInterval(() => { if(liveMode() !== 'turn') renderLobby(); }, 2000); }
+
+  $id('typeSelect').addEventListener('change', e => { if(e.target.value === 'mc') location.href = 'coktan.html'; });
 
   // ================= KLAVYE =================
   document.addEventListener('keydown', (e) => {

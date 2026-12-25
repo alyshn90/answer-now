@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answer Now – Çoktan Seçmeli</title><meta name="theme-color" content="#0b1220"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#0b1220;--card:#111c33;--line:#243049;--fg:#f1f5f9;--dim:#94a3b8;--acc:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#16254a,var(--bg) 60%) fixed;color:var(--fg);font:14px system-ui,sans-serif;min-height:100vh}
+.hid{display:none!important}#app{max-width:1040px;margin:0 auto;padding:14px 18px 90px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h1{margin:0;font-size:26px}h1 span{color:#818cf8}
+select,input,textarea{background:#0a1226;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}textarea{width:100%;min-height:110px;font:13px ui-monospace,monospace}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:9px 15px;font-weight:700;background:var(--acc);color:#fff}button.g{background:#1e293b;color:var(--fg)}button:disabled{opacity:.4}
+.tabs{display:flex;gap:6px;margin:12px 0;border-bottom:1px solid var(--line)}.tabs button{background:none;color:var(--dim);border-radius:10px 10px 0 0;font-size:15px;padding:10px 16px}.tabs button.on{background:#16254a;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}.card h3{margin:0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;align-items:start}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.row input[type=number]{width:80px}.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+details{background:#0a1226;border:1px solid var(--line);border-radius:10px;padding:8px 12px}summary{cursor:pointer;font-weight:700}details label{display:flex;gap:8px;padding:4px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:1040px;margin:0 auto}
+.pill{background:#16254a;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;margin-right:6px}.big{font-size:17px;padding:13px 30px}
+.pb{height:8px;background:#243049;border-radius:99px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#7c3aed)}small{color:var(--dim)}
+.ov{position:fixed;inset:0;z-index:50;overflow:auto;background:radial-gradient(circle at 20% 0%,#1e3a8a,#0b1220 60%);padding:2vh 3vw;display:flex;flex-direction:column}
+#game .top{display:flex;justify-content:space-between;align-items:center;font-size:clamp(16px,2vw,28px);gap:10px;flex-wrap:wrap}#tm{font-size:clamp(30px,5vw,72px);font-weight:900}#tm.w{color:#f87171}
+#qtext{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(28px,4.6vw,68px);font-weight:900;line-height:1.25;padding:2vh 1vw;min-height:26vh}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 1.6vw}.op{border:0;border-radius:16px;padding:2.4vh 1.4vw;color:#fff;font-size:clamp(22px,3.4vw,50px);font-weight:800;display:flex;align-items:center;gap:1.2vw;text-align:left;min-height:12vh}
+.op b{background:rgba(0,0,0,.28);border-radius:10px;padding:.1em .45em}.op:nth-child(1){background:#dc2626}.op:nth-child(2){background:#2563eb}.op:nth-child(3){background:#ca8a04}.op:nth-child(4){background:#16a34a}
+.op.ok{outline:6px solid #fff;box-shadow:0 0 40px #4ade80}.op.bad{opacity:.45;outline:6px solid #f87171}.op.dim{opacity:.3}#fb{min-height:7vh;text-align:center;font-size:clamp(15px,1.8vw,26px);padding:1vh}
+.gb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:1vh 0}#pz{position:absolute;inset:0;background:rgba(2,6,23,.9);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900}
+.rr{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;margin-bottom:5px;background:#111c33}.rr span.n{flex:1}.g2{color:#4ade80}.r2{color:#f87171}
+.pr{display:flex;gap:10px;padding:10px 12px;background:#111c33;border-radius:10px;margin-bottom:6px;align-items:flex-start}.pr .q{flex:1}.pr small{display:block}.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:#1e3a8a}.tag.b{background:#92400e}
+#toast{position:fixed;right:14px;bottom:80px;z-index:99;display:flex;flex-direction:column;gap:6px}#toast div{background:#1e293b;border-left:4px solid #22c55e;padding:10px 14px;border-radius:8px;max-width:340px}#toast .w{border-color:#f59e0b}
+@media print{.noprint{display:none!important}.ov{position:static;background:#fff;color:#000}}
+</style></head><body>
+<div id="app">
+  <header><h1>Answer <span>Now</span></h1><div class="btns"><small>Quiz türü</small><select id="typeSelect"><option value="tf">✔✘ Doğru–Yanlış</option><option value="mc" selected>🔤 Çoktan Seçmeli</option></select></div></header>
+  <div class="tabs" id="tabs"><button data-t="set" class="on">⚙️ 1 · Ayarlar</button><button data-t="topic">📚 2 · Konu <small id="cTopic"></small></button><button data-t="cls">👥 3 · Sınıf <small id="cCls"></small></button><button data-t="q">📄 4 · Sorular <small id="cQ"></small></button></div>
+
+  <section id="p-set" class="grid">
+    <div class="card"><h3>⏱️ Quiz</h3>
+      <label class="row">Quiz soru sayısı <input type="number" id="qCount" min="1" max="200" value="10"></label>
+      <label class="row">Bonus soru sayısı <input type="number" id="bCount" min="0" max="20" value="3"></label>
+      <label class="row">Soru süresi (sn) <input type="number" id="tSec" min="5" max="300" value="20"></label>
+      <label class="row">Seçenek sayısı <select id="optCount"><option>2</option><option selected>3</option><option>4</option></select></label>
+      <small id="poolInfo"></small></div>
+    <div class="card"><h3>🎛️ Davranış</h3>
+      <label class="row">Soruları karıştır <input type="checkbox" id="shufQ" checked></label>
+      <label class="row">Şıkları karıştır (doğru cevap hep aynı harfte olmasın) <input type="checkbox" id="shufO" checked></label></div>
+    <div class="card"><h3>🤖 AI Prompt</h3>
+      <label class="row">Zorluk <select id="diff"><option>Kolay</option><option selected>Orta</option><option>Zor</option><option>Karışık</option></select></label>
+      <label class="row">Her soruya açıklama eklensin <input type="checkbox" id="expl" checked></label></div>
+  </section>
+
+  <section id="p-topic" class="hid">
+    <div class="card"><div class="row"><h3>Fen Bilimleri kazanımları</h3><select id="grade"></select></div><div id="units"></div></div>
+    <div class="card"><details><summary>✏️ Manuel konu ekle (diğer dersler)</summary><textarea id="manual" placeholder="Her satıra bir konu/kazanım"></textarea><div class="btns" style="margin-top:8px"><button class="g" id="manualClr">🧹 Metni Temizle</button></div></details></div>
+  </section>
+
+  <section id="p-cls" class="hid">
+    <div class="card"><h3>Sınıf listesi</h3><div class="btns"><select id="preset"><option value="">— Sınıf seçin —</option></select><button class="g" id="loadPreset">📥 Yükle</button></div>
+      <textarea id="stuText" placeholder="Her satıra bir isim"></textarea><div class="btns"><button id="stuApply">✔ Listeyi Güncelle</button><button class="g" id="stuClr">🧹 Temizle</button><small id="stuInfo"></small></div></div>
+  </section>
+
+  <section id="p-q" class="hid">
+    <div class="card"><div class="row"><b id="poolText"></b><button id="openPool">📋 Soru Havuzunu Aç</button></div><div class="pb"><i id="poolFill"></i></div></div>
+    <details class="card" open><summary>🤖 1 · Yapay zekâya soru ürettir <small>— ayarlar ve konulara göre otomatik güncellenir</small></summary><textarea id="prompt" readonly style="min-height:160px"></textarea>
+      <div class="btns"><button id="copyPrompt">📋 Prompt'u Kopyala</button><button class="g" id="dlPrompt">📥 İndir</button></div></details>
+    <div class="card"><h3>📥 2 · Gelen soruları ekle <small>— her yapıştırma havuza eklenir, aynı sorular atlanır</small></h3><textarea id="add" placeholder="Yapay zekânın verdiği JSON'u buraya yapıştırıp Ekle'ye basın"></textarea>
+      <div class="btns"><button id="addBtn">➕ Ekle</button><button class="g" id="addClr">🧹 Temizle</button></div></div>
+    <details class="card"><summary>⋯ Diğer işlemler</summary><div class="btns" style="margin-top:8px"><button class="g" id="dlPool">💾 Soruları İndir</button><label class="g" style="padding:9px 15px;border-radius:999px;cursor:pointer;background:#1e293b;font-weight:700">📂 Dosyadan Yükle<input type="file" id="file" accept=".json" hidden></label><button class="g" id="sample">📚 Örnek Sorular</button><button class="g" id="poolClr">🧹 Havuzu Temizle</button><button class="g hid" id="undo">↩ Geri al</button></div></details>
+  </section>
+</div>
+<div class="bar" id="bar"><div><span class="pill">KONU <b id="sTopic">0</b></span><span class="pill">SORU <b id="sQ">0</b></span><span class="pill">ÖĞRENCİ <b id="sS">0</b></span><span class="pill">SÜRE <b id="sT">20</b>s</span></div><button class="big" id="start">🚀 Quiz'i Başlat</button></div>
+
+<div id="game" class="ov hid">
+  <div class="top"><b id="gq"></b><b id="gs"></b><span id="gsc"></span><b id="tm"></b></div><div class="pb"><i id="tbar"></i></div>
+  <div id="qtext"></div><div id="opts"></div><div id="fb"></div>
+  <div class="gb"><button class="g" id="gSkip">⏭ Atla</button><button class="g" id="gBonus">⭐ Bonus</button><button class="g" id="gNext">▶ Sonraki</button><button class="g" id="gPause">⏸ Duraklat</button><button class="g" id="gHome">🏠 Ana Sayfa</button></div>
+  <div id="pz" class="hid">⏸ Duraklatıldı — devam için tıklayın</div>
+</div>
+<div id="result" class="ov hid"><div style="max-width:900px;width:100%;margin:0 auto">
+  <div class="btns noprint" style="margin:6px 0"><button id="rAgain">🔁 Tekrar</button><button class="g" id="rJson">📥 JSON</button><button class="g" onclick="window.print()">🖨 Yazdır / PDF</button><button class="g" id="rHome">🏠 Ana Sayfa</button></div>
+  <div class="card"><h2 style="margin:0">Quiz Tamamlandı!</h2><div id="rScore" style="font-size:56px;font-weight:900"></div><div id="rSum"></div></div><div class="card"><h3>Öğrenci sıralaması</h3><div id="rList"></div></div></div></div>
+<div id="pool" class="ov hid"><div style="max-width:960px;width:100%;margin:0 auto"><div class="btns" style="justify-content:space-between;margin-bottom:10px"><h2 id="poolTitle" style="margin:0"></h2><span class="btns"><button class="g" id="togAns">👁 Cevapları Göster</button><button class="g" id="closePool">✕ Kapat</button></span></div><div id="poolList"></div></div></div>
+<div id="toast"></div>
+<script src="data/topics.js"></script><script src="data/students.example.js"></script><script src="data/students.js" onerror="void 0"></script>
+<script>
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const num = (v, d) => { const n = parseInt(v, 10); return Number.isNaN(n) ? d : n; };
+const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const CUR = window.QUIZ_CURRICULUM || {}, LISTS = window.QUIZ_STUDENT_LISTS || {}, GROUPS = window.QUIZ_STUDENT_GROUPS || {}, L4 = 'ABCD';
+const S = { sel: {}, students: [], pool: '', grade: Object.keys(CUR)[0] || '5' };
+function toast(m, w){ const d = document.createElement('div'); d.textContent = m; if(w) d.className = 'w'; $('toast').append(d); setTimeout(() => d.remove(), 4500); }
+
+// ---------- kayıt ----------
+const KEY = 'an-mc-v1', IDS = ['qCount', 'bCount', 'tSec', 'optCount', 'diff'], CHK = ['shufQ', 'shufO', 'expl'];
+function save(){ try{ const o = { S, v: {}, manual: $('manual').value, cls: $('preset').value }; IDS.forEach(i => o.v[i] = $(i).value); CHK.forEach(i => o.v[i] = $(i).checked); localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+function load(){ try{ const o = JSON.parse(localStorage.getItem(KEY)); if(!o) return; Object.assign(S, o.S || {}); IDS.forEach(i => { if(o.v[i] != null) $(i).value = o.v[i]; }); CHK.forEach(i => { if(o.v[i] != null) $(i).checked = o.v[i]; }); $('manual').value = o.manual || ''; if(o.cls) $('preset').value = o.cls; }catch(e){} }
+
+// ---------- soru ayrıştırma ----------
+function repair(t){ const k = t.lastIndexOf('}'), tr = [t.replace(/,\s*([\]}])/g, '$1')]; if(k > 0) tr.push(t.slice(0, k + 1).replace(/,\s*([\]}])/g, '$1') + ']'); for(const x of tr){ try{ const d = JSON.parse(x); if(d) return d; }catch(e){} } return null; }
+function parseMC(raw){
+  let s = String(raw).trim(); const f = s.search(/[\[{]/); if(f > 0) s = s.slice(f); const l = Math.max(s.lastIndexOf(']'), s.lastIndexOf('}')); if(l >= 0 && l < s.length - 1) s = s.slice(0, l + 1);
+  let d; try{ d = JSON.parse(s); }catch(e){ d = repair(s); if(!d) throw new Error('JSON geçersiz: ' + e.message); }
+  const list = Array.isArray(d) ? d : d && (d.questions || d.items); if(!Array.isArray(list) || !list.length) throw new Error('Soru dizisi bulunamadı');
+  return list.map((it, i) => {
+    const q = it && (it.question ?? it.q ?? it.soru), o = it && (it.options ?? it.secenekler ?? it.choices);
+    if(typeof q !== 'string' || !q.trim()) throw new Error(`Soru #${i + 1}: "question" yok`);
+    if(!Array.isArray(o) || o.length < 2 || o.length > 4) throw new Error(`Soru #${i + 1}: "options" 2-4 seçenek olmalı`);
+    const opts = o.map(x => String(x).trim()); if(opts.some(x => !x)) throw new Error(`Soru #${i + 1}: boş seçenek var`);
+    let a = it.answer ?? it.cevap ?? it.correct, ai = -1;
+    if(typeof a === 'string'){ const t = a.trim(); if(/^[A-Da-d]$/.test(t)) ai = L4.indexOf(t.toUpperCase()); else ai = opts.findIndex(x => x.toLowerCase() === t.toLowerCase()); }
+    if(ai < 0 || ai >= opts.length) throw new Error(`Soru #${i + 1}: "answer" harf olmalı (A, B, C...)`);
+    const out = { question: q.trim(), options: opts, ai };
+    if(typeof it.explanation === 'string' && it.explanation.trim()) out.exp = it.explanation.trim();
+    if(it.bonus === true || it.bonus === 'true') out.bonus = true; return out;
+  });
+}
+const ser = list => JSON.stringify(list.map(x => ({ question: x.question, options: x.options, answer: L4[x.ai], ...(x.exp ? { explanation: x.exp } : {}), ...(x.bonus ? { bonus: true } : {}) })), null, 1);
+const getPool = () => { try{ return S.pool.trim() ? parseMC(S.pool) : []; }catch(e){ return []; } };
+function setPool(list){ S.pool = list.length ? ser(list) : ''; save(); refresh(); renderPool(); }
+const norm = t => t.toLowerCase().replace(/\s+/g, ' ').trim();
+
+// ---------- konu / sınıf ----------
+function selTopics(){ const m = {}; Object.entries(S.sel).forEach(([k, t]) => { const g = k.split('|')[0]; (m[g] = m[g] || []).push(t); }); return m; }
+function manualLines(){ return $('manual').value.split('\n').map(x => x.trim()).filter(Boolean); }
+function renderUnits(){
+  const g = CUR[S.grade], box = $('units'); box.innerHTML = ''; if(!g) return;
+  g.units.forEach((u, ui) => {
+    const d = document.createElement('details'); d.innerHTML = `<summary><label><input type="checkbox" data-u="${ui}"> ${esc(u.title)}</label></summary>` + u.sections.map((t, si) => `<label><input type="checkbox" data-k="${S.grade}|${ui}|${si}" data-t="${esc(t)}" ${S.sel[S.grade + '|' + ui + '|' + si] ? 'checked' : ''}> ${esc(t)}</label>`).join('');
+    box.append(d);
+  });
+  syncUnitBoxes();
+}
+function syncUnitBoxes(){ $('units').querySelectorAll('input[data-u]').forEach(u => { const s = [...u.closest('details').querySelectorAll('input[data-k]')]; u.checked = s.length && s.every(x => x.checked); }); }
+$('units').addEventListener('change', e => {
+  const t = e.target;
+  if(t.dataset.u !== undefined){ t.closest('details').querySelectorAll('input[data-k]').forEach(x => { x.checked = t.checked; t.checked ? S.sel[x.dataset.k] = x.dataset.t : delete S.sel[x.dataset.k]; }); }
+  else if(t.dataset.k){ t.checked ? S.sel[t.dataset.k] = t.dataset.t : delete S.sel[t.dataset.k]; syncUnitBoxes(); }
+  save(); refresh();
+});
+function loadPreset(k){
+  const key = k || $('preset').value; if(!key) return;
+  S.students = LISTS[key] ? LISTS[key].slice() : GROUPS[key] ? GROUPS[key].keys.flatMap(x => LISTS[x] || []) : []; $('stuText').value = S.students.join('\n'); save(); refresh();
+}
+
+// ---------- prompt ----------
+const counts = () => {
+  const q = Math.max(1, num($('qCount').value, 10)), b = Math.max(0, num($('bCount').value, 3)), p = getPool(), hn = p.filter(x => !x.bonus).length, hb = p.filter(x => x.bonus).length;
+  return { q, b, hn, hb, needN: Math.max(0, q - hn), needB: Math.max(0, b - hb - Math.max(0, hn - q)), have: p.length };
+};
+function buildPrompt(){
+  const T = selTopics(), man = manualLines(), c = counts(), k = num($('optCount').value, 3), ex = $('expl').checked;
+  if(!Object.keys(T).length && !man.length) return '⚠️ Henüz konu seçilmedi.\n\nLütfen "Konu" sekmesinden bölüm seçin ya da manuel konu ekleyin.';
+  if(c.needN + c.needB === 0) return `✅ Soru havuzu tamam (${c.have} soru). Ek soru üretmeye gerek yok.`;
+  const make = c.needN + c.needB, L = ['Sen deneyimli bir ortaokul öğretmenisin. Aşağıdaki kazanımlar için ÇOKTAN SEÇMELİ sınav soruları hazırla.', '', '## KAZANIMLAR'];
+  Object.keys(T).forEach(g => { L.push(`**${CUR[g].label}**`); T[g].forEach(t => L.push('- ' + t)); });
+  if(man.length){ L.push('**Ek konular**'); man.forEach(t => L.push('- ' + t)); }
+  L.push('', '## SORU SAYISI', `Bu istekte tam **${make}** soru üret: **${c.needN}** normal quiz sorusu` + (c.needB ? ` + **${c.needB}** BONUS (yedek) soru.` : '.'));
+  if(c.needB) L.push('Bonus sorular normal sorularla aynı biçim ve zorlukta olsun; yalnızca bonus sorulara "bonus": true alanını ekle ve onları dizinin sonuna koy.');
+  if(c.have) L.push('Daha önce soru üretildi: aynı soruları tekrar etme, kazanımların farklı yönlerini sor.');
+  L.push('Seçilen bölümlerden yaklaşık eşit sayıda soru sor.', '', '## ZORLUK', 'Zorluk: **' + $('diff').value + '**', '', '## SORU KURALLARI',
+    `- Her sorunun tam **${k}** seçeneği olsun; yalnızca biri doğru olsun.`,
+    '- Seçenekler ÇOK KISA olsun: en fazla 1-3 kelime (kısa terim, sayı, birimle birlikte değer). Uzun cümle yazma.',
+    '- Soru kökü açık ve tam cümle olsun. Çeldiriciler mantıklı ve sık yapılan kavram yanılgılarından seçilsin.',
+    '- "Hepsi", "Hiçbiri", "A ve B" gibi seçenekler yazma.',
+    '- Doğru cevap harfleri (' + L4.slice(0, k).split('').join(', ') + ') dengeli dağılsın.', '', '## ÇIKTI ŞABLONU (KESİN)',
+    'Cevabın yalnızca tek bir json kod bloğu olsun; bloğun öncesine ve sonrasına hiçbir şey yazma. Biçim:', '', '```json', '[');
+  const ops = [['300 bin km/s', '30 bin km/s', '3 bin km/s', '300 km/s'], ['Katı', 'Sıvı', 'Gaz', 'Plazma'], ['Kütle', 'Hacim', 'Ağırlık', 'Yoğunluk']];
+  const mk = (i, q, a, e, b) => '  {"question": "' + q + '", "options": ' + JSON.stringify(ops[i].slice(0, k)) + ', "answer": "' + a + '"' + (ex ? ', "explanation": "' + e + '"' : '') + (b ? ', "bonus": true' : '') + '}';
+  const ex1 = mk(0, 'Işığın boşlukta yayılma hızı yaklaşık kaçtır?', 'A', 'Işık boşlukta yaklaşık 300 bin km/s hızla yayılır.'), ex2 = mk(1, 'Buzun hâli hangisidir?', 'A', 'Buz, suyun katı hâlidir.');
+  L.push(c.needB ? ex1 + ',' : ex1, c.needB ? ex2 + ',' : ex2); if(c.needB) L.push(mk(2, 'Birim hacimdeki kütle hangi niceliktir?', 'D', 'Yoğunluk = kütle / hacim.', true));
+  L.push(']', '```', '(Bu örnekler yalnızca biçimi gösterir; çıktıya ekleme.)', '', 'Alanlar:', '- question: metin (çift tırnak kullanma, gerekirse tek tırnak)', `- options: ${k} kısa metinden oluşan dizi`, '- answer: doğru seçeneğin harfi ("A", "B"...)');
+  if(ex) L.push('- explanation: metin (1 cümle)'); if(c.needB) L.push('- bonus: yalnızca bonus sorularda, tırnaksız true (normal sorularda bu alanı yazma)');
+  L.push(`Yasak: yorum, sondaki virgül, ek alan, numara, kesik çıktı. Dizide tam ${make} nesne olsun ve ] ile kapansın.`); return L.join('\n');
+}
+
+// ---------- arayüz yenileme ----------
+function refresh(){
+  const c = counts(), t = c.q + c.b;
+  $('poolInfo').textContent = `Soru havuzu: ${c.q} quiz + ${c.b} bonus = ${t} soru`;
+  $('poolText').textContent = `Havuz ${c.have} / ${t}` + (c.have < t ? ` — eksik ${t - c.have}` : ' ✓ tamam'); $('poolFill').style.width = Math.min(100, c.have / t * 100) + '%';
+  const nt = Object.keys(S.sel).length + manualLines().length; $('cTopic').textContent = nt || ''; $('cQ').textContent = c.have || ''; $('cCls').textContent = S.students.length || '';
+  $('sTopic').textContent = nt; $('sQ').textContent = c.have; $('sS').textContent = S.students.length; $('sT').textContent = num($('tSec').value, 20);
+  $('openPool').textContent = `📋 Soru Havuzunu Aç (${c.have})`; $('stuInfo').textContent = S.students.length ? S.students.length + ' öğrenci' : ''; $('prompt').value = buildPrompt();
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if(!b) return; $('tabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); ['set', 'topic', 'cls', 'q'].forEach(t => $('p-' + t).classList.toggle('hid', t !== b.dataset.t)); if(b.dataset.t === 'q') refresh(); });
+[...IDS, ...CHK].forEach(i => $(i).addEventListener('input', () => { save(); refresh(); })); $('manual').addEventListener('input', () => { save(); refresh(); });
+$('manualClr').onclick = () => { $('manual').value = ''; save(); refresh(); };
+$('grade').addEventListener('change', e => { S.grade = e.target.value; renderUnits(); save(); });
+$('loadPreset').onclick = () => loadPreset(); $('preset').addEventListener('change', () => loadPreset());
+$('stuApply').onclick = () => { S.students = [...new Set($('stuText').value.split(/[\n,]/).map(x => x.trim()).filter(Boolean))]; save(); refresh(); toast(S.students.length + ' öğrenci kaydedildi'); };
+$('stuClr').onclick = () => { if(!S.students.length || confirm('Öğrenci listesi silinsin mi?')){ S.students = []; $('stuText').value = ''; save(); refresh(); } };
+$('typeSelect').addEventListener('change', e => { if(e.target.value === 'tf') location.href = 'index.html'; });
+$('copyPrompt').onclick = async () => { try{ await navigator.clipboard.writeText($('prompt').value); toast('Prompt kopyalandı'); }catch(e){ $('prompt').select(); document.execCommand('copy'); toast('Prompt kopyalandı'); } };
+$('dlPrompt').onclick = () => dl($('prompt').value, 'prompt-coktan-secmeli.txt', 'text/plain');
+function dl(txt, name, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
+
+// ---------- havuz ----------
+$('addBtn').onclick = () => {
+  try{
+    const add = parseMC($('add').value), base = getPool(), seen = new Set(base.map(x => norm(x.question))); let dup = 0;
+    add.forEach(x => { const k = norm(x.question); if(seen.has(k)){ dup++; return; } seen.add(k); base.push(x); });
+    $('add').value = ''; setPool(base); const c = counts(); toast(`${add.length - dup} soru eklendi${dup ? `, ${dup} tekrar atlandı` : ''}. Havuz: ${base.length} / ${c.q + c.b}`);
+  }catch(e){ toast('Eklenemedi: ' + e.message.slice(0, 120), true); }
+};
+$('addClr').onclick = () => { $('add').value = ''; };
+let undoPool = null;
+const clearPool = () => { if(!getPool().length) return; undoPool = S.pool; setPool([]); $('undo').classList.remove('hid'); toast('Havuz temizlendi — "Geri al" ile döndürebilirsiniz', true); };
+$('poolClr').onclick = clearPool; $('undo').onclick = () => { if(undoPool){ S.pool = undoPool; undoPool = null; $('undo').classList.add('hid'); save(); refresh(); renderPool(); } };
+$('dlPool').onclick = () => { if(!getPool().length) return toast('Havuz boş', true); dl(S.pool, `sorular-coktan-${new Date().toISOString().slice(0, 10)}.json`, 'application/json'); };
+$('file').addEventListener('change', e => { const f = e.target.files[0]; if(!f) return; const r = new FileReader(); r.onload = () => { try{ const l = parseMC(r.result); setPool(l); toast(l.length + ' soru yüklendi'); }catch(x){ toast('Dosya okunamadı: ' + x.message.slice(0, 100), true); } e.target.value = ''; }; r.readAsText(f, 'utf-8'); });
+$('sample').onclick = () => { setPool(parseMC(JSON.stringify([{ question: 'Işığın boşlukta hızı yaklaşık kaçtır?', options: ['300 bin km/s', '30 bin km/s', '3 bin km/s', '300 km/s'], answer: 'A', explanation: 'Işık boşlukta yaklaşık 300 bin km/s hızla yayılır.' }, { question: 'Suyun katı hâline ne denir?', options: ['Buhar', 'Buz', 'Sis', 'Çiy'], answer: 'B' }, { question: 'Dünya Güneş etrafında kaç günde döner?', options: ['30', '365', '24', '7'], answer: 'B' }, { question: 'Hangisi bir gezegendir?', options: ['Ay', 'Güneş', 'Mars', 'Sirius'], answer: 'C', bonus: true }]))); toast('Örnek sorular yüklendi'); };
+let showAns = false;
+function renderPool(){
+  if($('pool').classList.contains('hid')) return; const list = getPool(), q = counts().q; let n = 0; $('poolTitle').textContent = `📋 Soru Havuzu (${list.length})`; $('togAns').textContent = showAns ? '🙈 Cevapları Gizle' : '👁 Cevapları Göster';
+  $('poolList').innerHTML = list.length ? '' : 'Havuz boş.';
+  list.forEach((x, i) => {
+    const tag = x.bonus || n++ >= q ? 'Bonus' : 'Quiz', d = document.createElement('div'); d.className = 'pr';
+    d.innerHTML = `<b>${i + 1}.</b><div class="q">${esc(x.question)}<small>${x.options.map((o, j) => `<span ${showAns && j === x.ai ? 'class="g2"' : ''}>${L4[j]}) ${esc(o)}${showAns && j === x.ai ? ' ✔' : ''}</span>`).join(' &nbsp; ')}</small></div><span class="tag ${tag === 'Bonus' ? 'b' : ''}">${tag}</span>`;
+    const b = document.createElement('button'); b.className = 'g'; b.textContent = '🗑'; b.onclick = () => { const l = getPool(); l.splice(i, 1); setPool(l); }; d.append(b); $('poolList').append(d);
+  });
+}
+$('openPool').onclick = () => { showAns = false; $('pool').classList.remove('hid'); renderPool(); };
+$('closePool').onclick = () => { showAns = false; $('pool').classList.add('hid'); }; $('togAns').onclick = () => { showAns = !showAns; renderPool(); };
+
+// ---------- quiz ----------
+let G = null;
+function ticker(sec, onTick, onDone){ let left = sec, last = Date.now(); const id = setInterval(() => { const n = Date.now(), dt = (n - last) / 1000; last = n; if(G.paused) return; left -= dt; onTick(left); if(left <= 0){ clearInterval(id); onDone(); } }, 100); return id; }
+function prep(x){ const k = [...x.options.keys()], o = $('shufO').checked ? shuffle(k) : k; return { text: x.question, opts: o.map(i => x.options[i]), ci: o.indexOf(x.ai), exp: x.exp || '', bonus: !!x.bonus }; }
+function assign(n){ const names = S.students; if(!names.length) return Array(n).fill(''); const out = []; while(out.length < n) out.push(...shuffle(names)); return out.slice(0, n); }
+function startGame(){
+  const pool = getPool(); if(!pool.length) return toast('Önce soruları ekleyin (Sorular sekmesi)', true);
+  const q = Math.max(1, num($('qCount').value, 10)), b = Math.max(0, num($('bCount').value, 3)), src = $('shufQ').checked ? shuffle(pool) : pool.slice(), normal = src.filter(x => !x.bonus), flagged = src.filter(x => x.bonus), quiz = normal.slice(0, q);
+  while(quiz.length < q && flagged.length) quiz.push(flagged.shift());
+  const names = assign(quiz.length); G = { qs: quiz.map(prep), bonus: flagged.concat(normal.slice(q)).slice(0, b).map(prep), idx: 0, paused: false, locked: false, T: Math.max(5, num($('tSec').value, 20)), timer: null, next: null, res: quiz.map((_, i) => ({ student: names[i], status: '', chosen: -1, bonus: false })), score: 0 };
+  $('game').classList.remove('hid'); $('result').classList.add('hid'); showQ();
+}
+function stopT(){ clearInterval(G.timer); clearInterval(G.next); G.timer = G.next = null; }
+function showQ(){
+  stopT(); if(G.idx >= G.qs.length) return finish();
+  const q = G.qs[G.idx], r = G.res[G.idx]; G.locked = false; $('fb').textContent = ''; $('gNext').classList.add('hid');
+  $('gq').textContent = `Soru ${G.idx + 1} / ${G.qs.length}`; $('gs').textContent = r.student ? '👤 ' + r.student : ''; $('gsc').textContent = `Puan ${G.score} / ${G.res.filter(x => x.status !== 'skip').length}`; $('qtext').textContent = q.text;
+  $('opts').innerHTML = ''; $('opts').style.gridTemplateColumns = q.opts.length === 3 ? '1fr' : '1fr 1fr';
+  q.opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'op'; b.innerHTML = `<b>${L4[i]}</b><span>${esc(o)}</span>`; b.onclick = () => answer(i); $('opts').append(b); });
+  $('gBonus').textContent = `⭐ Bonus (${G.bonus.length})`; $('gBonus').disabled = !G.bonus.length;
+  $('tm').className = ''; $('tbar').style.width = '100%';
+  G.timer = ticker(G.T, l => { $('tm').textContent = Math.ceil(l); $('tbar').style.width = (l / G.T * 100) + '%'; $('tm').className = l <= 5 ? 'w' : ''; }, () => answer(-1)); $('tm').textContent = G.T;
+}
+function answer(i){
+  if(G.locked) return; G.locked = true; stopT(); const q = G.qs[G.idx], r = G.res[G.idx]; r.chosen = i; r.status = i === q.ci ? 'ok' : i < 0 ? 'timeout' : 'bad'; if(r.status === 'ok') G.score++;
+  [...$('opts').children].forEach((b, j) => b.classList.add(j === q.ci ? 'ok' : j === i ? 'bad' : 'dim'));
+  $('fb').textContent = (r.status === 'ok' ? '🎉 Doğru! ' : r.status === 'timeout' ? '⏱ Süre doldu. ' : '❌ Yanlış. ') + (q.exp ? '💡 ' + q.exp : ''); $('gsc').textContent = `Puan ${G.score} / ${G.res.filter(x => x.status !== 'skip').length}`;
+  $('gNext').classList.remove('hid'); $('tbar').style.width = '0%';
+  G.next = ticker(5, l => { $('gNext').textContent = `▶ Sonraki (${Math.max(0, Math.ceil(l))})`; }, () => { G.idx++; showQ(); });
+}
+$('gNext').onclick = () => { if(G.locked){ stopT(); G.idx++; showQ(); } };
+$('gSkip').onclick = () => { if(G.locked) return; G.res[G.idx].status = 'skip'; stopT(); G.idx++; showQ(); };
+$('gBonus').onclick = () => { if(G.locked || !G.bonus.length) return; const q = G.bonus.shift(); G.qs[G.idx] = q; Object.assign(G.res[G.idx], { bonus: true, status: '', chosen: -1 }); showQ(); };
+const setPause = p => { G.paused = p; $('pz').classList.toggle('hid', !p); $('gPause').textContent = p ? '▶ Devam' : '⏸ Duraklat'; };
+$('gPause').onclick = () => setPause(!G.paused); $('pz').onclick = () => setPause(false);
+$('gHome').onclick = () => { if(confirm('Ana sayfaya dönülsün mü? Quiz ilerlemesi kaybolur.')){ stopT(); setPause(false); $('game').classList.add('hid'); } };
+document.addEventListener('keydown', e => {
+  if($('game').classList.contains('hid') || !G) return; const k = e.key.toLowerCase();
+  if(k === ' '){ e.preventDefault(); setPause(!G.paused); } else if(G.paused) return;
+  else if(['1', '2', '3', '4', 'a', 'b', 'c', 'd'].includes(k)){ const i = /\d/.test(k) ? +k - 1 : L4.indexOf(k.toUpperCase()); if(i < G.qs[G.idx].opts.length) answer(i); }
+  else if(k === 'enter' || k === 'arrowright') $('gNext').click();
+});
+function finish(){
+  stopT(); $('game').classList.add('hid'); $('result').classList.remove('hid'); const rs = G.res.filter(r => r.status !== 'skip'), ok = rs.filter(r => r.status === 'ok').length, pct = rs.length ? Math.round(ok / rs.length * 100) : 0;
+  $('rScore').textContent = `${ok} / ${rs.length}`; $('rSum').textContent = `Başarı: %${pct} • Doğru: ${ok} • Yanlış: ${rs.filter(r => r.status === 'bad').length} • Süre dolan: ${rs.filter(r => r.status === 'timeout').length}`;
+  const m = {}; rs.forEach(r => { if(!r.student) return; const s = m[r.student] = m[r.student] || { ok: 0, bad: 0, t: 0, n: 0 }; s.n++; r.status === 'ok' ? s.ok++ : r.status === 'bad' ? s.bad++ : s.t++; });
+  const rows = Object.entries(m).map(([n, s]) => ({ n, ...s, p: Math.round(s.ok / s.n * 100) })).sort((a, b) => b.p - a.p || b.n - a.n);
+  $('rList').innerHTML = rows.length ? rows.map((r, i) => `<div class="rr" style="background:linear-gradient(90deg,rgba(34,197,94,.3) ${r.p}%,rgba(239,68,68,.22) ${r.p}%)"><b>${i + 1}</b><span class="n">${esc(r.n)}</span><b class="g2">✓${r.ok}</b><b class="r2">✗${r.bad + r.t}</b><b>%${r.p}</b></div>`).join('') : '<small>Öğrenci listesi yüklenmeden yapılan quizde öğrenci sıralaması yoktur.</small>';
+}
+$('rAgain').onclick = startGame; $('rHome').onclick = () => $('result').classList.add('hid');
+$('rJson').onclick = () => dl(JSON.stringify({ tarih: new Date().toISOString(), puan: G.score, sorular: G.res.map((r, i) => ({ ogrenci: r.student, soru: G.qs[i].text, durum: r.status, secilen: r.chosen >= 0 ? L4[r.chosen] : null, dogru: L4[G.qs[i].ci], bonus: r.bonus })) }, null, 1), 'quiz-sonuc-coktan.json', 'application/json');
+$('start').onclick = startGame;
+
+// ---------- başlangıç ----------
+Object.keys(CUR).forEach(g => $('grade').append(new Option(CUR[g].label, g)));
+const gp = document.createElement('optgroup'); gp.label = 'Sınıflar'; Object.keys(LISTS).forEach(k => gp.append(new Option(k.replace(/(\d)([A-Z])/, '$1-$2') + ' (' + LISTS[k].length + ')', k)));
+const gg = document.createElement('optgroup'); gg.label = 'Gruplar'; Object.keys(GROUPS).forEach(k => gg.append(new Option(GROUPS[k].label, k))); $('preset').append(gp, gg);
+load(); $('grade').value = S.grade; renderUnits(); $('stuText').value = S.students.join('\n'); refresh();
+</script></body></html>
