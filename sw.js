@@ -1,6 +1,6 @@
 // Sürüm değiştirince (v1 → v2) eski önbellek silinir. Dosyaları güncelledikten sonra numarayı artırmanız yeterli.
-const V = 'answer-now-v5';
-const FILES = ['./', 'index.html', 'sonuc.html', 'manifest.webmanifest', 'data/topics.js', 'data/students.example.js',
+const V = 'answer-now-v6';
+const FILES = ['./', 'index.html', 'sonuc.html', 'ogrenci.html', 'manifest.webmanifest', 'data/topics.js', 'data/students.example.js',
   'data/students.js', 'lib/qrcode.js', 'peerjs.min.js', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

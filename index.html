@@ -804,6 +804,19 @@
   #setupScreen .students-input-row .btn, #setupScreen .manual-topic-input-row .btn{ aspect-ratio:auto; width:auto; height:auto; border-radius:999px; padding:9px 16px; white-space:nowrap; flex:0 0 auto; align-self:flex-start; }
   #setupScreen .students-input-row textarea, #setupScreen .manual-topic-input-row textarea{ flex:1 1 auto; min-width:0; }
   #setupScreen .student-chips{ display:none; }
+  .mode-sel{ width:auto; letter-spacing:0; text-transform:none; font-family:inherit; }
+  .lobby-top{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; } #lbQr{ width:120px; height:120px; background:#fff; padding:6px; border-radius:10px; image-rendering:pixelated; }
+  #setupScreen .lb-code{ font:900 36px ui-monospace,monospace; letter-spacing:.2em; } .lb-count{ margin-left:auto; text-align:center; } #setupScreen .lb-count b{ font-size:30px; display:block; }
+  .lb-list{ display:flex; flex-wrap:wrap; gap:6px; } .lb-chip{ padding:5px 8px 5px 10px; border-radius:99px; background:rgba(148,163,184,.18); display:inline-flex; gap:6px; align-items:center; } .lb-chip.on{ background:rgba(34,197,94,.22); } .lb-chip button{ background:none; border:0; color:inherit; cursor:pointer; }
+  #liveScreen{ position:fixed; inset:0; z-index:120; background:radial-gradient(circle at 20% 0%,#1e3a8a,#0b1220 60%); color:#f1f5f9; display:flex; flex-direction:column; padding:2vh 3vw; font-family:system-ui,sans-serif; }
+  .lv-top{ display:flex; justify-content:space-between; align-items:center; font-size:clamp(18px,2.4vw,34px); } #lvTime{ font-size:clamp(34px,6vw,90px); font-weight:900; }
+  .lv-bar{ height:1.2vh; background:rgba(148,163,184,.25); border-radius:99px; overflow:hidden; margin:1vh 0; } .lv-bar i{ display:block; height:100%; background:linear-gradient(90deg,#22c55e,#f59e0b); transition:width .5s linear; }
+  #lvBody{ flex:1; overflow:auto; padding-top:1vh; display:flex; flex-direction:column; gap:1.5vh; align-items:center; justify-content:center; text-align:center; }
+  .lv-q{ font-size:clamp(26px,4.2vw,64px); font-weight:900; line-height:1.25; max-width:90vw; } .lv-q.sm{ font-size:clamp(18px,2.2vw,30px); font-weight:700; opacity:.9; }
+  .lv-hint{ font-size:clamp(14px,1.6vw,24px); opacity:.8; } .lv-ans{ font-size:clamp(34px,6vw,90px); font-weight:900; line-height:1.3; padding-top:.6vh; } .lv-ans.ok{ color:#4ade80; } .lv-ans.no{ color:#f87171; } .lv-dist{ font-size:clamp(16px,2vw,28px); font-weight:700; }
+  .lv-grid{ display:flex; gap:2vw; width:min(1100px,94vw); align-items:flex-start; justify-content:center; flex-wrap:wrap; } .lv-lb{ flex:1 1 360px; background:rgba(15,23,42,.65); border-radius:16px; padding:1.2vh 1.4vw; text-align:left; }
+  .lv-h{ font-weight:800; font-size:clamp(16px,1.8vw,26px); margin-bottom:.6vh; } .lv-row{ display:flex; gap:10px; align-items:center; padding:.5vh 0; font-size:clamp(14px,1.7vw,24px); border-top:1px solid rgba(148,163,184,.15); } .lv-row span{ flex:1; }
+  .lv-row em{ font-style:normal; font-weight:800; min-width:64px; text-align:right; } .lv-row em.g{ color:#4ade80; } .lv-row em.r{ color:#f87171; } .lv-btns{ display:flex; gap:8px; justify-content:center; padding-top:1vh; }
   .code-input{ width:84px; padding:8px; border-radius:10px; border:1px solid var(--dash-input-border); background:var(--dash-input-bg); color:var(--dash-input-text); font:700 14px ui-monospace,monospace; letter-spacing:.15em; text-align:center; text-transform:uppercase; }
   #auraGlow{ position:fixed; inset:0; z-index:60; pointer-events:none; opacity:0; transition:opacity .5s, box-shadow .5s; }
   #auraGlow:not([data-l="0"]){ opacity:1; }
@@ -882,8 +895,19 @@
           <h1>Answer <span class="accent">Now</span></h1>
           <p>Konu seç → soruları hazırla → sınıfı seç → başlat</p>
         </div>
-        <span class="row-btns"><button class="btn ghost" id="btnRemote">📱 Telefonla Yönet</button><input id="codeInput" class="code-input" maxlength="6" placeholder="KOD" autocomplete="off"><button class="btn ghost" id="btnCodeConnect">🔗 Kodla Bağlan</button></span>
+        <span class="row-btns"><select id="modeSelect" class="code-input mode-sel"><option value="turn">🎓 Sınıf Sırası (tahta)</option><option value="solo">🏆 Canlı Yarışma · Bireysel</option><option value="team">🏆 Canlı Yarışma · Takım</option></select><button class="btn ghost" id="btnRemote">📱 Telefonla Yönet</button><input id="codeInput" class="code-input" maxlength="6" placeholder="KOD" autocomplete="off"><button class="btn ghost" id="btnCodeConnect">🔗 Kodla Bağlan</button></span>
         <div class="dash-section hidden" id="resumeBox" style="display:flex;gap:.8vw;align-items:center;flex-wrap:wrap"><button class="btn" id="btnResumeSession">▶ Kaldığı yerden devam et</button><small id="resumeInfo" style="margin:0"></small><button class="btn ghost" id="btnDropSession">🗑️ Kaydı sil</button></div>
+      </div>
+
+      <div id="lobby" class="dash-section hidden">
+        <div class="lobby-top">
+          <img id="lbQr" alt="QR" class="hidden">
+          <div><div class="sec-title">🏆 Canlı Yarışma — öğrenciler telefonla katılır</div><div id="lbCode" class="lb-code">······</div><small id="lbStatus">Hazırlanıyor…</small>
+            <div class="row-btns" style="margin-top:6px"><button class="btn ghost" id="lbNew">🔄 Yeni Kod</button><button class="btn ghost" id="lbClear">🧹 Hepsini Çıkar</button></div></div>
+          <div class="lb-count"><b id="lbCount">0 / 0</b><small>bağlı</small></div>
+        </div>
+        <label class="set-row hidden" id="teamRow">Takım sayısı <input type="number" id="teamCount" min="2" max="6" value="2"></label>
+        <div id="lbList" class="lb-list"></div>
       </div>
 
       <div class="dash-tabs">
@@ -1051,6 +1075,12 @@
   <div id="rmCodeBox" style="font:900 clamp(32px,6vw,64px) ui-monospace,monospace;letter-spacing:.18em">······</div>
   <div class="row-btns" style="justify-content:center"><button class="btn ghost hidden" id="btnRemoteKick">🔌 Bağlantıyı Kes</button><button class="btn ghost" id="btnRemoteNew">🔄 Yeni Kod</button><button class="btn" id="btnRemoteClose">✕ Kapat</button></div>
   <small style="opacity:.7;max-width:60ch">Tahta ve telefon internete bağlı olmalı. Sorun olursa "Bağlantıyı Kes" veya "Yeni Kod" deneyin.</small>
+</div>
+<div id="liveScreen" class="hidden">
+  <div class="lv-top"><b id="lvQ"></b><span id="lvInfo"></span><b id="lvTime"></b></div>
+  <div class="lv-bar"><i id="lvBar"></i></div>
+  <div id="lvBody"></div>
+  <div class="lv-btns"><button class="btn ghost" id="lvSkip">⏭ Geç</button><button class="btn ghost" id="lvEnd">⏹ Bitir</button><button class="btn hidden" id="lvClose">✕ Kapat</button></div>
 </div>
 <div id="poolPage" class="hidden">
   <div class="pp-head"><h2 id="poolTitle">📋 Soru Havuzu</h2>
@@ -2914,7 +2944,7 @@
     $id('rmCodeBox').textContent = rm.code || '······';
     $id('rmQrImg').classList.toggle('hidden', !rm.qr); if(rm.qr) $id('rmQrImg').src = rm.qr;
     $id('btnRemoteKick').classList.toggle('hidden', !on);
-    $id('btnRemote').textContent = on ? '📱 Telefon Bağlı ✓' : '📱 Telefonla Yönet'; $id('btnRemoteQuiz').textContent = on ? '📱 Bağlı ✓' : '📱 Telefon';
+    $id('btnRemote').textContent = on ? '📱 Bağlı ✓ · ' + rm.code : '📱 Telefonla Yönet'; $id('btnRemoteQuiz').textContent = on ? '📱 Bağlı ✓' : '📱 Telefon';
   }
   function hostStart(force){
     if(typeof Peer === 'undefined'){ showToast('Bağlantı kütüphanesi yüklenemedi (peerjs.min.js eksik)', 'error', 5000); return; }
@@ -2930,7 +2960,7 @@
       rm.qr = qr.createDataURL(8, 4); renderRemoteModal();
     });
     peer.on('connection', c => {
-      if(rm.conn && rm.conn.open){ c.on('open', () => c.close()); return; }
+      if(rm.conn){ try{ rm.conn.close(); }catch(e){} clearInterval(rm.timer); }
       rm.conn = c;
       c.on('open', () => { $id('remoteModal').classList.add('hidden'); rm.timer = setInterval(pushState, 500); pushState(); renderRemoteModal(); showToast('📱 Telefon bağlandı', 'success'); });
       c.on('data', onRemoteMsg);
@@ -2951,17 +2981,17 @@
   $id('codeInput').addEventListener('keydown', e => { if(e.key === 'Enter') codeConnect(); });
   if(REMOTE_ID){
     // Telefon (kumanda) tarafı: aynı ekranlar kullanılır; Başlat tahtayı başlatır
-    $id('btnRemote').parentElement.classList.add('hidden'); btnStart.textContent = '📱 Tahtada Başlat';
+    $id('btnRemote').parentElement.classList.add('hidden'); $id('modeSelect').classList.add('hidden'); btnStart.textContent = '📱 Tahtada Başlat';
     const bar = $id('remoteBar'), ui = $id('remoteUI'), say = (t, ok) => { bar.textContent = t; bar.classList.toggle('ok', !!ok); bar.classList.remove('hidden'); };
     say('📱 Tahtaya bağlanıyor…'); bar.addEventListener('click', () => { if(!bar.classList.contains('ok')) location.reload(); });
     const peer = new Peer(); let conn = null, last = null, reportShown = false;
-    peer.on('error', e => say('❌ Bağlanılamadı (' + e.type + ') — dokunun, yeniden dene'));
+    peer.on('error', e => { say('❌ Bağlanılamadı (' + e.type + ') — yeniden deneniyor…'); setTimeout(() => { if(!bar.classList.contains('ok')) location.reload(); }, 3500); });
     $id('rmReportClose').addEventListener('click', () => $id('rmReportWrap').classList.add('hidden'));
     $id('rmReportOpen').addEventListener('click', () => $id('rmReportWrap').classList.remove('hidden'));
     peer.on('open', () => {
       conn = peer.connect(REMOTE_ID, { reliable: true });
       conn.on('open', () => say('📱 Tahtaya bağlı ✓', true));
-      conn.on('close', () => { say('❌ Bağlantı koptu — dokunun, yeniden dene'); ui.classList.add('hidden'); });
+      conn.on('close', () => { say('❌ Bağlantı koptu — yeniden deneniyor…'); ui.classList.add('hidden'); setTimeout(() => { if(!bar.classList.contains('ok')) location.reload(); }, 3500); });
       conn.on('data', m => {
         if(m.t === 'res'){
           $id('rmReport').src = m.url; $id('rmReportWrap').classList.remove('hidden'); $id('rmReportOpen').classList.remove('hidden'); reportShown = true;
@@ -2999,6 +3029,159 @@
       showToast('Tahtada başlatılıyor…', 'success');
     }, true);
   }
+
+  // ================= CANLI YARIŞMA (öğrenci telefonlarıyla) =================
+  const TEAMS = [['Kırmızı', '#ef4444'], ['Mavi', '#3b82f6'], ['Yeşil', '#22c55e'], ['Sarı', '#eab308'], ['Mor', '#a855f7'], ['Turuncu', '#f97316']];
+  const live = { peer: null, code: null, qr: null, players: [], phase: 'lobby', qs: [], idx: -1, T: 20, qStart: 0, revealAt: 0, dist: null, timer: null, teamN: 2, retry: 0 };
+  const liveMode = () => $id('modeSelect').value;
+  const online = p => !!(p.conn && p.conn.open) && Date.now() - p.seen < 15000;
+  const normName = t => t.trim().toLocaleLowerCase('tr');
+  function rankList(){ return live.players.slice().sort((a, b) => b.score - a.score || b.correct - a.correct || a.name.localeCompare(b.name, 'tr')); }
+  function teamScores(){
+    const t = Array.from({ length: live.teamN }, (_, i) => ({ name: TEAMS[i][0], color: TEAMS[i][1], sum: 0, cnt: 0 }));
+    live.players.forEach(p => { if(t[p.team]){ t[p.team].sum += p.score; t[p.team].cnt++; } });
+    t.forEach(x => x.avg = x.cnt ? Math.round(x.sum / x.cnt) : 0); return t.sort((a, b) => b.avg - a.avg);
+  }
+  function assignTeam(p){
+    if(liveMode() !== 'team'){ p.team = -1; return; }
+    const n = Math.max(2, Math.min(6, num($id('teamCount').value, 2))), cnt = Array(n).fill(0);
+    live.teamN = n; live.players.forEach(q => { if(q !== p && q.team >= 0 && q.team < n) cnt[q.team]++; }); p.team = cnt.indexOf(Math.min(...cnt));
+  }
+  function liveCodeGet(){
+    let c = null; try{ c = localStorage.getItem('an-livecode'); }catch(e){}
+    if(!c || c.length !== 6){ c = newCode(); try{ localStorage.setItem('an-livecode', c); }catch(e){} } return c;
+  }
+  function liveHostStart(){
+    if(typeof Peer === 'undefined' || (live.peer && !live.peer.destroyed)) return;
+    live.code = live.code || liveCodeGet();
+    const peer = live.peer = new Peer('anl-' + live.code.toLowerCase());
+    peer.on('open', () => {
+      live.retry = 0; const qr = qrcode(0, 'M');
+      qr.addData(new URL('ogrenci.html', location.origin + location.pathname).href + '?c=' + live.code); qr.make(); live.qr = qr.createDataURL(6, 3); renderLobby();
+    });
+    peer.on('error', e => {
+      if(e.type === 'unavailable-id'){
+        live.peer = null; try{ peer.destroy(); }catch(x){}
+        if(live.retry++ < 6) setTimeout(liveHostStart, 2000);
+        else { live.code = null; live.retry = 0; try{ localStorage.removeItem('an-livecode'); }catch(x){} liveHostStart(); }
+      } else if(e.type !== 'peer-unavailable') showToast('Canlı bağlantı hatası: ' + e.type, 'error', 5000);
+    });
+    peer.on('disconnected', () => { try{ peer.reconnect(); }catch(e){} });
+    peer.on('connection', c => c.on('data', m => onLiveMsg(c, m)));
+  }
+  function onLiveMsg(c, m){
+    if(m.t === 'hello'){
+      let p = m.token && live.players.find(x => x.token === m.token);
+      if(!p){
+        const name = (m.name || '').trim().slice(0, 28), roster = state.students.list.filter(n => !live.players.some(x => normName(x.name) === normName(n)));
+        if(!name){ c.send({ t: 'need', roster }); return; }
+        if(live.players.some(x => normName(x.name) === normName(name))){ c.send({ t: 'err', m: 'Bu isim zaten kullanımda' }); c.send({ t: 'need', roster }); return; }
+        p = { name, token: m.token || Math.random().toString(36).slice(2), team: -1, score: 0, correct: 0, wrong: 0, ans: null, res: null, conn: null, seen: 0 };
+        live.players.push(p); assignTeam(p);
+      }
+      if(p.conn && p.conn !== c){ try{ p.conn.close(); }catch(e){} }
+      p.conn = c; p.seen = Date.now();
+      c.on('close', () => { if(p.conn === c) renderLobby(); });
+      c.send({ t: 'joined', name: p.name }); pushOne(p); renderLobby(); return;
+    }
+    const p = live.players.find(x => x.conn === c); if(!p) return; p.seen = Date.now();
+    if(m.t === 'a' && live.phase === 'question' && m.idx === live.idx && !p.ans){
+      p.ans = { v: !!m.v, ms: Math.min(Date.now() - live.qStart, live.T * 1000) }; pushOne(p); liveCheckAll(); renderLive();
+    }
+  }
+  function snapFor(p){
+    const rank = rankList().indexOf(p) + 1, t = p.team >= 0 ? TEAMS[p.team] : null, q = live.qs[live.idx];
+    const o = { t: 's', ph: live.phase, idx: live.idx + 1, n: live.qs.length, ans: p.ans ? p.ans.v : null,
+      me: { name: p.name, score: p.score, rank, total: live.players.length, team: t ? t[0] : null, color: t ? t[1] : null } };
+    if(live.phase === 'question') o.left = Math.max(0, live.T * 1000 - (Date.now() - live.qStart));
+    if(live.phase === 'reveal' && q){ o.res = p.res; o.correct = q.answer; }
+    return o;
+  }
+  function pushOne(p){ if(p.conn && p.conn.open){ try{ p.conn.send(snapFor(p)); }catch(e){} } }
+  function pushAll(){ live.players.forEach(pushOne); }
+  function liveCheckAll(){ const on = live.players.filter(online); if(on.length && on.every(p => p.ans)) liveEndQuestion(); }
+  function liveEndQuestion(){
+    if(live.phase !== 'question') return; live.phase = 'reveal'; live.revealAt = Date.now();
+    const q = live.qs[live.idx], d = { d: 0, y: 0, none: 0 };
+    live.players.forEach(p => {
+      if(!p.ans){ p.res = { ok: null, pts: 0 }; d.none++; return; }
+      const ok = p.ans.v === q.answer, pts = ok ? Math.round((1 - (p.ans.ms / (live.T * 1000)) / 2) * 1000) : 0;
+      p.res = { ok, pts }; p.score += pts; ok ? p.correct++ : p.wrong++; p.ans.v ? d.d++ : d.y++;
+    });
+    live.dist = d; pushAll(); renderLive();
+  }
+  function liveNext(){
+    live.idx++;
+    if(live.idx >= live.qs.length){ live.phase = 'final'; clearInterval(live.timer); pushAll(); renderLive(); return; }
+    live.phase = 'question'; live.qStart = Date.now(); live.dist = null; live.players.forEach(p => { p.ans = null; p.res = null; }); pushAll(); renderLive();
+  }
+  function liveTick(){
+    if(live.phase === 'question'){ if(Date.now() - live.qStart >= live.T * 1000) liveEndQuestion(); else liveCheckAll(); }
+    else if(live.phase === 'reveal' && Date.now() - live.revealAt >= 5000) liveNext();
+    renderLive(); pushAll();
+  }
+  function liveStartGame(){
+    const pool = getPool(); if(!pool.length){ showToast('Önce soruları ekleyin (Sorular sekmesi)', 'warn'); return; }
+    if(!live.players.some(online)){ showToast('Henüz bağlanan öğrenci yok', 'warn'); return; }
+    live.qs = prepareQuizQuestions(pool, Math.max(1, num(questionCountInput.value, 10)), false, shuffleInput.checked).quiz;
+    live.T = Math.max(5, num($id('timePerQuestion').value, 20));
+    live.players.forEach(p => { p.score = 0; p.correct = 0; p.wrong = 0; p.ans = null; p.res = null; p.team = -1; }); live.players.forEach(assignTeam);
+    live.idx = -1; $id('liveScreen').classList.remove('hidden'); clearInterval(live.timer); live.timer = setInterval(liveTick, 500); liveNext();
+  }
+  function board(){
+    const top = rankList().slice(0, 10), rev = live.phase === 'reveal';
+    let h = '<div class="lv-grid"><div class="lv-lb"><div class="lv-h">🏆 İlk 10</div>' + top.map((p, i) => `<div class="lv-row"><b>${i + 1}</b><span>${escapeHtml(p.name)}${p.team >= 0 ? ` <i style="color:${TEAMS[p.team][1]}">●</i>` : ''}</span><b>${p.score}</b>${rev && p.res ? `<em class="${p.res.ok ? 'g' : 'r'}">${p.res.ok ? '+' + p.res.pts : p.res.ok === false ? '✗' : '⏱'}</em>` : ''}</div>`).join('') + '</div>';
+    if(liveMode() === 'team') h += '<div class="lv-lb"><div class="lv-h">👥 Takımlar (kişi başı ortalama)</div>' + teamScores().map(t => `<div class="lv-row"><b style="color:${t.color}">●</b><span>${t.name} (${t.cnt} kişi)</span><b>${t.avg}</b></div>`).join('') + '</div>';
+    return h + '</div>';
+  }
+  function renderLive(){
+    if($id('liveScreen').classList.contains('hidden')) return;
+    const q = live.qs[live.idx], ph = live.phase, on = live.players.filter(online).length, ans = live.players.filter(p => p.ans).length;
+    const left = ph === 'question' ? Math.max(0, live.T * 1000 - (Date.now() - live.qStart)) : 0;
+    $id('lvQ').textContent = ph === 'final' ? '🏁 Yarışma bitti' : `Soru ${live.idx + 1} / ${live.qs.length}`;
+    $id('lvTime').textContent = ph === 'question' ? Math.ceil(left / 1000) : ph === 'reveal' ? '→ ' + Math.max(0, Math.ceil((5000 - (Date.now() - live.revealAt)) / 1000)) : '';
+    $id('lvBar').style.width = ph === 'question' ? (left / (live.T * 1000) * 100) + '%' : '0%';
+    $id('lvInfo').textContent = ph === 'question' ? `✍️ ${ans} / ${on} cevapladı` : '';
+    ['lvSkip', 'lvEnd'].forEach(x => $id(x).classList.toggle('hidden', ph === 'final')); $id('lvClose').classList.toggle('hidden', ph !== 'final');
+    let h = '';
+    if(ph === 'question') h = `<div class="lv-q">${escapeHtml(q.question)}</div><div class="lv-hint">Telefonundan ✔ Doğru veya ✘ Yanlış seç</div>`;
+    else if(ph === 'reveal'){ const d = live.dist; h = `<div class="lv-ans ${q.answer ? 'ok' : 'no'}">${q.answer ? '✔ DOĞRU' : '✘ YANLIŞ'}</div><div class="lv-q sm">${escapeHtml(q.question)}</div>${q.explanation ? `<div class="lv-hint">💡 ${escapeHtml(q.explanation)}</div>` : ''}<div class="lv-dist">✔ ${d.d} · ✘ ${d.y} · ⏱ ${d.none}</div>` + board(); }
+    else if(ph === 'final') h = '<div class="lv-ans ok">🏆 Final</div>' + board();
+    $id('lvBody').innerHTML = h;
+  }
+  function renderLobby(){
+    const mode = liveMode(), box = $id('lobby'), isLive = mode !== 'turn';
+    box.classList.toggle('hidden', !isLive); $id('teamRow').classList.toggle('hidden', mode !== 'team');
+    if(!REMOTE_ID) btnStart.textContent = isLive ? '🚀 Yarışmayı Başlat' : "🚀 Quiz'i Başlat";
+    if(!isLive) return;
+    const n = live.players.filter(online).length;
+    $id('lbCode').textContent = live.code || '······'; $id('lbCount').textContent = n + ' / ' + live.players.length;
+    $id('lbStatus').textContent = !live.qr ? 'Hazırlanıyor…' : live.phase === 'lobby' ? 'Öğrenciler QR veya kodla bağlanır (kopan öğrenci aynı kodla otomatik geri döner)' : 'Yarışma sürüyor';
+    if(live.qr){ $id('lbQr').src = live.qr; $id('lbQr').classList.remove('hidden'); }
+    const list = $id('lbList'); list.innerHTML = '';
+    live.players.forEach(p => {
+      const c = document.createElement('span'); c.className = 'lb-chip' + (online(p) ? ' on' : ''); c.textContent = (online(p) ? '🟢 ' : '⚪ ') + p.name;
+      const x = document.createElement('button'); x.textContent = '✕'; x.title = 'Çıkar';
+      x.addEventListener('click', () => { try{ p.conn && p.conn.close(); }catch(e){} live.players.splice(live.players.indexOf(p), 1); renderLobby(); }); c.append(x); list.append(c);
+    });
+  }
+  function liveReset(newSession){
+    live.players.forEach(p => { try{ p.conn && p.conn.close(); }catch(e){} }); live.players = [];
+    if(newSession){ try{ live.peer && live.peer.destroy(); }catch(e){} live.peer = null; live.code = null; live.qr = null; try{ localStorage.removeItem('an-livecode'); }catch(e){} liveHostStart(); }
+    renderLobby();
+  }
+  $id('lbNew').addEventListener('click', () => liveReset(true)); $id('lbClear').addEventListener('click', () => liveReset(false));
+  $id('lvSkip').addEventListener('click', () => { if(live.phase === 'question') liveEndQuestion(); else if(live.phase === 'reveal') liveNext(); });
+  $id('lvEnd').addEventListener('click', () => { if(confirm('Yarışma bitirilsin mi?')){ if(live.phase === 'question') liveEndQuestion(); live.phase = 'final'; clearInterval(live.timer); pushAll(); renderLive(); } });
+  $id('lvClose').addEventListener('click', () => { clearInterval(live.timer); live.phase = 'lobby'; $id('liveScreen').classList.add('hidden'); live.players.forEach(p => { p.ans = null; p.res = null; }); pushAll(); renderLobby(); });
+  btnStart.addEventListener('click', e => { if(!REMOTE_ID && liveMode() !== 'turn'){ e.preventDefault(); e.stopImmediatePropagation(); liveStartGame(); } }, true);
+  try{ const sm = localStorage.getItem('an-mode'); if(sm && ['turn', 'solo', 'team'].includes(sm)) $id('modeSelect').value = sm; }catch(e){}
+  $id('modeSelect').addEventListener('change', () => {
+    try{ localStorage.setItem('an-mode', liveMode()); }catch(e){}
+    if(liveMode() !== 'turn') liveHostStart(); live.players.forEach(assignTeam); renderLobby();
+  });
+  $id('teamCount').addEventListener('input', () => { live.players.forEach(assignTeam); renderLobby(); });
+  if(!REMOTE_ID){ if(liveMode() !== 'turn') liveHostStart(); renderLobby(); setInterval(() => { if(liveMode() !== 'turn') renderLobby(); }, 2000); }
 
   // ================= KLAVYE =================
   document.addEventListener('keydown', (e) => {
