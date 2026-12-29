@@ -2290,7 +2290,7 @@ function renderPool(){
     d.addEventListener('click', () => { const l = getPool(); l.splice(i, 1); setPool(l); }); row.append(d); box.append(row);
   });
 }
-function clearPool(){ if(!getPool().length) return; undoPool = jsonText.value; setPool([]); $('btnUndoPool').classList.remove('hidden'); showToast('Havuz temizlendi — "Geri al" ile döndürebilirsiniz', 'warn', 6000); }
+function clearPool(){ if(!jsonText.value.trim()) return; undoPool = jsonText.value; setPool([]); setError(''); $('btnUndoPool').classList.remove('hidden'); showToast('Havuz temizlendi — "Geri al" ile döndürebilirsiniz', 'warn', 6000); }
 $('btnOpenPool').addEventListener('click', () => { showAns = false; $('poolPage').classList.remove('hidden'); renderPool(); });
 $('btnClosePool').addEventListener('click', () => { showAns = false; $('poolPage').classList.add('hidden'); });
 $('btnToggleAns').addEventListener('click', () => { showAns = !showAns; renderPool(); });
@@ -2302,7 +2302,18 @@ function mergeQuestions(replace){
   try{
     const add = parseQuestions($('jsonAdd').value.trim());
     let base = [];
-    if(!replace && jsonText.value.trim()){ try{ base = parseQuestions(jsonText.value); }catch(e){ throw new Error('Mevcut liste okunamadı: ' + e.message); } }
+    if(!replace && jsonText.value.trim()){
+      try{ base = parseQuestions(jsonText.value); }
+      catch(e){
+        if(confirm('Havuzda mevcut quiz türüne uymayan eski sorular var.\nEski havuz temizlenip yeni sorular eklensin mi?')){
+          undoPool = jsonText.value;
+          $('btnUndoPool').classList.remove('hidden');
+          base = [];
+        } else {
+          throw new Error('Mevcut liste okunamadı: ' + e.message);
+        }
+      }
+    }
     const seen = new Set(base.map(q => normQ(q.question))); let dup = 0;
     add.forEach(q => { const k = normQ(q.question); if(seen.has(k)){ dup++; return; } seen.add(k); base.push(q); });
     jsonText.value = JSON.stringify(base, null, 2); $('jsonAdd').value = '';
