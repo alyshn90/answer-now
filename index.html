@@ -31,9 +31,9 @@ body{
 .hidden{ display:none !important; }
 button{ font-family: inherit; }
 
-/* [2] TEMALAR — 3 tema, data-theme ile */
+/* [2] TEMALAR — 4 yüksek kontrastlı tema, her quiz türüne özel */
 :root, body[data-theme="oyunsu"]{
-  --bg-gradient: radial-gradient(circle at 20% 10%, #1e3a8a 0%, #0f172a 40%, #020617 100%);
+  --bg-gradient: radial-gradient(circle at 20% 10%, #1e3a8a 0%, #0f172a 45%, #020617 100%);
   --stage-gradient: linear-gradient(145deg, #0b1220, #111c33);
   --text-on-stage: #ffffff;
   --radius-stage: 28px;
@@ -44,109 +44,147 @@ button{ font-family: inherit; }
   --radius: 18px;
   --btn-shadow: 0 8px 0 rgba(0,0,0,.30);
   --card-bg: #ffffff; --card-text: #0f172a;
-  --pill-bg: rgba(255,255,255,.07); --pill-border: rgba(255,255,255,.12);
-  --pill-text: #e2e8f0; --pill-label: #94a3b8;
-  --dash-text: #f1f5f9; --dash-text-dim: #94a3b8;
-  --dash-panel-bg: rgba(30,41,59,.75); --dash-panel-border: rgba(148,163,184,.22);
-  --dash-input-bg: rgba(2,6,23,.7); --dash-input-text: #e2e8f0;
-  --dash-input-border: rgba(148,163,184,.25); --dash-input-focus: #60a5fa;
+  --pill-bg: rgba(255,255,255,.10); --pill-border: rgba(255,255,255,.22);
+  --pill-text: #f8fafc; --pill-label: #cbd5e1;
+  --dash-text: #f8fafc; --dash-text-dim: #cbd5e1;
+  --dash-panel-bg: rgba(30,41,59,.88); --dash-panel-border: rgba(148,163,184,.30);
+  --dash-input-bg: rgba(2,6,23,.82); --dash-input-text: #f8fafc;
+  --dash-input-border: rgba(148,163,184,.38); --dash-input-focus: #60a5fa;
   --dash-accent: #f97316; --dash-accent2: #a78bfa;
-  --dash-tab-bg: rgba(30,41,59,.5); --dash-tab-hover: rgba(30,41,59,.9);
-  --dash-tab-active-bg: linear-gradient(135deg, rgba(37,99,235,.4), rgba(124,58,237,.4));
-  --dash-tab-text: #cbd5e1; --dash-tab-active-text: #ffffff;
-  --ghost-bg: rgba(255,255,255,.08); --ghost-border: rgba(255,255,255,.15); --ghost-text: #e2e8f0;
+  --dash-tab-bg: rgba(30,41,59,.65); --dash-tab-hover: rgba(51,65,85,.95);
+  --dash-tab-active-bg: linear-gradient(135deg, #2563eb, #7c3aed);
+  --dash-tab-text: #e2e8f0; --dash-tab-active-text: #ffffff;
+  --ghost-bg: rgba(255,255,255,.12); --ghost-border: rgba(255,255,255,.26); --ghost-text: #f8fafc;
   --progress-empty: #e2e8f0;
-  --pause-bg: rgba(2,6,23,.78); --pause-text: #ffffff;
+  --pause-bg: rgba(2,6,23,.86); --pause-text: #ffffff;
   --heart: #ef4444;
   --aura-l1: #3b82f6; --aura-l2: #f97316; --aura-l3: #a855f7; --aura-l4: #facc15;
-  --streak-box-bg: linear-gradient(135deg, rgba(249,115,22,.30), rgba(234,88,12,.30));
-  --streak-box-border: rgba(249,115,22,.7);
-  --name-box-bg: linear-gradient(135deg, rgba(124,58,237,.35), rgba(37,99,235,.35));
-  --name-box-border: rgba(139,92,246,.55);
-  --surface: #1a2332;
-  --surface-2: #243044;
-  --input-text: #e2e8f0;
-}
-
-body[data-theme="neo"]{
-  --bg-gradient: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%);
-  --stage-gradient: #fffbeb;
-  --text-on-stage: #000000;
-  --radius-stage: 8px;
-  --shadow-stage: 12px 12px 0 #000000;
-  --border-stage: 4px solid #000000;
-  --accent: #ff4d8d; --accent2: #2563eb;
-  --true: #22c55e; --false: #ef4444;
-  --radius: 8px;
-  --btn-shadow: 6px 6px 0 #000000;
-  --card-bg: #ffffff; --card-text: #000000;
-  --pill-bg: #ffffff; --pill-border: #000000;
-  --pill-text: #000000; --pill-label: #555555;
-  --dash-text: #000000; --dash-text-dim: #555555;
-  --dash-panel-bg: #ffffff; --dash-panel-border: #000000;
-  --dash-input-bg: #ffffff; --dash-input-text: #000000;
-  --dash-input-border: #000000; --dash-input-focus: #ff4d8d;
-  --dash-accent: #ff4d8d; --dash-accent2: #2563eb;
-  --dash-tab-bg: #f0f0f0; --dash-tab-hover: #ffe6ef;
-  --dash-tab-active-bg: #ff4d8d;
-  --dash-tab-text: #000000; --dash-tab-active-text: #ffffff;
-  --ghost-bg: #ffffff; --ghost-border: #000000; --ghost-text: #000000;
-  --progress-empty: #e5e5e5;
-  --pause-bg: rgba(255,255,255,.95); --pause-text: #000000;
-  --heart: #ff4d8d;
-  --aura-l1: #3b82f6; --aura-l2: #f97316; --aura-l3: #a855f7; --aura-l4: #facc15;
-  --streak-box-bg: #fff3e0; --streak-box-border: #f97316;
-  --name-box-bg: #f3e8ff; --name-box-border: #a855f7;
-  --surface: #ffffff;
-  --surface-2: #f5f5f5;
-  --input-text: #000000;
+  --streak-box-bg: linear-gradient(135deg, #c2410c, #ea580c);
+  --streak-box-border: #fdba74; --streak-box-text: #ffffff;
+  --name-box-bg: linear-gradient(135deg, #5b21b6, #1d4ed8);
+  --name-box-border: #c4b5fd; --name-box-text: #ffffff;
+  --chip-bg: #1e3a8a; --chip-border: #60a5fa; --chip-text: #ffffff;
+  --surface: #0f172a; --surface-2: #1e293b;
+  --input-text: #f8fafc;
 }
 
 body[data-theme="material"]{
-  --bg-gradient: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
-  --stage-gradient: #ffffff;
+  --bg-gradient: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 50%, #f1f5f9 100%);
+  --stage-gradient: #f8fafc;
   --text-on-stage: #0f172a;
-  --radius-stage: 16px;
-  --shadow-stage: 0 10px 30px rgba(0,0,0,.08);
-  --border-stage: none;
-  --accent: #14b8a6; --accent2: #0ea5e9;
-  --true: #16a34a; --false: #dc2626;
+  --radius-stage: 18px;
+  --shadow-stage: 0 12px 36px rgba(15,23,42,.12);
+  --border-stage: 2px solid #cbd5e1;
+  --accent: #0f766e; --accent2: #0369a1;
+  --true: #15803d; --false: #b91c1c;
   --radius: 14px;
-  --btn-shadow: 0 4px 12px rgba(0,0,0,.10);
+  --btn-shadow: 0 5px 12px rgba(15,23,42,.14);
   --card-bg: #ffffff; --card-text: #0f172a;
-  --pill-bg: rgba(15,23,42,.05); --pill-border: rgba(15,23,42,.10);
-  --pill-text: #0f172a; --pill-label: #64748b;
-  --dash-text: #0f172a; --dash-text-dim: #64748b;
-  --dash-panel-bg: #f8fafc; --dash-panel-border: rgba(15,23,42,.08);
+  --pill-bg: #ffffff; --pill-border: #94a3b8;
+  --pill-text: #0f172a; --pill-label: #334155;
+  --dash-text: #0f172a; --dash-text-dim: #334155;
+  --dash-panel-bg: #ffffff; --dash-panel-border: #cbd5e1;
   --dash-input-bg: #ffffff; --dash-input-text: #0f172a;
-  --dash-input-border: rgba(15,23,42,.15); --dash-input-focus: #14b8a6;
-  --dash-accent: #14b8a6; --dash-accent2: #0ea5e9;
-  --dash-tab-bg: transparent; --dash-tab-hover: rgba(20,184,166,.10);
-  --dash-tab-active-bg: #14b8a6;
-  --dash-tab-text: #64748b; --dash-tab-active-text: #ffffff;
-  --ghost-bg: rgba(15,23,42,.05); --ghost-border: rgba(15,23,42,.15); --ghost-text: #0f172a;
-  --progress-empty: #e2e8f0;
-  --pause-bg: rgba(255,255,255,.95); --pause-text: #0f172a;
-  --heart: #ef4444;
-  --aura-l1: #3b82f6; --aura-l2: #f97316; --aura-l3: #a855f7; --aura-l4: #facc15;
-  --streak-box-bg: #fff7ed; --streak-box-border: #f97316;
-  --name-box-bg: #ede9fe; --name-box-border: #a855f7;
-  --surface: #ffffff;
-  --surface-2: #f8fafc;
+  --dash-input-border: #94a3b8; --dash-input-focus: #0f766e;
+  --dash-accent: #0f766e; --dash-accent2: #0369a1;
+  --dash-tab-bg: #e2e8f0; --dash-tab-hover: #cbd5e1;
+  --dash-tab-active-bg: #0f766e;
+  --dash-tab-text: #0f172a; --dash-tab-active-text: #ffffff;
+  --ghost-bg: #e2e8f0; --ghost-border: #94a3b8; --ghost-text: #0f172a;
+  --progress-empty: #cbd5e1;
+  --pause-bg: rgba(248,250,252,.96); --pause-text: #0f172a;
+  --heart: #dc2626;
+  --aura-l1: #0284c7; --aura-l2: #ea580c; --aura-l3: #7c3aed; --aura-l4: #ca8a04;
+  --streak-box-bg: #ffedd5; --streak-box-border: #ea580c; --streak-box-text: #9a3412;
+  --name-box-bg: #e0f2fe; --name-box-border: #0284c7; --name-box-text: #0c4a6e;
+  --chip-bg: #e0f2fe; --chip-border: #0284c7; --chip-text: #0c4a6e;
+  --surface: #ffffff; --surface-2: #f1f5f9;
   --input-text: #0f172a;
+}
+
+body[data-theme="neo"]{
+  --bg-gradient: linear-gradient(135deg, #fde68a 0%, #fef3c7 100%);
+  --stage-gradient: #fffbeb;
+  --text-on-stage: #000000;
+  --radius-stage: 10px;
+  --shadow-stage: 12px 12px 0 #000000;
+  --border-stage: 4px solid #000000;
+  --accent: #db2777; --accent2: #1d4ed8;
+  --true: #15803d; --false: #dc2626;
+  --radius: 10px;
+  --btn-shadow: 5px 5px 0 #000000;
+  --card-bg: #ffffff; --card-text: #000000;
+  --pill-bg: #ffffff; --pill-border: #000000;
+  --pill-text: #000000; --pill-label: #1f2937;
+  --dash-text: #000000; --dash-text-dim: #1f2937;
+  --dash-panel-bg: #ffffff; --dash-panel-border: #000000;
+  --dash-input-bg: #ffffff; --dash-input-text: #000000;
+  --dash-input-border: #000000; --dash-input-focus: #db2777;
+  --dash-accent: #db2777; --dash-accent2: #1d4ed8;
+  --dash-tab-bg: #fef08a; --dash-tab-hover: #fce7f3;
+  --dash-tab-active-bg: #db2777;
+  --dash-tab-text: #000000; --dash-tab-active-text: #ffffff;
+  --ghost-bg: #ffffff; --ghost-border: #000000; --ghost-text: #000000;
+  --progress-empty: #e5e7eb;
+  --pause-bg: rgba(255,251,235,.96); --pause-text: #000000;
+  --heart: #db2777;
+  --aura-l1: #2563eb; --aura-l2: #ea580c; --aura-l3: #7c3aed; --aura-l4: #eab308;
+  --streak-box-bg: #fed7aa; --streak-box-border: #000000; --streak-box-text: #000000;
+  --name-box-bg: #ede9fe; --name-box-border: #000000; --name-box-text: #000000;
+  --chip-bg: #fef08a; --chip-border: #000000; --chip-text: #000000;
+  --surface: #ffffff; --surface-2: #fef9c3;
+  --input-text: #000000;
+}
+
+body[data-theme="orman"]{
+  --bg-gradient: radial-gradient(circle at 20% 10%, #065f46 0%, #064e3b 45%, #022c22 100%);
+  --stage-gradient: linear-gradient(145deg, #052e23, #064e3b);
+  --text-on-stage: #ffffff;
+  --radius-stage: 26px;
+  --shadow-stage: 0 30px 80px rgba(0,0,0,.45);
+  --border-stage: 2px solid rgba(52,211,153,.28);
+  --accent: #f59e0b; --accent2: #10b981;
+  --true: #16a34a; --false: #dc2626;
+  --radius: 18px;
+  --btn-shadow: 0 8px 0 rgba(0,0,0,.30);
+  --card-bg: #ffffff; --card-text: #052e23;
+  --pill-bg: rgba(255,255,255,.12); --pill-border: rgba(110,231,183,.35);
+  --pill-text: #f0fdf4; --pill-label: #a7f3d0;
+  --dash-text: #f0fdf4; --dash-text-dim: #a7f3d0;
+  --dash-panel-bg: rgba(6,78,59,.88); --dash-panel-border: rgba(110,231,183,.35);
+  --dash-input-bg: rgba(2,44,34,.85); --dash-input-text: #f0fdf4;
+  --dash-input-border: rgba(110,231,183,.42); --dash-input-focus: #fbbf24;
+  --dash-accent: #fbbf24; --dash-accent2: #34d399;
+  --dash-tab-bg: rgba(6,78,59,.70); --dash-tab-hover: rgba(5,150,105,.55);
+  --dash-tab-active-bg: linear-gradient(135deg, #d97706, #059669);
+  --dash-tab-text: #d1fae5; --dash-tab-active-text: #ffffff;
+  --ghost-bg: rgba(255,255,255,.12); --ghost-border: rgba(110,231,183,.35); --ghost-text: #f0fdf4;
+  --progress-empty: #d1fae5;
+  --pause-bg: rgba(2,44,34,.88); --pause-text: #ffffff;
+  --heart: #ef4444;
+  --aura-l1: #34d399; --aura-l2: #f59e0b; --aura-l3: #38bdf8; --aura-l4: #fde047;
+  --streak-box-bg: linear-gradient(135deg, #b45309, #d97706);
+  --streak-box-border: #fde68a; --streak-box-text: #ffffff;
+  --name-box-bg: linear-gradient(135deg, #047857, #0f766e);
+  --name-box-border: #6ee7b7; --name-box-text: #ffffff;
+  --chip-bg: #047857; --chip-border: #6ee7b7; --chip-text: #ffffff;
+  --surface: #064e3b; --surface-2: #065f46;
+  --input-text: #f0fdf4;
 }
 
 /* [3] STAGE + TOPBAR */
 .stage{
-  width: min(96vw, 177.78vh); aspect-ratio: 16/9;
+  width: min(98vw, 177.78vh); height: min(98vh, 56.25vw);
   background: var(--stage-gradient);
   border-radius: var(--radius-stage);
   box-shadow: var(--shadow-stage);
   border: var(--border-stage);
   position: relative; overflow: hidden;
   display: flex; flex-direction: column;
-  padding: clamp(14px, 2.2vw, 40px);
+  padding: clamp(10px, 1.3vw, 22px) clamp(12px, 1.6vw, 28px);
 }
+body.quiz-mode{ padding: 0; }
+body.quiz-mode .stage{ width: 100vw; height: 100vh; border-radius: 0; border-width: 0; box-shadow: none; }
 .stage:fullscreen{ width:100vw; height:100vh; aspect-ratio:auto; border-radius:0; }
 
 .topbar{
@@ -195,7 +233,7 @@ body[data-theme="material"]{
 /* İsim kutusu — aura burada */
 .pill.name-box{
   background: var(--name-box-bg); border-color: var(--name-box-border);
-  color: #ffffff; font-weight: 900;
+  color: var(--name-box-text); font-weight: 900;
   display: none; gap: .6vw;
 }
 .pill.name-box.show{ display: flex; }
@@ -208,7 +246,7 @@ body[data-theme="material"]{
 /* Sınıf serisi kutusu — aura burada */
 .pill.class-streak{
   background: var(--streak-box-bg); border-color: var(--streak-box-border);
-  color: #ffffff; font-weight: 900;
+  color: var(--streak-box-text); font-weight: 900;
   display: none;
 }
 .pill.class-streak.show{ display: flex; }
@@ -288,11 +326,12 @@ body[data-theme="material"]{
 .card{
   background: var(--card-bg); color: var(--card-text);
   border-radius: clamp(12px,1.2vw,22px);
-  padding: clamp(14px,1.8vw,32px);
-  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  padding: clamp(16px,2vw,34px) clamp(18px,2.4vw,42px);
+  box-shadow: 0 20px 50px rgba(0,0,0,.30);
   display: flex; flex-direction: column;
-  gap: clamp(10px,1.1vw,20px);
-  flex: 0 1 auto; max-height: 100%; min-height: 0;
+  justify-content: space-between;
+  gap: clamp(12px,1.4vw,24px);
+  flex: 1 1 auto; min-height: 0; max-height: 100%;
   overflow: hidden; position: relative;
 }
 .card.state-correct{ background: linear-gradient(135deg, #dcfce7, #bbf7d0); box-shadow: 0 0 0 clamp(3px,.3vw,6px) #22c55e, 0 20px 60px rgba(34,197,94,.35); }
@@ -353,11 +392,11 @@ body[data-theme="material"]{
   100%{ opacity: 0; transform: translate(-50%, -220%) scale(1.8); }
 }
 
-/* Soru metni — kart sınıra dayanana kadar tam boyut, sığmazsa JS ile kademeli küçülme */
+/* Soru metni — 65 inç tahta için sabit standart boyut, yalnızca taşarsa küçülür */
 .q-text{
-  font-size: clamp(28px, 4vw, 80px); font-weight: 800; line-height: 1.2;
-  color: var(--card-text); flex: 0 1 auto; min-height: 0;
-  display: block; overflow: hidden;
+  font-size: clamp(26px, 3.2vw, 56px); font-weight: 800; line-height: 1.25;
+  color: var(--card-text); flex: 1 1 auto; min-height: 0;
+  display: flex; align-items: center; overflow: hidden;
   padding-right: .5vw;
   overflow-wrap: break-word;
   word-break: break-word;
@@ -423,12 +462,20 @@ body[data-theme="material"]{
 .answers-multi{ display: flex; flex-direction: column; gap: clamp(10px,1.2vw,18px); }
 .multi-chips{ display: flex; flex-wrap: wrap; gap: clamp(8px,.9vw,14px); }
 .btn-chip{
-  padding: clamp(10px,1.1vw,16px) clamp(16px,1.6vw,26px);
+  display: inline-flex; align-items: center; gap: clamp(8px,.8vw,14px);
+  padding: clamp(10px,1.2vw,18px) clamp(16px,1.7vw,28px) clamp(10px,1.2vw,18px) clamp(10px,1vw,14px);
   border-radius: 999px; border: 2px solid #cbd5e1;
   background: #f8fafc; color: #0f172a;
-  font-size: clamp(13px,1.35vw,22px); font-weight: 800;
+  font-size: clamp(15px,1.6vw,26px); font-weight: 800;
   cursor: pointer; transition: all .15s;
 }
+.btn-chip .opt-idx{
+  display: inline-flex; align-items: center; justify-content: center;
+  width: clamp(28px,2.5vw,42px); height: clamp(28px,2.5vw,42px);
+  border-radius: 50%; background: #0f172a; color: #ffffff;
+  font-weight: 900; font-size: .82em; flex: 0 0 auto;
+}
+.btn-chip.selected .opt-idx{ background: rgba(255,255,255,.28); color: #ffffff; }
 .btn-chip:hover:not(:disabled){ transform: translateY(-2px); border-color: #94a3b8; }
 .btn-chip.selected{ background: linear-gradient(135deg, #22c55e, #16a34a); color: #ffffff; border-color: #16a34a; box-shadow: 0 0 0 3px rgba(34,197,94,.25); }
 .btn-chip:disabled{ cursor: default; }
@@ -460,13 +507,20 @@ body[data-theme="material"]{
 .cat-buttons[data-count="3"]{ grid-template-columns: repeat(3,1fr); }
 .cat-buttons[data-count="4"]{ grid-template-columns: 1fr 1fr; }
 .btn-category{
-  padding: clamp(14px,1.6vw,24px) clamp(16px,1.8vw,28px);
+  display: flex; align-items: center; justify-content: center; gap: clamp(10px,1vw,16px);
+  padding: clamp(16px,1.9vw,28px) clamp(16px,1.8vw,28px);
   background: linear-gradient(135deg, #f97316, #ea580c);
-  color: #ffffff; border: none; border-radius: clamp(10px,1vw,16px);
-  font-size: clamp(16px,1.8vw,32px); font-weight: 900;
+  color: #ffffff; border: none; border-radius: clamp(12px,1.1vw,18px);
+  font-size: clamp(16px,1.9vw,32px); font-weight: 900;
   cursor: pointer; letter-spacing: .3px;
-  box-shadow: 0 10px 25px rgba(234,88,12,.35);
+  box-shadow: 0 10px 25px rgba(0,0,0,.22);
   transition: transform .12s, filter .12s;
+}
+.btn-category .opt-idx{
+  display: inline-flex; align-items: center; justify-content: center;
+  width: clamp(30px,2.7vw,46px); height: clamp(30px,2.7vw,46px);
+  border-radius: 10px; background: rgba(0,0,0,.25); color: #ffffff;
+  font-weight: 900; font-size: .8em; flex: 0 0 auto;
 }
 .btn-category:hover:not(:disabled){ transform: translateY(-2px); filter: brightness(1.05); }
 .btn-category:disabled{ cursor: default; }
@@ -635,7 +689,7 @@ details.manual-topic-area[open] > summary{ margin-bottom: 8px; }
 .manual-topic-input-row{ display: grid; grid-template-columns: 1fr auto; gap: .8vw; align-items: stretch; }
 .manual-topic-input-row textarea{ min-height: clamp(46px,6vh,80px); font-family: system-ui, sans-serif; font-size: clamp(11px,.9vw,14px); }
 .manual-topic-chips{ display: flex; flex-wrap: wrap; gap: .35vw; max-height: clamp(60px,8vh,100px); overflow-y: auto; padding: 3px 0; }
-.manual-topic-chip{ display: inline-flex; align-items: center; gap: .3vw; background: linear-gradient(135deg, rgba(20,184,166,.35), rgba(6,182,212,.35)); border: 1px solid rgba(20,184,166,.55); color: #ffffff; border-radius: 999px; padding: clamp(2px,.25vw,5px) clamp(6px,.6vw,10px); font-size: clamp(9px,.8vw,12px); font-weight: 700; }
+.manual-topic-chip{ display: inline-flex; align-items: center; gap: .3vw; background: var(--chip-bg); border: 1px solid var(--chip-border); color: var(--chip-text); border-radius: 999px; padding: clamp(2px,.25vw,5px) clamp(6px,.6vw,10px); font-size: clamp(9px,.8vw,12px); font-weight: 700; }
 .manual-topic-chip .x{ cursor: pointer; font-weight: 900; opacity: .75; }
 .manual-topic-chip .x:hover{ opacity: 1; }
 
@@ -666,7 +720,7 @@ input[type=file]::file-selector-button{ cursor: pointer; border: none; border-ra
 /* Students */
 .students-input-row{ display: grid; grid-template-columns: 1fr auto; gap: .8vw; align-items: stretch; }
 .student-chips{ display: flex; flex-wrap: wrap; gap: .35vw; max-height: clamp(70px,9vh,120px); overflow-y: auto; padding: 4px 0; }
-.student-chip{ display: inline-flex; align-items: center; gap: .3vw; background: linear-gradient(135deg, rgba(124,58,237,.35), rgba(37,99,235,.35)); border: 1px solid rgba(139,92,246,.55); color: #ffffff; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
+.student-chip{ display: inline-flex; align-items: center; gap: .3vw; background: var(--chip-bg); border: 1px solid var(--chip-border); color: var(--chip-text); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
 .student-chip .x{ cursor: pointer; font-weight: 900; opacity: .7; }
 .student-chip .x:hover{ opacity: 1; }
 
@@ -935,6 +989,244 @@ body.setup-mode .brand{ font-size: 14px; }
   .result-summary-box .badges{ justify-content: center; }
 }
 
+
+/* ═══ [16] BENTO HIZLI BAŞLATMA (MODERN ANA SAYFA) ═══ */
+body.setup-mode{ padding: 0; align-items: stretch; overflow-y: auto; overflow-x: hidden; }
+body.setup-mode .stage{ width: 100vw; height: auto; min-height: 100vh; border-radius: 0; border-width: 0; box-shadow: none; padding: 12px clamp(14px,2.5vw,36px) 28px; overflow: visible; }
+#setupScreen{ max-width: 1180px; width: 100%; margin: 0 auto; gap: 12px; padding: 4px 2px 16px; }
+#setupScreen .dash-header{ align-items: center; justify-content: space-between; gap: 12px; padding: 2px 0 4px; }
+#setupScreen .dash-header h1{ font-size: clamp(22px,2vw,30px); }
+.bento-top-tools{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; }
+.remote-pop{ position: relative; }
+.remote-pop-panel{
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
+  background: var(--surface); border: 1.5px solid var(--dash-panel-border);
+  border-radius: 16px; padding: 14px; width: 270px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.remote-pop-panel.hidden{ display: none; }
+.remote-pop-panel .rp-row{ display: flex; gap: 6px; align-items: center; }
+.remote-pop-panel .code-input{ flex: 1; width: auto; height: 40px; }
+
+.bento-resume{
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: var(--dash-panel-bg); border: 1.5px solid var(--dash-accent);
+  border-radius: 14px; padding: 8px 14px;
+}
+.bento-resume.hidden{ display: none !important; }
+.bento-resume .br-left{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* 4 Büyük Quiz Türü Kartı */
+.bento-types{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+}
+.bento-type-card{
+  appearance: none; -webkit-appearance: none; cursor: pointer; text-align: left;
+  background: var(--dash-panel-bg); border: 2px solid var(--dash-panel-border);
+  border-radius: 18px; padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+  color: var(--dash-text); transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
+}
+.bento-type-card:hover{ transform: translateY(-2px); border-color: var(--dash-accent); }
+.bento-type-card .bt-icon{
+  width: 44px; height: 44px; border-radius: 12px; flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+  background: rgba(148,163,184,.18);
+}
+.bento-type-card .bt-text{ display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bento-type-card .bt-name{ font-size: 16px !important; font-weight: 900; line-height: 1.15; }
+.bento-type-card .bt-sub{ font-size: 12px !important; color: var(--dash-text-dim); font-weight: 600; }
+.bento-type-card.active{
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-color: transparent; color: #ffffff;
+  box-shadow: 0 10px 26px rgba(0,0,0,.25);
+}
+.bento-type-card.active .bt-icon{ background: rgba(255,255,255,.22); }
+.bento-type-card.active .bt-sub{ color: rgba(255,255,255,.88); }
+
+/* 3 Ana Bento Kontrol Kartı */
+.bento-grid{
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.bento-card{
+  background: var(--dash-panel-bg); border: 1.5px solid var(--dash-panel-border);
+  border-radius: 18px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.bento-card-head{
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 14px !important; font-weight: 900; color: var(--dash-text);
+}
+.bento-card-head .bch-badge{
+  font-size: 12px !important; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+  background: var(--chip-bg); color: var(--chip-text); border: 1px solid var(--chip-border);
+}
+.bento-seg{
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  background: var(--dash-input-bg); border: 1px solid var(--dash-input-border);
+  border-radius: 12px; padding: 4px;
+}
+.bento-seg button{
+  border: 0; border-radius: 9px; padding: 8px 6px; cursor: pointer;
+  background: transparent; color: var(--dash-text-dim); font-weight: 800;
+  font-size: 13px !important; transition: background .15s, color .15s;
+}
+.bento-seg button.active{
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #ffffff;
+}
+.bento-quick-nums{
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+}
+.bq-item{
+  background: var(--dash-input-bg); border: 1px solid var(--dash-input-border);
+  border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.bq-item .bq-lbl{ font-size: 11px !important; font-weight: 800; color: var(--dash-text-dim); text-transform: uppercase; letter-spacing: .4px; }
+.bq-ctrl{ display: flex; align-items: center; gap: 6px; }
+.bq-ctrl button{
+  width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--dash-input-border);
+  background: var(--ghost-bg); color: var(--dash-text); font-weight: 900; font-size: 16px !important;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1;
+}
+.bq-ctrl b{ font-size: 16px !important; font-weight: 900; min-width: 28px; text-align: center; color: var(--dash-text); }
+
+.bento-card-actions{ display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+.bento-card-actions .btn{ flex: 1; justify-content: center; padding: 8px 10px !important; font-size: 13px !important; }
+.bento-mini-select{
+  width: 100%; border-radius: 10px; border: 1.5px solid var(--dash-input-border);
+  background: var(--dash-input-bg); color: var(--dash-input-text);
+  padding: 8px 10px; font-weight: 700; font-size: 13px !important; outline: none;
+}
+
+/* Detay Paneli (açılıp kapanan temiz sekmeler) */
+.bento-drawer{
+  background: var(--dash-panel-bg); border: 1.5px solid var(--dash-panel-border);
+  border-radius: 18px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.bento-drawer.hidden{ display: none !important; }
+.bento-drawer-bar{
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px; border-bottom: 1px solid var(--dash-panel-border);
+  flex-wrap: wrap;
+}
+.bento-drawer-bar .dash-tabs{ border: 0; position: static; background: transparent; padding: 0; gap: 6px; }
+.bento-drawer-bar .dash-tab{ border-radius: 10px; border: 1px solid transparent; margin: 0; padding: 7px 14px !important; font-size: 13px !important; }
+.bento-drawer-bar .dash-tab.active{ border-color: transparent; }
+.bento-drawer .dash-tab-body{ padding: 12px 14px; }
+
+/* Alt Başlatma Barı */
+.bento-footer{
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  position: sticky; bottom: 0; z-index: 6; padding: 10px 0 12px; margin-top: auto;
+  background: linear-gradient(to bottom, transparent, var(--stage-gradient) 32%);
+}
+.bento-summary{ display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 960px){
+  .bento-types{ grid-template-columns: repeat(2, 1fr); }
+  .bento-grid{ grid-template-columns: 1fr; }
+}
+@media (max-width: 560px){
+  body.setup-mode .stage{ padding: 10px 10px 0; }
+  #setupScreen{ padding: 2px 0 12px; overflow-x: hidden; }
+  .bento-types{ grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bento-type-card{ padding: 10px 10px; gap: 8px; min-width: 0; }
+  .bento-type-card .bt-icon{ width: 34px; height: 34px; font-size: 17px; }
+  .bento-type-card .bt-name{ font-size: 13px !important; }
+  .bento-type-card .bt-sub{ display: none; }
+  .bento-card{ padding: 12px; min-width: 0; overflow: hidden; }
+  .bento-card-head .bch-badge{ white-space: nowrap; flex-shrink: 0; }
+  .bento-seg button{ padding: 7px 4px; font-size: 12px !important; }
+  .bq-ctrl{ gap: 4px; }
+  .bq-ctrl button{ width: 24px; height: 24px; }
+  .bento-footer{ flex-direction: column; align-items: stretch; padding: 8px 0 10px; }
+  .bento-footer .dash-stats{ display: none; }
+  .bento-footer .btn-big{ width: 100%; justify-content: center; }
+}
+
+
+/* ═══ [17] V5: ÜST BAR BAŞLAT, YAZILABİLİR SAYILAR, TAM EKRAN DRAWER, BÜYÜK QR, SOL ALT KOD ═══ */
+.bento-header-right{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.bento-top-stats{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bento-top-stats .stat-card{ padding: 5px 10px !important; border-radius: 10px !important; gap: 5px !important; flex-direction: row !important; align-items: baseline !important; min-width: 0 !important; }
+.bento-top-stats .stat-card .s-label{ font-size: 11px !important; }
+.bento-top-stats .stat-card .s-value{ font-size: 14px !important; }
+
+.bq-ctrl input[type="number"]{
+  width: 48px; text-align: center; padding: 3px 2px;
+  border-radius: 8px; border: 1px solid var(--dash-input-border);
+  background: var(--surface); color: var(--dash-text);
+  font-size: 15px !important; font-weight: 900; outline: none;
+  -moz-appearance: textfield;
+}
+.bq-ctrl input[type="number"]::-webkit-outer-spin-button,
+.bq-ctrl input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance: none; margin: 0; }
+.bq-ctrl input[type="number"]:focus{ border-color: var(--dash-input-focus); box-shadow: 0 0 0 2px rgba(96,165,250,.3); }
+
+/* Tek sayfada aşağı açılan & rahat kaydırılan detay paneli (ikinci sayfa yok!) */
+.bento-drawer{
+  position: static !important;
+  background: var(--dash-panel-bg);
+  border: 1.5px solid var(--dash-panel-border);
+  border-radius: 18px;
+  padding: 0;
+  display: block;
+  overflow: visible;
+  flex: 0 0 auto;
+}
+.bento-drawer.hidden{ display: none !important; }
+.bento-drawer-bar{
+  width: 100%;
+  background: transparent;
+  border-bottom: 1.5px solid var(--dash-panel-border);
+  border-radius: 0;
+  padding: 10px 14px !important;
+}
+.bento-drawer .dash-tab-body{
+  width: 100%;
+  overflow: visible;
+  padding: 14px 16px 20px !important;
+}
+.bento-opt-row{
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 2px;
+}
+.bento-opt-row.hidden{ display: none !important; }
+.bento-opt-row .bol{ font-size: 12px !important; font-weight: 800; color: var(--dash-text-dim); white-space: nowrap; }
+.bento-opt-pills{ display: flex; gap: 4px; flex-wrap: wrap; }
+.bento-opt-pills button{
+  border: 1px solid var(--dash-input-border); background: var(--dash-input-bg);
+  color: var(--dash-text-dim); border-radius: 8px; padding: 4px 9px;
+  font-size: 12px !important; font-weight: 800; cursor: pointer;
+}
+.bento-opt-pills button.active{
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-color: transparent; color: #ffffff;
+}
+
+/* Büyük, uzaktan okunabilen QR kodlar */
+#lbQr{ width: min(260px, 36vh) !important; height: min(260px, 36vh) !important; padding: 10px !important; border-radius: 14px !important; }
+.pause-menu-box .rm-qr-img{ width: min(260px, 36vh) !important; height: min(260px, 36vh) !important; padding: 10px !important; border-radius: 14px !important; }
+#remoteModal .rm-qr-img{ width: min(56vh, 78vw) !important; height: auto !important; padding: 14px !important; }
+#qrModal img{ width: min(68vh, 82vw) !important; }
+
+/* Sol alt bağlantı & kod rozeti */
+#remoteBadge{
+  position: fixed; bottom: 14px; left: 14px; right: auto !important; z-index: 210;
+  background: rgba(15,23,42,.92); color: #fff;
+  padding: 7px 14px; border-radius: 999px;
+  font-weight: 800; font-size: 13px;
+  border: 2px solid #22c55e; box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  font-family: system-ui, sans-serif; cursor: pointer;
+}
+#remoteBadge.off{ border-color: #f59e0b; }
+
+/* Alt butonların sol alt rozetle çakışmaması */
+body.quiz-mode .bottombar .left{ padding-left: 4px; }
+
 /* Okunabilirlik / erişilebilirlik */
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -962,14 +1254,15 @@ body.setup-mode .brand{ font-size: 14px; }
         <div class="theme-menu-panel hidden" id="themeMenuPanel">
           <button class="theme-opt" data-theme-opt="oyunsu"><span class="swatches"><span class="swatch" style="background:#2563eb"></span><span class="swatch" style="background:#f97316"></span><span class="swatch" style="background:#facc15"></span></span>Oyunsu</button>
           <button class="theme-opt" data-theme-opt="neo"><span class="swatches"><span class="swatch" style="background:#ff4d8d"></span><span class="swatch" style="background:#2563eb"></span><span class="swatch" style="background:#fef3c7"></span></span>Neo-brutalist</button>
-          <button class="theme-opt" data-theme-opt="material"><span class="swatches"><span class="swatch" style="background:#14b8a6"></span><span class="swatch" style="background:#0ea5e9"></span><span class="swatch" style="background:#e2e8f0"></span></span>Material</button>
+          <button class="theme-opt" data-theme-opt="material"><span class="swatches"><span class="swatch" style="background:#0f766e"></span><span class="swatch" style="background:#0369a1"></span><span class="swatch" style="background:#dbeafe"></span></span>Okyanus (Açık)</button>
+          <button class="theme-opt" data-theme-opt="orman"><span class="swatches"><span class="swatch" style="background:#065f46"></span><span class="swatch" style="background:#f59e0b"></span><span class="swatch" style="background:#34d399"></span></span>Zümrüt Tahta</button>
           <div class="theme-sep"></div>
-          <label class="theme-per-type-row">Her tür için ayrı tema <input type="checkbox" id="themePerType"></label>
-          <div class="theme-per-type-list" id="themePerTypeList">
-            <div class="theme-per-type-row">Doğru–Yanlış <select data-type-theme="tf"><option value="oyunsu">Oyunsu</option><option value="neo">Neo</option><option value="material">Material</option></select></div>
-            <div class="theme-per-type-row">Çoktan Seçmeli <select data-type-theme="mc"><option value="oyunsu">Oyunsu</option><option value="neo">Neo</option><option value="material">Material</option></select></div>
-            <div class="theme-per-type-row">Çok Doğrulu <select data-type-theme="multi"><option value="oyunsu">Oyunsu</option><option value="neo">Neo</option><option value="material">Material</option></select></div>
-            <div class="theme-per-type-row">Kategori <select data-type-theme="category"><option value="oyunsu">Oyunsu</option><option value="neo">Neo</option><option value="material">Material</option></select></div>
+          <label class="theme-per-type-row">Her tür için ayrı tema <input type="checkbox" id="themePerType" checked></label>
+          <div class="theme-per-type-list show" id="themePerTypeList">
+            <div class="theme-per-type-row">Doğru–Yanlış <select data-type-theme="tf"><option value="oyunsu" selected>Oyunsu</option><option value="material">Okyanus</option><option value="neo">Neo</option><option value="orman">Zümrüt</option></select></div>
+            <div class="theme-per-type-row">Çoktan Seçmeli <select data-type-theme="mc"><option value="oyunsu">Oyunsu</option><option value="material" selected>Okyanus</option><option value="neo">Neo</option><option value="orman">Zümrüt</option></select></div>
+            <div class="theme-per-type-row">Çok Doğrulu <select data-type-theme="multi"><option value="oyunsu">Oyunsu</option><option value="material">Okyanus</option><option value="neo" selected>Neo</option><option value="orman">Zümrüt</option></select></div>
+            <div class="theme-per-type-row">Kategori <select data-type-theme="category"><option value="oyunsu">Oyunsu</option><option value="material">Okyanus</option><option value="neo">Neo</option><option value="orman" selected>Zümrüt</option></select></div>
           </div>
         </div>
       </div>
@@ -985,32 +1278,150 @@ body.setup-mode .brand{ font-size: 14px; }
       <div class="dash-header">
         <div class="dash-title-block">
           <h1>Answer <span class="accent">Now</span></h1>
-          <p>Konu seç → soruları hazırla → sınıfı seç → başlat</p>
+          <p>Hızlı başlat · dersten hemen sonra saniyeler içinde çöz</p>
         </div>
-        <span class="row-btns">
-          <small>Quiz türü</small>
-          <select id="typeSelect" class="code-input mode-sel">
-            <option value="tf">✔✘ Doğru–Yanlış</option>
-            <option value="mc">🔤 Çoktan Seçmeli</option>
-            <option value="multi">☑ Çok Doğrulu</option>
-            <option value="category">🏷 Kategori</option>
-          </select>
-          <select id="modeSelect" class="code-input mode-sel">
-            <option value="turn">🎓 Sınıf Sırası (tahta)</option>
-            <option value="solo">🏆 Canlı Yarışma · Bireysel</option>
-            <option value="team">🏆 Canlı Yarışma · Takım</option>
-          </select>
-          <button class="btn ghost" id="btnRemote">📱 Telefonla Yönet</button>
-          <input id="codeInput" class="code-input" maxlength="6" placeholder="KOD" autocomplete="off">
-          <button class="btn ghost" id="btnCodeConnect">🔗 Kodla Bağlan</button>
-        </span>
-        <div class="dash-section hidden" id="resumeBox" style="display:flex;gap:.8vw;align-items:center;flex-wrap:wrap">
-          <button class="btn" id="btnResumeSession">▶ Kaldığı yerden devam et</button>
-          <small id="resumeInfo" style="margin:0"></small>
-          <button class="btn ghost" id="btnDropSession">🗑️ Kaydı sil</button>
+        <div class="bento-header-right">
+          <div class="bento-top-stats dash-stats">
+            <div class="stat-card"><span class="s-label">Konu</span><span class="s-value" id="statTopicCount">0</span></div>
+            <div class="stat-card"><span class="s-label">Soru</span><span class="s-value" id="statQuestionCount">0</span></div>
+            <div class="stat-card"><span class="s-label">Öğrenci</span><span class="s-value" id="statStudentCount">0</span></div>
+            <div class="stat-card"><span class="s-label">Süre</span><span class="s-value" id="statTimePerQ">20s</span></div>
+          </div>
+          <div class="remote-pop" id="remoteToolWrap">
+            <button class="btn ghost" id="btnRemoteTool">📱 Telefon ▾</button>
+            <div class="remote-pop-panel hidden" id="remotePopPanel">
+              <button class="btn" id="btnRemote" style="width:100%;justify-content:center">📱 Tahtayı Telefondan Yönet</button>
+              <div style="font-size:12px;font-weight:700;color:var(--dash-text-dim);text-align:center">veya kodu girip bu cihazdan yönet</div>
+              <div class="rp-row">
+                <input id="codeInput" class="code-input" maxlength="6" placeholder="KOD" autocomplete="off">
+                <button class="btn ghost" id="btnCodeConnect">🔗 Bağlan</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-big" id="btnStart" style="padding:10px 22px !important;font-size:15px !important">🚀 Quiz'i Başlat</button>
         </div>
       </div>
 
+      <!-- Kaldığı yerden devam -->
+      <div class="bento-resume hidden" id="resumeBox">
+        <div class="br-left">
+          <button class="btn" id="btnResumeSession">▶ Kaldığı yerden devam et</button>
+          <small id="resumeInfo" style="margin:0;font-weight:700;color:var(--dash-text)"></small>
+        </div>
+        <button class="btn ghost" id="btnDropSession">🗑️ Kaydı sil</button>
+      </div>
+
+      <!-- Gizli native selectler (mevcut JS eventleriyle %100 uyum için) -->
+      <select id="typeSelect" class="hidden" aria-hidden="true">
+        <option value="tf">✔✘ Doğru–Yanlış</option>
+        <option value="mc">🔤 Çoktan Seçmeli</option>
+        <option value="multi">☑ Çok Doğrulu</option>
+        <option value="category">🏷 Kategori</option>
+      </select>
+      <select id="modeSelect" class="hidden" aria-hidden="true">
+        <option value="turn">🎓 Sınıf Sırası (tahta)</option>
+        <option value="solo">🏆 Canlı Yarışma · Bireysel</option>
+        <option value="team">🏆 Canlı Yarışma · Takım</option>
+      </select>
+
+      <!-- 1. SATIR: 4 Büyük Quiz Türü Kartı -->
+      <div class="bento-types" id="bentoTypes">
+        <button type="button" class="bento-type-card active" data-bento-type="tf">
+          <span class="bt-icon">✔✘</span>
+          <span class="bt-text"><span class="bt-name">Doğru–Yanlış</span><span class="bt-sub">Hızlı seri · D / Y</span></span>
+        </button>
+        <button type="button" class="bento-type-card" data-bento-type="mc">
+          <span class="bt-icon">🔤</span>
+          <span class="bt-text"><span class="bt-name">Çoktan Seçmeli</span><span class="bt-sub">A · B · C · D</span></span>
+        </button>
+        <button type="button" class="bento-type-card" data-bento-type="multi">
+          <span class="bt-icon">☑</span>
+          <span class="bt-text"><span class="bt-name">Çok Doğrulu</span><span class="bt-sub">1 · 2 · 3 · 4</span></span>
+        </button>
+        <button type="button" class="bento-type-card" data-bento-type="category">
+          <span class="bt-icon">🏷</span>
+          <span class="bt-text"><span class="bt-name">Kategori</span><span class="bt-sub">1 · 2 · 3 · 4</span></span>
+        </button>
+      </div>
+
+      <!-- 2. SATIR: 3 Hızlı Kontrol Kartı -->
+      <div class="bento-grid">
+        <!-- Kart 1: Mod & Sınıf -->
+        <div class="bento-card">
+          <div class="bento-card-head">
+            <span>🎓 Mod &amp; Sınıf</span>
+            <span class="bch-badge" id="bentoStudentBadge">0 öğrenci</span>
+          </div>
+          <div class="bento-seg" id="bentoModeSeg">
+            <button type="button" class="active" data-bento-mode="turn">🎓 Tahta</button>
+            <button type="button" data-bento-mode="solo">🏆 Bireysel</button>
+            <button type="button" data-bento-mode="team">👥 Takım</button>
+          </div>
+          <select id="bentoClassQuick" class="bento-mini-select" aria-label="Hızlı sınıf seçimi">
+            <option value="">— Hızlı sınıf seç —</option>
+          </select>
+          <div class="bento-card-actions">
+            <button type="button" class="btn ghost" data-open-drawer="students">👥 Sınıfı Düzenle</button>
+          </div>
+        </div>
+
+        <!-- Kart 2: Hızlı Ayarlar -->
+        <div class="bento-card">
+          <div class="bento-card-head">
+            <span>⏱ Hızlı Ayarlar</span>
+            <span class="bch-badge" id="bentoDiffBadge">Orta</span>
+          </div>
+          <div class="bento-quick-nums">
+            <div class="bq-item">
+              <span class="bq-lbl">Soru</span>
+              <div class="bq-ctrl">
+                <button type="button" data-step="questionCountInput" data-d="-1">−</button>
+                <input type="number" id="bqCount" min="1" max="200" value="10" aria-label="Quiz soru sayısı">
+                <button type="button" data-step="questionCountInput" data-d="1">+</button>
+              </div>
+            </div>
+            <div class="bq-item">
+              <span class="bq-lbl">Süre (sn)</span>
+              <div class="bq-ctrl">
+                <button type="button" data-step="timePerQuestion" data-d="-5">−</button>
+                <input type="number" id="bqTime" min="5" max="300" value="20" aria-label="Soru süresi">
+                <button type="button" data-step="timePerQuestion" data-d="5">+</button>
+              </div>
+            </div>
+            <div class="bq-item">
+              <span class="bq-lbl">Bonus</span>
+              <div class="bq-ctrl">
+                <button type="button" data-step="bonusCount" data-d="-1">−</button>
+                <input type="number" id="bqBonus" min="0" max="20" value="3" aria-label="Bonus soru sayısı">
+                <button type="button" data-step="bonusCount" data-d="1">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="bento-opt-row hidden" id="bentoOptRow">
+            <span class="bol" id="bentoOptLabel">Şık sayısı</span>
+            <div class="bento-opt-pills" id="bentoOptPills"></div>
+          </div>
+          <div class="bento-card-actions">
+            <button type="button" class="btn ghost" data-open-drawer="settings">⚙ Tüm Ayarlar</button>
+          </div>
+        </div>
+
+        <!-- Kart 3: Konu & Soru Havuzu -->
+        <div class="bento-card">
+          <div class="bento-card-head">
+            <span>📄 Sorular &amp; Konu</span>
+            <span class="bch-badge" id="bentoPoolBadge">0 / 13</span>
+          </div>
+          <div class="pool-bar" style="height:10px"><i id="bentoPoolBar"></i></div>
+          <small id="bentoTopicSummary" style="color:var(--dash-text-dim);font-weight:700">Konu seçilmedi</small>
+          <div class="bento-card-actions">
+            <button type="button" class="btn ghost" data-open-drawer="topic">📚 Konu Seç</button>
+            <button type="button" class="btn" data-open-drawer="questions">➕ Prompt &amp; JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canlı Yarışma Lobisi (yalnızca Bireysel / Takım modunda açılır) -->
       <div id="lobby" class="dash-section hidden">
         <div class="lobby-top">
           <img id="lbQr" alt="QR" class="hidden">
@@ -1029,14 +1440,18 @@ body.setup-mode .brand{ font-size: 14px; }
         <div id="lbList" class="lb-list"></div>
       </div>
 
-      <div class="dash-tabs">
-        <button class="dash-tab active" data-tab="settings">⚙️ 1 · Ayarlar</button>
-        <button class="dash-tab" data-tab="topic">📚 2 · Konu <span class="tab-count" id="tabTopicCount">0</span></button>
-        <button class="dash-tab" data-tab="students">👥 3 · Sınıf <span class="tab-count" id="tabStudentCount">0</span></button>
-        <button class="dash-tab" data-tab="questions">📄 4 · Sorular <span class="tab-count" id="tabQuestionCount">0</span></button>
-      </div>
-
-      <div class="dash-tab-body">
+      <!-- Açılır Detay Paneli (Konu / Sınıf / Ayarlar / Sorular) -->
+      <div class="bento-drawer hidden" id="bentoDrawer">
+        <div class="bento-drawer-bar">
+          <div class="dash-tabs">
+            <button class="dash-tab" data-tab="settings">⚙️ Ayarlar</button>
+            <button class="dash-tab" data-tab="topic">📚 Konu <span class="tab-count" id="tabTopicCount">0</span></button>
+            <button class="dash-tab" data-tab="students">👥 Sınıf <span class="tab-count" id="tabStudentCount">0</span></button>
+            <button class="dash-tab" data-tab="questions">📄 Sorular <span class="tab-count" id="tabQuestionCount">0</span></button>
+          </div>
+          <button type="button" class="btn ghost" id="btnCloseDrawer" style="padding:6px 12px !important;font-size:13px !important">✕ Paneli Kapat</button>
+        </div>
+        <div class="dash-tab-body">
         <!-- TAB: TOPIC -->
         <div id="tab-topic" class="tab-panel hidden">
           <small class="topic-hint" style="color:var(--dash-text-dim)">Fen Bilimleri: sınıf kartına tıklayıp ünite/bölüm seçin. Diğer dersler için aşağıdaki "Manuel konu" bölümünü açın.</small>
@@ -1074,7 +1489,7 @@ body.setup-mode .brand{ font-size: 14px; }
               <label class="set-row">Aura efektleri (seri parlaması) <input type="checkbox" id="auraOn" checked></label>
             </div>
             <div class="dash-section">
-              <div class="sec-title">🤖 AI Prompt</div>
+              <div class="sec-title">🎯 Soru Zorluğu &amp; Açıklama</div>
               <div class="set-row">Zorluk <span class="seg">
                 <label><input type="radio" name="difficulty" value="kolay"> Kolay</label>
                 <label><input type="radio" name="difficulty" value="orta" checked> Orta</label>
@@ -1099,9 +1514,6 @@ body.setup-mode .brand{ font-size: 14px; }
             </div>
           </div>
         </div>
-
-        <!-- TAB: PROMPT -->
-        <div id="tab-prompt" class="tab-panel hidden"></div>
 
         <!-- TAB: QUESTIONS -->
         <div id="tab-questions" class="tab-panel hidden">
@@ -1174,16 +1586,9 @@ body.setup-mode .brand{ font-size: 14px; }
         </div>
       </div>
 
+      </div><!-- /bentoDrawer -->
       <div class="error" id="setupError"></div>
-      <div class="dash-actions">
-        <div class="dash-stats">
-          <div class="stat-card"><span class="s-label">Konu</span><span class="s-value" id="statTopicCount">0</span></div>
-          <div class="stat-card"><span class="s-label">Soru</span><span class="s-value" id="statQuestionCount">0</span></div>
-          <div class="stat-card"><span class="s-label">Öğrenci</span><span class="s-value" id="statStudentCount">0</span></div>
-          <div class="stat-card"><span class="s-label">Süre</span><span class="s-value" id="statTimePerQ">20s</span></div>
-        </div>
-        <button class="btn btn-big" id="btnStart">🚀 Quiz'i Başlat</button>
-      </div>
+
     </div>
 
     <!-- ═══════════ QUIZ SCREEN ═══════════ -->
@@ -1209,6 +1614,7 @@ body.setup-mode .brand{ font-size: 14px; }
   <div class="bottombar">
     <div class="left">
       <button class="btn ghost hidden" id="btnHome">🏠 Ana Sayfa</button>
+      <button class="btn ghost hidden" id="btnQuizQR">📱 QR / Kod</button>
     </div>
     <div class="right">
       <button class="btn info hidden" id="btnPrev">↩ Geri Al</button>
@@ -1222,10 +1628,11 @@ body.setup-mode .brand{ font-size: 14px; }
   <div class="pause-overlay hidden" id="pauseOverlay">
     <div class="icon">⏸</div>
     <div class="txt">Duraklatıldı</div>
-    <div class="pause-menu-box hidden" id="pausePhoneBox">
-      <div style="font-weight:800; font-size:15px">📱 Telefonla Yönet</div>
+    <div class="pause-menu-box" id="pausePhoneBox">
+      <div style="font-weight:800; font-size:16px" id="pauseQrTitle">📱 Telefonla Yönet / Bağlan</div>
       <img class="rm-qr-img hidden" id="pauseQr" alt="QR">
       <div class="rm-code" id="pauseCode">······</div>
+      <small id="pauseQrStatus" style="color:var(--dash-text-dim);font-weight:700"></small>
       <div class="row-btns">
         <button class="btn ghost" id="btnPauseKick">🔌 Bağlantıyı Kes</button>
         <button class="btn ghost" id="btnPauseNew">🔄 Yeni Kod</button>
@@ -1333,7 +1740,7 @@ body.setup-mode .brand{ font-size: 14px; }
 </div>
 
 <!-- Sağ altta bağlı badge -->
-<div id="remoteBadge" class="hidden" style="position:fixed;bottom:16px;right:16px;z-index:200;background:rgba(15,23,42,.92);color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;border:2px solid #22c55e;box-shadow:0 4px 12px rgba(0,0,0,.3);font-family:system-ui,sans-serif;">📱 Bağlı ✓ · <span id="remoteBadgeCode">······</span></div>
+<div id="remoteBadge" class="hidden" title="QR ve kodu büyüt">📱 <span id="remoteBadgeLabel">Bağlı ✓</span> · <span id="remoteBadgeCode">······</span></div>
 
 <!-- Toast -->
 <div id="toastContainer" class="toast-container"></div>
@@ -1483,8 +1890,8 @@ const QUIZ_TYPES = {
     remoteButtons(q){ return q.options.map((opt, i) => ({ v:i, label:`${String.fromCharCode(65+i)}) ${opt}`, cls:'' })); },
     promptSchema(){ return {
       example: { question:'Hangisi bir gezegen değildir?', options:['Mars','Ay','Venüs'], answer:'B' },
-      rules: '- options: 2–4 string dizi\n- answer: doğru şık (A/B/C/D harfi veya 0-based index)',
-      typeHint: 'Her soruda 2–4 şık olsun. Şıklar kısa ve net; doğru cevap dağılımı dengeli olsun.'
+      rules: '- options: 2–4 çok kısa şık (tercihen 1–2 kelime, en fazla 3–4 kelime; uzun cümle şık yasak)\n- answer: doğru şık (A/B/C/D harfi veya 0-based index)',
+      typeHint: '65 inç tahtada en arka sıradan rahat okunması için her soruda 2–4 çok kısa şık (1–2 kelime) kullan; uzun cümle şık yazma. Doğru cevap dağılımı dengeli olsun.'
     }; }
   },
   multi: {
@@ -1516,7 +1923,7 @@ const QUIZ_TYPES = {
       const chipsRow = document.createElement('div'); chipsRow.className = 'multi-chips';
       q.options.forEach((opt, i) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'btn-chip'; b.textContent = opt;
+        b.type = 'button'; b.className = 'btn-chip'; b.innerHTML = `<span class="opt-idx">${i+1}</span><span class="opt-text">${escapeHtml(opt)}</span>`;
         b.dataset.value = String(i);
         if (ctx.locked) b.disabled = true;
         b.addEventListener('click', () => {
@@ -1552,11 +1959,11 @@ const QUIZ_TYPES = {
       return { correct: net > 0, userLabel: this.formatAnswer(q, selected), correctLabel: this.formatAnswer(q, q.answers), net };
     },
     formatAnswer(q, value){ if (!Array.isArray(value) || !value.length) return '—'; return value.map(i => `${String.fromCharCode(65+i)}) ${q.options[i]}`).join(', '); },
-    remoteButtons(q){ return q.options.map((opt, i) => ({ v:i, label:opt, cls:'' })); },
+    remoteButtons(q){ return q.options.map((opt, i) => ({ v:i, label:`${i+1}) ${opt}`, cls:'' })); },
     promptSchema(){ return {
-      example: { question:'Hangileri hem bitki hem hayvan hücresinde ortak bulunur?', options:['Çekirdek','Kloroplast','Mitokondri','Hücre çeperi'], answers:['A','C'] },
-      rules: '- options: 3–6 string dizi\n- answers: doğru şıkların listesi (harf ["A","C"] veya index [0,2])',
-      typeHint: 'Soruda birden fazla doğru olsun. Doğru şıkların sayısı 2–3 arası; 1 veya tüm şıklar doğru olmasın.'
+      example: { question:'Hangileri bitki ve hayvan hücresinde ortaktır?', options:['Çekirdek','Kloroplast','Mitokondri','Hücre çeperi'], answers:['A','C'] },
+      rules: '- options: 3–6 çok kısa şık (tercihen 1–2 kelime, en fazla 3–4 kelime; uzun cümle şık yasak)\n- answers: doğru şıkların listesi (harf ["A","C"] veya index [0,2])',
+      typeHint: '65 inç tahtada en arka sıradan rahat okunması için şıklar 1–2 kelime (çok kısa) olsun, uzun cümle şık yazma. Doğru şık sayısı 2–3 arası olsun.'
     }; }
   },
   category: {
@@ -1583,12 +1990,11 @@ const QUIZ_TYPES = {
     },
     renderAnswers(root, q, ctx){
       root.innerHTML = ''; root.className = 'answers answers-category';
-      if (q.promptLabel){ const lbl = document.createElement('div'); lbl.className = 'cat-label'; lbl.textContent = q.promptLabel; root.appendChild(lbl); }
       const row = document.createElement('div'); row.className = 'cat-buttons'; row.dataset.count = String(q.categories.length);
       q.categories.forEach((cat, i) => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'btn-answer btn-category';
-        b.textContent = cat; b.dataset.value = String(i);
+        b.innerHTML = `<span class="opt-idx">${i+1}</span><span class="opt-text">${escapeHtml(cat)}</span>`; b.dataset.value = String(i);
         if (ctx.locked) b.disabled = true;
         b.addEventListener('click', () => { if (!state.quiz.locked && !ctx.locked) ctx.onSelect(i); });
         row.appendChild(b);
@@ -1600,11 +2006,11 @@ const QUIZ_TYPES = {
       return { correct: ok, userLabel: (selected !== null && selected !== undefined) ? q.categories[selected] : '—', correctLabel: q.categories[q.answer] };
     },
     formatAnswer(q, value){ return (value === null || value === undefined) ? '—' : (q.categories[value] || '—'); },
-    remoteButtons(q){ return q.categories.map((cat, i) => ({ v:i, label:cat, cls:'' })); },
+    remoteButtons(q){ return q.categories.map((cat, i) => ({ v:i, label:`${i+1}) ${cat}`, cls:'' })); },
     promptSchema(){ return {
-      example: { question:'Kırmızı turnusolu maviye çevirir.', categories:['Asit','Baz','Nötr'], answer:'B', promptLabel:'Kategori: Asit mi, Baz mı, Nötr mü?' },
-      rules: '- categories: 2–4 string dizi\n- answer: doğru kategorinin harfi (A–D) veya 0-based index\n- promptLabel: opsiyonel, soru üstünde görünür',
-      typeHint: 'Kavramı sabit kategorilerden birine atama sorusu. promptLabel kısa ve net olsun.'
+      example: { question:'Kırmızı turnusolu maviye çeviren madde hangisidir?', categories:['Asit','Baz','Nötr'], answer:'B' },
+      rules: '- categories: 2–4 çok kısa kategori adı (1–2 kelime)\n- answer: doğru kategorinin harfi (A–D) veya 0-based index',
+      typeHint: '65 inç tahtada en arka sıradan rahat okunması için kategori adları 1–2 kelime olsun. Soru ne sorulduğunu açıkça söylesin; ek başlık/promptLabel alanı ekleme.'
     }; }
   }
 };
@@ -1624,8 +2030,8 @@ const exampleQuestionsByType = {
     { question:"Hangileri hem bitki hem hayvan hücresinde ortak bulunur?", options:["Çekirdek","Kloroplast","Mitokondri","Hücre çeperi"], answers:["A","C"] }
   ],
   category: [
-    { question:"Kırmızı turnusolu maviye çevirir.", categories:["Asit","Baz","Nötr"], answer:"B", promptLabel:"Kategori: Asit mi, Baz mı, Nötr mü?" },
-    { question:"pH değeri 7'dir.", categories:["Asit","Baz","Nötr"], answer:"C", promptLabel:"Kategori: Asit mi, Baz mı, Nötr mü?" }
+    { question:"Kırmızı turnusolu maviye çeviren madde hangisidir?", categories:["Asit","Baz","Nötr"], answer:"B" },
+    { question:"pH değeri 7 olan madde hangisidir?", categories:["Asit","Baz","Nötr"], answer:"C" }
   ]
 };
 
@@ -1655,14 +2061,14 @@ const state = {
   },
   students: { list: [], stats: [] },
   config: {
-    quizType: 'tf', multiScoring: 'exact',
+    quizType: 'tf', multiScoring: 'exact', optionCount: 'auto',
     timePerQuestion: 20, allowSkip: true, allowPrev: true,
     useBonusPool: true, studentIntroSec: 3
   },
   topics: { activeGrades: new Set(), selectedSections: new Set(), manualTopics: [] },
   ui: {
-    soundOn: true, theme: 'oyunsu', themePerType: false,
-    themeByType: { tf:'oyunsu', mc:'material', multi:'neo', category:'oyunsu' }
+    soundOn: true, theme: 'oyunsu', themePerType: true,
+    themeByType: { tf:'oyunsu', mc:'material', multi:'neo', category:'orman' }
   },
   streaks: {
     classStreak: 0, maxClassStreak: 0,
@@ -1721,7 +2127,7 @@ const btnRefreshPrompt = $('btnRefreshPrompt');
 const dashTabs = document.querySelectorAll('.dash-tab');
 const dashTabPanels = {
   topic: $('tab-topic'), settings: $('tab-settings'),
-  prompt: $('tab-prompt'), questions: $('tab-questions'), students: $('tab-students')
+  questions: $('tab-questions'), students: $('tab-students')
 };
 const questionCounter = $('questionCounter');
 const timerText = $('timerText');
@@ -1899,6 +2305,7 @@ function showScreen(name){
   resultScreen.classList.toggle('hidden', name !== 'result');
   const inQuiz = name === 'quiz';
   btnHome.classList.toggle('hidden', !inQuiz);
+  $('btnQuizQR').classList.toggle('hidden', !inQuiz);
   btnPrev.classList.toggle('hidden', !inQuiz || !state.config.allowPrev);
   btnSkip.classList.toggle('hidden', !inQuiz || !state.config.allowSkip);
   btnPause.classList.toggle('hidden', !inQuiz);
@@ -1907,12 +2314,14 @@ function showScreen(name){
   hudTimer.classList.toggle('hidden', !inQuiz);
   hudTotalTime.classList.toggle('hidden', !inQuiz);
   document.body.classList.toggle('setup-mode', name === 'setup');
+  document.body.classList.toggle('quiz-mode', name === 'quiz');
   if(name === 'setup') refreshResumeBox();
   pauseOverlay.classList.add('hidden');
   studentOverlay.classList.add('hidden');
   state.quiz.paused = false;
   document.body.style.overflow = name === 'result' ? 'hidden' : '';
   updateAura();
+  if(typeof updateRemoteBadge === 'function') updateRemoteBadge();
 }
 function updateHudVisibility(){
   const inQuiz = !quizScreen.classList.contains('hidden');
@@ -2085,7 +2494,7 @@ function buildAIPrompt(){
   const schema = handler.promptSchema();
   lines.push('# Quiz Soruları Üretimi — ' + handler.label);
   lines.push('');
-  lines.push('Sen deneyimli bir öğretmensin. Aşağıda belirtilen sınıf ve konulara göre **' + handler.label + '** formatında quiz soruları üret.');
+  lines.push('Sen deneyimli bir öğretmensin. **2026 Türkiye Yüzyılı Maarif Modeli** müfredatına ve öğrenme çıktılarına %100 uygun, doğrudan kullanıma hazır (düzeltme gerektirmeyen) **' + handler.label + '** formatında quiz soruları üret.');
   lines.push('');
   if(Object.keys(groups).length > 0){
     lines.push('## MÜFREDAT KONULARI');
@@ -2121,10 +2530,34 @@ function buildAIPrompt(){
   lines.push('## ZORLUK SEVİYESİ');
   lines.push(`Zorluk: **${difficultyLabels[difficulty]}**`);
   lines.push('');
-  lines.push('## SORU KURALLARI');
+  const totalTopicsCount = selected.length + state.topics.manualTopics.length;
+  let typeBalanceRule = '';
+  if(type === 'tf'){
+    typeBalanceRule = '- D–Y CEVAP DAĞILIMI (KESİN): Toplam Doğru (true) ve Yanlış (false) sayıları eşit olsun (tek sayıysa fark en fazla 1). Arka arkaya en fazla 2 kez aynı cevap gelsin; D-Y-D-Y veya D-D-Y-Y gibi hiçbir örüntü/desen oluşturma!';
+  } else if(type === 'mc'){
+    typeBalanceRule = '- ŞIK DAĞILIMI (KESİN): Doğru cevap harfleri (A, B, C, D) soru sayısına eşit/orantılı dağılsın. Arka arkaya aynı seçenek (örn. A, A) ASLA doğru olmasın; tahmin edilebilir hiçbir desen oluşturma!';
+  } else if(type === 'multi'){
+    typeBalanceRule = '- ÇOK DOĞRULU KURALI (KESİN): Her soruda EN AZ 2 doğru şık bulunsun; HİÇBİR ZAMAN tüm şıklar doğru olmasın. Doğru şık kombinasyonları arka arkaya tekrarlanmasın.';
+  } else if(type === 'category'){
+    typeBalanceRule = '- KATEGORİ DAĞILIMI (KESİN): Doğru cevaplar tüm kategorilere eşit/orantılı dağılsın; arka arkaya aynı kategori doğru olmasın.';
+  }
+  lines.push('## SORU KURALLARI (KESİN — DÜZELTME GEREKTİRMEYECEK)');
+  lines.push('- **2026 Türkiye Yüzyılı Maarif Modeli:** Sorular yalnızca aşağıda belirtilen sınıf, ünite ve öğrenme çıktılarından gelsin; kazanım dışına KESİNLİKLE çıkma.');
+  lines.push(`- **Orantılı konu dağılımı:** Seçili ${totalTopicsCount} konu/bölüm ile toplam ${make} soru sayısı orantılı dağıtılsın (hiçbir konu boş kalmasın veya aşırı yüklenmesin).`);
   lines.push('- ' + schema.typeHint);
-  lines.push('- Yalnızca belirtilen kazanımlardan sor; her soru tek kavramı ölçsün.');
-  lines.push('- Doğru ve yanlış cevaplar dengeli olsun; "her zaman", "asla" gibi ipucu kelimelerden kaçın.');
+  if(type !== 'tf'){
+    const optC = state.config.optionCount || 'auto';
+    const optName = type === 'category' ? 'kategori' : 'şık';
+    if(optC === 'auto'){
+      lines.push(`- **${optName[0].toUpperCase() + optName.slice(1)} sayısı:** Sorunun doğasına göre dengeli ve uygun sayıda ${optName} kullan (rastgele/çeşitli dağılım).`);
+    } else {
+      lines.push(`- **${optName[0].toUpperCase() + optName.slice(1)} sayısı (KESİN):** Her soruda TAM **${optC}** adet ${optName} bulunsun` + (type === 'category' && String(optC) === '2' ? ' (hızlı ikili karşılaştırma: örn. Isı / Sıcaklık, Kütle / Ağırlık, Bitki / Hayvan).' : '.'));
+    }
+  }
+  lines.push(typeBalanceRule);
+  lines.push('- 65 inç akıllı tahtada en arka sıradan okunabilirlik: soru metni ve tüm seçenekler kısa, net ve öz olsun.');
+  lines.push('- Bilimsel/yazım hatası olmasın; tek net doğru cevap olsun; "her zaman", "asla" gibi ipucu kelimelerden kaçın.');
+  lines.push(`- Ayar özeti: Zorluk = ${difficultyLabels[difficulty]}, Süre = ${timeInput.value || 20} sn, Açıklama = ${includeExp ? 'Evet' : 'Hayır'}` + (type === 'multi' ? `, Puanlama = ${state.config.multiScoring === 'partial' ? 'Kısmi eşleşme' : 'Tam eşleşme'}` : ''));
   lines.push('');
   lines.push('## ÇIKTI ŞABLONU (KESİN)');
   lines.push('Cevabın yalnızca tek bir json kod bloğu olsun; bloğun öncesine ve sonrasına hiçbir şey yazma. Biçim:');
@@ -2367,7 +2800,7 @@ function saveState(){
     manualTopics: state.topics.manualTopics,
     presetKey: presetClassSelect.value,
     settings: {
-      quizType: state.config.quizType, multiScoring: state.config.multiScoring,
+      quizType: state.config.quizType, multiScoring: state.config.multiScoring, optionCount: state.config.optionCount,
       questionCount: parseInt(questionCountInput.value, 10) || 10,
       timePerQuestion: parseInt(timeInput.value, 10) || 20,
       difficulty: document.querySelector('input[name="difficulty"]:checked')?.value || 'orta',
@@ -2394,6 +2827,7 @@ function loadState(){
     if(Array.isArray(st.manualTopics)) state.topics.manualTopics = st.manualTopics.slice();
     if(st.settings){
       if(st.settings.quizType && QUIZ_TYPES[st.settings.quizType]) { state.config.quizType = st.settings.quizType; $('typeSelect').value = st.settings.quizType; }
+      if(st.settings.optionCount !== undefined) state.config.optionCount = st.settings.optionCount;
       if(st.settings.multiScoring){
         state.config.multiScoring = st.settings.multiScoring;
         const msRadio = document.querySelector(`input[name="multiScoring"][value="${st.settings.multiScoring}"]`);
@@ -2628,14 +3062,15 @@ function beginQuestion(){
 function fitQuestionText(){
   if(quizScreen.classList.contains('hidden')) return;
   questionText.style.fontSize = '';
-  // Kart sınıra dayanıp içerik taşana kadar tam boyutta kalsın
-  const maxPx = parseFloat(getComputedStyle(questionText).fontSize) || 64;
-  const minPx = 16;
+  const maxPx = parseFloat(getComputedStyle(questionText).fontSize) || 48;
+  const minPx = 18;
+  const strip = quizScreen.querySelector('.timer-strip');
+  const maxCardH = Math.max(180, quizScreen.clientHeight - (strip ? strip.offsetHeight + 16 : 24));
   let size = maxPx;
-  const step = 1.5;
   let guard = 0;
-  while(guard++ < 80 && size > minPx && (quizCard.scrollHeight > quizCard.clientHeight + 1 || questionText.scrollHeight > questionText.clientHeight + 1)){
-    size = Math.max(minPx, size - step);
+  // Standart boyut yalnızca kart gerçekten taştığında 1.5px adımlarla küçülür
+  while(guard++ < 60 && size > minPx && questionText.scrollHeight > questionText.clientHeight + 4){
+    size = Math.max(minPx, size - 1.5);
     questionText.style.fontSize = size + 'px';
   }
 }
@@ -2891,11 +3326,26 @@ function setPaused(p){
   playClick();
 }
 function updatePauseMenu(){
-  if(rm.conn && rm.conn.open && rm.code){
-    pausePhoneBox.classList.remove('hidden');
+  const isLive = liveMode() !== 'turn';
+  pausePhoneBox.classList.remove('hidden');
+  if(isLive){
+    if(!live.code && !REMOTE_ID) liveHostStart();
+    $('pauseQrTitle').textContent = '🏆 Canlı Yarışma — Öğrenci Katılım QR';
+    pauseQr.src = live.qr || ''; pauseQr.classList.toggle('hidden', !live.qr);
+    pauseCode.textContent = live.code || '······';
+    $('pauseQrStatus').textContent = `${live.players.filter(online).length} / ${live.players.length} öğrenci bağlı`;
+    btnPauseKick.classList.add('hidden');
+    btnPauseNew.classList.add('hidden');
+  } else {
+    if(!rm.code && !REMOTE_ID) hostStart(false);
+    $('pauseQrTitle').textContent = '📱 Telefonla Yönet QR & Kod';
     pauseQr.src = rm.qr || ''; pauseQr.classList.toggle('hidden', !rm.qr);
-    pauseCode.textContent = rm.code;
-  } else pausePhoneBox.classList.add('hidden');
+    pauseCode.textContent = rm.code || '······';
+    const on = !!(rm.conn && rm.conn.open);
+    $('pauseQrStatus').textContent = on ? '✅ Telefon bağlı' : 'Telefonla okutun veya kodu girin';
+    btnPauseKick.classList.toggle('hidden', !on);
+    btnPauseNew.classList.remove('hidden');
+  }
 }
 btnPause.addEventListener('click', () => setPaused(!state.quiz.paused));
 btnResume.addEventListener('click', () => setPaused(false));
@@ -3253,7 +3703,7 @@ $('btnQR').addEventListener('click', async () => {
     if(url.length > 2300){ url = await buildResultURL(false); note = 'Liste uzun — soru ayrıntıları QR\'a sığmadı. '; }
     if(url.length > 2300){ showToast('Sonuç QR için çok büyük', 'warn', 5000); return; }
     const qr = qrcode(0, 'L'); qr.addData(url); qr.make();
-    $('qrImg').src = qr.createDataURL(8, 4);
+    $('qrImg').src = qr.createDataURL(10, 4);
     $('qrNote').textContent = note + (location.protocol === 'file:' ? '⚠️ Dosyadan açıldı; telefon için GitHub Pages gibi adresten yayınlayın.' : 'Telefonda PNG, PDF ve JSON olarak kaydedebilirsiniz.');
     $('qrModal').classList.remove('hidden');
   }catch(e){ showToast('QR oluşturulamadı: ' + e.message, 'error', 5000); }
@@ -3273,7 +3723,7 @@ function liveHostStart(){
   if(typeof Peer === 'undefined' || (live.peer && !live.peer.destroyed)) return;
   live.code = live.code || liveCodeGet();
   const peer = live.peer = new Peer('anl-' + live.code.toLowerCase());
-  peer.on('open', () => { live.retry = 0; const qr = qrcode(0, 'M'); qr.addData(new URL('ogrenci.html', location.origin + location.pathname).href + '?c=' + live.code); qr.make(); live.qr = qr.createDataURL(6, 3); renderLobby(); });
+  peer.on('open', () => { live.retry = 0; const qr = qrcode(0, 'M'); qr.addData(new URL('ogrenci.html', location.origin + location.pathname).href + '?c=' + live.code); qr.make(); live.qr = qr.createDataURL(10, 4); renderLobby(); });
   peer.on('error', e => { if(e.type === 'unavailable-id'){ live.peer = null; try{ peer.destroy(); }catch(x){} if(live.retry++ < 6) setTimeout(liveHostStart, 2000); else { live.code = null; live.retry = 0; try{ localStorage.removeItem('an-livecode'); }catch(x){} liveHostStart(); } } else if(e.type !== 'peer-unavailable') showToast('Canlı bağlantı hatası: ' + e.type, 'error', 5000); });
   peer.on('disconnected', () => { try{ peer.reconnect(); }catch(e){} });
   peer.on('connection', c => c.on('data', m => onLiveMsg(c, m)));
@@ -3451,8 +3901,26 @@ function onRemoteMsg(m){
   setTimeout(pushState, 80);
 }
 function updateRemoteBadge(){
-  if(rm.conn && rm.conn.open && rm.code){ remoteBadge.classList.remove('hidden'); remoteBadgeCode.textContent = rm.code; }
-  else remoteBadge.classList.add('hidden');
+  const isLive = liveMode() !== 'turn';
+  const lbl = $('remoteBadgeLabel');
+  if(isLive && live.code){
+    remoteBadge.classList.remove('hidden');
+    remoteBadge.classList.remove('off');
+    if(lbl) lbl.textContent = `Canlı (${live.players.filter(online).length} bağlı)`;
+    remoteBadgeCode.textContent = live.code;
+  } else if(rm.conn && rm.conn.open && rm.code){
+    remoteBadge.classList.remove('hidden');
+    remoteBadge.classList.remove('off');
+    if(lbl) lbl.textContent = 'Bağlı ✓';
+    remoteBadgeCode.textContent = rm.code;
+  } else if(!quizScreen.classList.contains('hidden')){
+    remoteBadge.classList.remove('hidden');
+    remoteBadge.classList.add('off');
+    if(lbl) lbl.textContent = 'Bağlı değil';
+    remoteBadgeCode.textContent = rm.code || 'QR';
+  } else {
+    remoteBadge.classList.add('hidden');
+  }
 }
 function renderRemoteModal(){
   const on = !!(rm.conn && rm.conn.open);
@@ -3472,7 +3940,7 @@ function hostStart(force){
   const code = newCode(), peer = rm.peer = new Peer('an-' + code.toLowerCase());
   peer.on('error', e => { showToast('Bağlantı hatası: ' + e.type, 'error', 6000); if(e.type === 'unavailable-id') hostStart(true); });
   peer.on('disconnected', () => { try{ peer.reconnect(); }catch(e){} });
-  peer.on('open', () => { rm.code = code; const qr = qrcode(0, 'M'); qr.addData(location.origin + location.pathname + '?r=an-' + code.toLowerCase()); qr.make(); rm.qr = qr.createDataURL(8, 4); renderRemoteModal(); });
+  peer.on('open', () => { rm.code = code; const qr = qrcode(0, 'M'); qr.addData(location.origin + location.pathname + '?r=an-' + code.toLowerCase()); qr.make(); rm.qr = qr.createDataURL(10, 4); renderRemoteModal(); });
   peer.on('connection', c => {
     if(rm.conn){ try{ rm.conn.close(); }catch(e){} clearInterval(rm.timer); }
     rm.conn = c;
@@ -3483,6 +3951,8 @@ function hostStart(force){
 }
 function openRemote(){ $('remoteModal').classList.remove('hidden'); hostStart(false); renderRemoteModal(); }
 $('btnRemote').addEventListener('click', openRemote);
+$('btnQuizQR').addEventListener('click', openRemote);
+remoteBadge.addEventListener('click', openRemote);
 $('btnRemoteClose').addEventListener('click', () => $('remoteModal').classList.add('hidden'));
 $('btnRemoteNew').addEventListener('click', () => hostStart(true));
 $('btnRemoteKick').addEventListener('click', () => { if(rm.conn){ try{ rm.conn.close(); }catch(e){} rm.conn = null; clearInterval(rm.timer); } renderRemoteModal(); showToast('Telefon bağlantısı kesildi', 'warn'); });
@@ -3495,7 +3965,7 @@ $('btnCodeConnect').addEventListener('click', codeConnect);
 $('codeInput').addEventListener('keydown', e => { if(e.key === 'Enter') codeConnect(); });
 
 if(REMOTE_ID){
-  $('btnRemote').parentElement.classList.add('hidden'); $('modeSelect').classList.add('hidden'); btnStart.textContent = '📱 Tahtada Başlat';
+  if($('remoteToolWrap')) $('remoteToolWrap').classList.add('hidden'); $('modeSelect').classList.add('hidden'); btnStart.textContent = '📱 Tahtada Başlat';
   const bar = $('remoteBar'), ui = $('remoteUI'), say = (t, ok) => { bar.textContent = t; bar.classList.toggle('ok', !!ok); bar.classList.remove('hidden'); };
   say('📱 Tahtaya bağlanıyor…'); bar.addEventListener('click', () => { if(!bar.classList.contains('ok')) location.reload(); });
   const peer = new Peer(); let conn = null, last = null, reportShown = false;
@@ -3563,7 +4033,7 @@ soundToggle.addEventListener('click', () => { state.ui.soundOn = !state.ui.sound
 fullscreenToggle.addEventListener('click', () => { if(!document.fullscreenElement){ const de = document.documentElement; (de.requestFullscreen || de.webkitRequestFullscreen || function(){}).call(de); } else { (document.exitFullscreen || document.webkitExitFullscreen || function(){}).call(document); } playClick(); });
 const debouncedSave = debounce(saveState, 400);
 jsonText.addEventListener('input', () => { updateQuestionCount(); debouncedSave(); });
-timeInput.addEventListener('input', () => { updateTimeStat(); debouncedSave(); });
+timeInput.addEventListener('input', () => { updateTimeStat(); updatePrompt(); debouncedSave(); });
 questionCountInput.addEventListener('input', () => { updatePrompt(); updatePoolUI(); debouncedSave(); });
 shuffleInput.addEventListener('change', saveState);
 allowSkipInput.addEventListener('change', saveState);
@@ -3573,7 +4043,7 @@ includeExplanationInput.addEventListener('change', () => { updatePrompt(); saveS
 studentIntroSecInput.addEventListener('input', saveState);
 $('auraOn').addEventListener('change', () => { updateAura(); saveState(); });
 document.querySelectorAll('input[name="difficulty"]').forEach(r => r.addEventListener('change', () => { updatePrompt(); saveState(); }));
-document.querySelectorAll('input[name="multiScoring"]').forEach(r => r.addEventListener('change', () => { if(r.checked){ state.config.multiScoring = r.value; saveState(); } }));
+document.querySelectorAll('input[name="multiScoring"]').forEach(r => r.addEventListener('change', () => { if(r.checked){ state.config.multiScoring = r.value; updatePrompt(); saveState(); } }));
 luckyOnInput.addEventListener('change', saveState);
 luckyPrizeInput.addEventListener('input', saveState);
 
@@ -3604,6 +4074,155 @@ timerText.textContent = '00:00';
 hudClassStreak.classList.remove('show');
 hudNameBox.classList.remove('show');
 resizeConfetti();
+
+/* ═══ [41] BENTO ANA SAYFA SENKRONİZASYONU ═══ */
+(function(){
+  const bentoDrawer = $('bentoDrawer');
+  const remotePopPanel = $('remotePopPanel');
+  const btnRemoteTool = $('btnRemoteTool');
+  const bentoClassQuick = $('bentoClassQuick');
+
+  // Telefon bağlantısı açılır menüsü
+  if(btnRemoteTool && remotePopPanel){
+    btnRemoteTool.addEventListener('click', e => { e.stopPropagation(); remotePopPanel.classList.toggle('hidden'); });
+    document.addEventListener('click', e => { if(!e.target.closest('#remoteToolWrap')) remotePopPanel.classList.add('hidden'); });
+  }
+  if(REMOTE_ID && $('remoteToolWrap')) $('remoteToolWrap').classList.add('hidden');
+
+  // Seçenek / Kategori sayısı seçici
+  const OPT_CHOICES = {
+    tf: null,
+    mc: { label: 'Şık sayısı', vals: ['auto', 2, 3, 4] },
+    multi: { label: 'Şık sayısı', vals: ['auto', 3, 4, 5, 6] },
+    category: { label: 'Kategori sayısı', vals: ['auto', 2, 3, 4] }
+  };
+  function renderBentoOptPills(){
+    const row = $('bentoOptRow'), box = $('bentoOptPills'), lbl = $('bentoOptLabel');
+    if(!row || !box) return;
+    const cfg = OPT_CHOICES[state.config.quizType];
+    if(!cfg){ row.classList.add('hidden'); return; }
+    row.classList.remove('hidden');
+    lbl.textContent = cfg.label;
+    const cur = String(state.config.optionCount || 'auto');
+    if(!cfg.vals.map(String).includes(cur)){ state.config.optionCount = 'auto'; }
+    box.innerHTML = '';
+    cfg.vals.forEach(v => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = v === 'auto' ? 'Rastgele' : String(v);
+      btn.classList.toggle('active', String(state.config.optionCount || 'auto') === String(v));
+      btn.addEventListener('click', () => {
+        state.config.optionCount = v === 'auto' ? 'auto' : Number(v);
+        renderBentoOptPills(); updatePrompt(); saveState(); playClick();
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  // 4 Quiz Türü kartı
+  function syncBentoType(){
+    const cur = state.config.quizType;
+    document.querySelectorAll('[data-bento-type]').forEach(b => b.classList.toggle('active', b.dataset.bentoType === cur));
+    renderBentoOptPills();
+  }
+  document.querySelectorAll('[data-bento-type]').forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.bentoType;
+    $('typeSelect').value = t;
+    $('typeSelect').dispatchEvent(new Event('change'));
+    syncBentoType(); syncBentoStats(); playClick();
+  }));
+
+  // 3 Mod butonu (Tahta / Bireysel / Takım)
+  function syncBentoMode(){
+    const cur = $('modeSelect').value;
+    document.querySelectorAll('[data-bento-mode]').forEach(b => b.classList.toggle('active', b.dataset.bentoMode === cur));
+    if(REMOTE_ID) $('bentoModeSeg').classList.add('hidden');
+  }
+  document.querySelectorAll('[data-bento-mode]').forEach(b => b.addEventListener('click', () => {
+    $('modeSelect').value = b.dataset.bentoMode;
+    $('modeSelect').dispatchEvent(new Event('change'));
+    syncBentoMode(); playClick();
+  }));
+
+  // Tüm ayarlar altından açılırken scroll destekli
+  // Hızlı sınıf seçimi (presetClassSelect ile senkron)
+  function fillBentoClasses(){
+    if(!bentoClassQuick) return;
+    bentoClassQuick.innerHTML = presetClassSelect.innerHTML;
+    bentoClassQuick.value = presetClassSelect.value;
+  }
+  if(bentoClassQuick){
+    bentoClassQuick.addEventListener('change', () => {
+      presetClassSelect.value = bentoClassQuick.value;
+      presetClassSelect.dispatchEvent(new Event('change'));
+      syncBentoStats();
+    });
+    presetClassSelect.addEventListener('change', () => { bentoClassQuick.value = presetClassSelect.value; syncBentoStats(); });
+  }
+
+  // +/- hızlı sayı kontrolleri
+  document.querySelectorAll('[data-step]').forEach(btn => btn.addEventListener('click', () => {
+    const inp = $(btn.dataset.step);
+    const d = parseInt(btn.dataset.d, 10) || 0;
+    const min = parseInt(inp.min, 10);
+    const max = parseInt(inp.max, 10);
+    let val = (parseInt(inp.value, 10) || 0) + d;
+    if(!Number.isNaN(min)) val = Math.max(min, val);
+    if(!Number.isNaN(max)) val = Math.min(max, val);
+    inp.value = val;
+    inp.dispatchEvent(new Event('input'));
+    syncBentoStats(); playClick();
+  }));
+
+  // Detay paneli aç/kapat
+  function openDrawer(tabName){
+    bentoDrawer.classList.remove('hidden');
+    dashTabs.forEach(t => { if(t.dataset.tab === tabName) t.click(); });
+    setTimeout(() => bentoDrawer.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+  }
+  document.querySelectorAll('[data-open-drawer]').forEach(btn => btn.addEventListener('click', () => openDrawer(btn.dataset.openDrawer)));
+  $('btnCloseDrawer').addEventListener('click', () => bentoDrawer.classList.add('hidden'));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !bentoDrawer.classList.contains('hidden')) bentoDrawer.classList.add('hidden'); });
+
+  // Yazılabilir sayı kutularını gizli inputlarla çift yönlü bağla
+  [['bqCount', questionCountInput, 1, 200], ['bqTime', timeInput, 5, 300], ['bqBonus', bonusCountInput, 0, 20]].forEach(([bid, target, minV, maxV]) => {
+    const el = $(bid);
+    if(!el) return;
+    el.addEventListener('input', () => {
+      const v = parseInt(el.value, 10);
+      if(Number.isNaN(v)) return;
+      target.value = Math.max(minV, Math.min(maxV, v));
+      target.dispatchEvent(new Event('input'));
+    });
+  });
+
+  // Özet rozetlerini senkronize et
+  function syncBentoStats(){
+    const q = Math.max(1, num(questionCountInput.value, 10));
+    const b = Math.max(0, num(bonusCountInput.value, 3));
+    const tm = Math.max(5, num(timeInput.value, 20));
+    const pLen = getPool().length;
+    const t = q + b;
+    if(document.activeElement !== $('bqCount')) $('bqCount').value = q;
+    if(document.activeElement !== $('bqTime')) $('bqTime').value = tm;
+    if(document.activeElement !== $('bqBonus')) $('bqBonus').value = b;
+    $('bentoPoolBadge').textContent = `${pLen} / ${t}` + (pLen >= t && t > 0 ? ' ✓' : '');
+    $('bentoPoolBar').style.width = Math.min(100, (pLen / Math.max(1, t)) * 100) + '%';
+    $('bentoStudentBadge').textContent = `${state.students.list.length} öğrenci`;
+    const topicN = state.topics.selectedSections.size + state.topics.manualTopics.length;
+    $('bentoTopicSummary').textContent = topicN > 0 ? `${topicN} konu seçili` : 'Konu seçilmedi';
+    const dVal = document.querySelector('input[name="difficulty"]:checked')?.value || 'orta';
+    const dMap = { kolay:'Kolay', orta:'Orta', zor:'Zor', karisik:'Karışık' };
+    $('bentoDiffBadge').textContent = dMap[dVal] || 'Orta';
+    if(bentoClassQuick && bentoClassQuick.value !== presetClassSelect.value) bentoClassQuick.value = presetClassSelect.value;
+    syncBentoType(); syncBentoMode();
+  }
+
+  fillBentoClasses();
+  syncBentoStats();
+  // Olası dış değişiklikler için periyodik hafif senkron
+  setInterval(syncBentoStats, 600);
+})();
 
 })();
 </script>
