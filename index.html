@@ -1227,6 +1227,45 @@ body.setup-mode .stage{ width: 100vw; height: auto; min-height: 100vh; border-ra
 /* Alt butonların sol alt rozetle çakışmaması */
 body.quiz-mode .bottombar .left{ padding-left: 4px; }
 
+
+/* ═══ [18] V7: STICKY SETUP TOPBAR, SORU FONT AYARI, QR BUTONU ═══ */
+body.setup-mode .topbar{
+  position: sticky; top: 0; z-index: 40;
+  background: var(--stage-gradient);
+  padding: 8px 4px 10px;
+  border-bottom: 1px solid var(--dash-panel-border);
+  margin: -12px -4px 10px;
+  flex-wrap: wrap; gap: 8px;
+}
+#setupTopBar{ display: none; align-items: center; gap: 6px; flex-wrap: wrap; }
+body.setup-mode #setupTopBar{ display: flex; }
+body.setup-mode .dash-header{ display: none; }
+#setupTopBar .stb-type{
+  font-size: 12px; font-weight: 900; padding: 5px 10px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; white-space: nowrap;
+}
+#setupTopBar .stat-card{
+  padding: 4px 9px !important; border-radius: 9px !important;
+  flex-direction: row !important; align-items: baseline !important;
+  gap: 5px !important; min-width: 0 !important;
+}
+#setupTopBar .stat-card .s-label{ font-size: 10px !important; }
+#setupTopBar .stat-card .s-value{ font-size: 13px !important; }
+#setupTopBar #btnStart{ padding: 7px 14px !important; font-size: 13px !important; }
+#setupTopBar #btnRemoteTool{ padding: 6px 11px !important; font-size: 12px !important; }
+
+/* Quiz ekranı Ana Sayfa yanındaki QR/Kod butonu */
+#btnQuizQR.connected{ border-color: #22c55e; color: #22c55e; }
+#btnQuizQR.live-on{ border-color: #38bdf8; color: #38bdf8; }
+#remoteBadge{ display: none !important; }
+
+/* Soru metni büyüklük ve kalınlık değişkenleri */
+.q-text{
+  font-size: var(--q-font-size, clamp(26px, 3.2vw, 56px)) !important;
+  font-weight: var(--q-font-weight, 800) !important;
+}
+
 /* Okunabilirlik / erişilebilirlik */
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -1248,6 +1287,25 @@ body.quiz-mode .bottombar .left{ padding-left: 4px; }
       <div class="pill name-box" id="hudNameBox" data-aura="0">👤 <span id="studentName">—</span> <span id="studentStars" style="opacity:.85">⭐0 🤝0</span></div>
       <div class="pill class-streak" id="hudClassStreak" data-aura="0">🔥 Sınıf serisi <span id="classStreakCount">0</span></div>
       <div class="pill question-timer hidden" id="hudQuestionTimer">Soru <span id="questionCounter">0/0</span><span class="sep">·</span>⏱ <span id="timerText">00:00</span></div>
+      <div id="setupTopBar">
+        <span class="stb-type" id="stbTypeBadge">✔✘ Doğru–Yanlış</span>
+        <div class="stat-card"><span class="s-label">Konu</span><span class="s-value" id="statTopicCount">0</span></div>
+        <div class="stat-card"><span class="s-label">Sınıf</span><span class="s-value" id="statStudentCount">0</span></div>
+        <div class="stat-card"><span class="s-label">Soru</span><span class="s-value" id="statQuestionCount">0</span></div>
+        <div class="stat-card"><span class="s-label">Süre</span><span class="s-value" id="statTimePerQ">20s</span></div>
+        <div class="remote-pop" id="remoteToolWrap">
+          <button class="btn ghost" id="btnRemoteTool">📱 Telefon ▾</button>
+          <div class="remote-pop-panel hidden" id="remotePopPanel">
+            <button class="btn" id="btnRemote" style="width:100%;justify-content:center">📱 Tahtayı Telefondan Yönet</button>
+            <div style="font-size:12px;font-weight:700;color:var(--dash-text-dim);text-align:center">veya kodu girip bu cihazdan yönet</div>
+            <div class="rp-row">
+              <input id="codeInput" class="code-input" maxlength="6" placeholder="KOD" autocomplete="off">
+              <button class="btn ghost" id="btnCodeConnect">🔗 Bağlan</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-big" id="btnStart">🚀 Quiz'i Başlat</button>
+      </div>
       <div class="icon-btn" id="soundToggle" title="Sesi aç/kapat">🔊</div>
       <div class="theme-menu">
         <div class="icon-btn" id="themeToggle" title="Tema">🎨</div>
@@ -1280,26 +1338,7 @@ body.quiz-mode .bottombar .left{ padding-left: 4px; }
           <h1>Answer <span class="accent">Now</span></h1>
           <p>Hızlı başlat · dersten hemen sonra saniyeler içinde çöz</p>
         </div>
-        <div class="bento-header-right">
-          <div class="bento-top-stats dash-stats">
-            <div class="stat-card"><span class="s-label">Konu</span><span class="s-value" id="statTopicCount">0</span></div>
-            <div class="stat-card"><span class="s-label">Soru</span><span class="s-value" id="statQuestionCount">0</span></div>
-            <div class="stat-card"><span class="s-label">Öğrenci</span><span class="s-value" id="statStudentCount">0</span></div>
-            <div class="stat-card"><span class="s-label">Süre</span><span class="s-value" id="statTimePerQ">20s</span></div>
-          </div>
-          <div class="remote-pop" id="remoteToolWrap">
-            <button class="btn ghost" id="btnRemoteTool">📱 Telefon ▾</button>
-            <div class="remote-pop-panel hidden" id="remotePopPanel">
-              <button class="btn" id="btnRemote" style="width:100%;justify-content:center">📱 Tahtayı Telefondan Yönet</button>
-              <div style="font-size:12px;font-weight:700;color:var(--dash-text-dim);text-align:center">veya kodu girip bu cihazdan yönet</div>
-              <div class="rp-row">
-                <input id="codeInput" class="code-input" maxlength="6" placeholder="KOD" autocomplete="off">
-                <button class="btn ghost" id="btnCodeConnect">🔗 Bağlan</button>
-              </div>
-            </div>
-          </div>
-          <button class="btn btn-big" id="btnStart" style="padding:10px 22px !important;font-size:15px !important">🚀 Quiz'i Başlat</button>
-        </div>
+
       </div>
 
       <!-- Kaldığı yerden devam -->
@@ -1507,6 +1546,19 @@ body.quiz-mode .bottombar .left{ padding-left: 4px; }
               <small>Tam: hepsi doğruysa puan, değilse yok (D–Y gibi). Kısmi: doğru şık +1, yanlış şık −1; net &gt; 0 ise doğru sayılır (0'da kırpılır).</small>
             </div>
             <div class="dash-section">
+              <div class="sec-title">🔠 Soru Yazı Görünümü</div>
+              <label class="set-row">Yazı büyüklüğü (<b id="qFontSizeVal">42</b>px) <input type="range" id="qFontSizeInput" min="24" max="88" step="2" value="42" style="width:140px;accent-color:var(--accent)"></label>
+              <label class="set-row">Yazı kalınlığı
+                <select id="qFontWeightInput" class="bento-mini-select" style="width:auto">
+                  <option value="600">600 · Orta</option>
+                  <option value="700">700 · Kalın</option>
+                  <option value="800" selected>800 · Çok Kalın</option>
+                  <option value="900">900 · Ekstra Kalın</option>
+                </select>
+              </label>
+              <small>En ideal ayarı bulduğunda tarayıcıda otomatik kayıtlı kalır.</small>
+            </div>
+            <div class="dash-section">
               <div class="sec-title">🍀 Şanslı Öğrenci</div>
               <label class="set-row">Quiz sonunda şanslı öğrenci seç <input type="checkbox" id="luckyOn"></label>
               <label class="set-row">Ödül yazısı <input type="text" id="luckyPrize" value="Çikolata" maxlength="30" style="width:140px; padding:6px 8px; border-radius:8px; border:1px solid var(--dash-input-border); background:var(--dash-input-bg); color:var(--dash-input-text); font-weight:700;"></label>
@@ -1546,7 +1598,7 @@ body.quiz-mode .bottombar .left{ padding-left: 4px; }
             </div>
             <small>Soruları kontrol etmek için "Soru Havuzunu Aç" — cevaplar varsayılan olarak gizlidir.</small>
           </div>
-          <details class="fold dash-section">
+          <details class="fold dash-section" open>
             <summary>⋯ Diğer işlemler <small>— dosyadan yükle, indir, örnek, şablon</small></summary>
             <div class="row-btns">
               <button class="btn" id="btnSaveQuestions">💾 Soruları İndir (.json)</button>
@@ -2068,7 +2120,8 @@ const state = {
   topics: { activeGrades: new Set(), selectedSections: new Set(), manualTopics: [] },
   ui: {
     soundOn: true, theme: 'oyunsu', themePerType: true,
-    themeByType: { tf:'oyunsu', mc:'material', multi:'neo', category:'orman' }
+    themeByType: { tf:'oyunsu', mc:'material', multi:'neo', category:'orman' },
+    qFontSize: 42, qFontWeight: 800
   },
   streaks: {
     classStreak: 0, maxClassStreak: 0,
@@ -2313,6 +2366,10 @@ function showScreen(name){
   btnPause.textContent = '⏸ Duraklat';
   hudTimer.classList.toggle('hidden', !inQuiz);
   hudTotalTime.classList.toggle('hidden', !inQuiz);
+  if(!inQuiz){
+    hudNameBox.classList.remove('show');
+    hudClassStreak.classList.remove('show');
+  }
   document.body.classList.toggle('setup-mode', name === 'setup');
   document.body.classList.toggle('quiz-mode', name === 'quiz');
   if(name === 'setup') refreshResumeBox();
@@ -2810,7 +2867,7 @@ function saveState(){
       studentIntroSec: num(studentIntroSecInput.value, 3),
       auraOn: $('auraOn').checked
     },
-    ui: { soundOn: state.ui.soundOn, theme: state.ui.theme, themePerType: state.ui.themePerType, themeByType: state.ui.themeByType },
+    ui: { soundOn: state.ui.soundOn, theme: state.ui.theme, themePerType: state.ui.themePerType, themeByType: state.ui.themeByType, qFontSize: state.ui.qFontSize, qFontWeight: state.ui.qFontWeight },
     students: state.students.list,
     jsonText: jsonText.value,
     lucky: { on: luckyOnInput.checked, prize: luckyPrizeInput.value }
@@ -2850,6 +2907,8 @@ function loadState(){
       state.ui.theme = st.ui.theme || 'oyunsu';
       state.ui.themePerType = !!st.ui.themePerType;
       if(st.ui.themeByType) Object.assign(state.ui.themeByType, st.ui.themeByType);
+      if(st.ui.qFontSize) state.ui.qFontSize = st.ui.qFontSize;
+      if(st.ui.qFontWeight) state.ui.qFontWeight = st.ui.qFontWeight;
       soundToggle.textContent = state.ui.soundOn ? '🔊' : '🔇';
       themePerType.checked = state.ui.themePerType;
       themePerTypeList.classList.toggle('show', state.ui.themePerType);
@@ -3059,10 +3118,20 @@ function beginQuestion(){
     studentOverlayTimer = ticker(introSec, () => {}, () => { studentOverlay.classList.add('hidden'); studentOverlayTimer = null; renderQuestion(); }).id;
   } else renderQuestion();
 }
+function applyQuestionTypography(){
+  const sz = Math.max(24, Math.min(88, parseInt(state.ui.qFontSize, 10) || 42));
+  const wt = parseInt(state.ui.qFontWeight, 10) || 800;
+  document.documentElement.style.setProperty('--q-font-size', sz + 'px');
+  document.documentElement.style.setProperty('--q-font-weight', String(wt));
+  if($('qFontSizeInput')) $('qFontSizeInput').value = sz;
+  if($('qFontSizeVal')) $('qFontSizeVal').textContent = sz;
+  if($('qFontWeightInput')) $('qFontWeightInput').value = String(wt);
+}
 function fitQuestionText(){
   if(quizScreen.classList.contains('hidden')) return;
+  applyQuestionTypography();
   questionText.style.fontSize = '';
-  const maxPx = parseFloat(getComputedStyle(questionText).fontSize) || 48;
+  const maxPx = Math.max(24, Math.min(88, parseInt(state.ui.qFontSize, 10) || 42));
   const minPx = 18;
   const strip = quizScreen.querySelector('.timer-strip');
   const maxCardH = Math.max(180, quizScreen.clientHeight - (strip ? strip.offsetHeight + 16 : 24));
@@ -3658,7 +3727,7 @@ function downloadPDF(){
 btnExportPNG.addEventListener('click', downloadPNG);
 btnExportPDF.addEventListener('click', downloadPDF);
 
-btnCloseResult.addEventListener('click', () => { showScreen('setup'); });
+btnCloseResult.addEventListener('click', () => { showScreen('setup'); hudNameBox.classList.remove('show'); hudClassStreak.classList.remove('show'); });
 btnRestartSame.addEventListener('click', () => {
   if(state.students.list.length > 0) state.students.stats = state.students.list.map(name => ({ name, correct:0, wrong:0, timeout:0, total:0, streak:0, heartStreak:0, contrib:0, totalResponseMs:0, fastestMs:0 }));
   const list = state.quiz.originalQuestions.slice();
@@ -3901,25 +3970,20 @@ function onRemoteMsg(m){
   setTimeout(pushState, 80);
 }
 function updateRemoteBadge(){
+  const btn = $('btnQuizQR');
+  if(!btn) return;
   const isLive = liveMode() !== 'turn';
-  const lbl = $('remoteBadgeLabel');
+  btn.classList.remove('connected', 'live-on');
   if(isLive && live.code){
-    remoteBadge.classList.remove('hidden');
-    remoteBadge.classList.remove('off');
-    if(lbl) lbl.textContent = `Canlı (${live.players.filter(online).length} bağlı)`;
-    remoteBadgeCode.textContent = live.code;
+    btn.classList.add('live-on');
+    btn.textContent = `🏆 Canlı (${live.players.filter(online).length}) · ${live.code}`;
   } else if(rm.conn && rm.conn.open && rm.code){
-    remoteBadge.classList.remove('hidden');
-    remoteBadge.classList.remove('off');
-    if(lbl) lbl.textContent = 'Bağlı ✓';
-    remoteBadgeCode.textContent = rm.code;
-  } else if(!quizScreen.classList.contains('hidden')){
-    remoteBadge.classList.remove('hidden');
-    remoteBadge.classList.add('off');
-    if(lbl) lbl.textContent = 'Bağlı değil';
-    remoteBadgeCode.textContent = rm.code || 'QR';
+    btn.classList.add('connected');
+    btn.textContent = `📱 Bağlı ✓ · ${rm.code}`;
+  } else if(rm.code){
+    btn.textContent = `📱 QR · ${rm.code}`;
   } else {
-    remoteBadge.classList.add('hidden');
+    btn.textContent = '📱 QR / Kod';
   }
 }
 function renderRemoteModal(){
@@ -3951,8 +4015,8 @@ function hostStart(force){
 }
 function openRemote(){ $('remoteModal').classList.remove('hidden'); hostStart(false); renderRemoteModal(); }
 $('btnRemote').addEventListener('click', openRemote);
-$('btnQuizQR').addEventListener('click', openRemote);
-remoteBadge.addEventListener('click', openRemote);
+$('btnQuizQR').addEventListener('click', () => { if(!quizScreen.classList.contains('hidden') && !state.quiz.paused) setPaused(true); openRemote(); });
+remoteBadge.addEventListener('click', () => { if(!quizScreen.classList.contains('hidden') && !state.quiz.paused) setPaused(true); openRemote(); });
 $('btnRemoteClose').addEventListener('click', () => $('remoteModal').classList.add('hidden'));
 $('btnRemoteNew').addEventListener('click', () => hostStart(true));
 $('btnRemoteKick').addEventListener('click', () => { if(rm.conn){ try{ rm.conn.close(); }catch(e){} rm.conn = null; clearInterval(rm.timer); } renderRemoteModal(); showToast('Telefon bağlantısı kesildi', 'warn'); });
@@ -4123,6 +4187,8 @@ resizeConfetti();
   function syncBentoType(){
     const cur = state.config.quizType;
     document.querySelectorAll('[data-bento-type]').forEach(b => b.classList.toggle('active', b.dataset.bentoType === cur));
+    const h = QUIZ_TYPES[cur] || QUIZ_TYPES.tf;
+    if($('stbTypeBadge')) $('stbTypeBadge').textContent = h.icon + ' ' + h.label;
     renderBentoOptPills();
   }
   document.querySelectorAll('[data-bento-type]').forEach(b => b.addEventListener('click', () => {
@@ -4218,6 +4284,16 @@ resizeConfetti();
     syncBentoType(); syncBentoMode();
   }
 
+  // Yazı boyutu ve kalınlığı kontrolleri
+  if($('qFontSizeInput')) $('qFontSizeInput').addEventListener('input', e => {
+    state.ui.qFontSize = parseInt(e.target.value, 10) || 42;
+    applyQuestionTypography(); fitQuestionText(); saveState();
+  });
+  if($('qFontWeightInput')) $('qFontWeightInput').addEventListener('change', e => {
+    state.ui.qFontWeight = parseInt(e.target.value, 10) || 800;
+    applyQuestionTypography(); saveState();
+  });
+  applyQuestionTypography();
   fillBentoClasses();
   syncBentoStats();
   // Olası dış değişiklikler için periyodik hafif senkron
