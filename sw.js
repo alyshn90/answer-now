@@ -1,5 +1,5 @@
 // Sürüm değiştirince (v1 → v2) eski önbellek silinir. Dosyaları güncelledikten sonra numarayı artırmanız yeterli.
-const V = 'answer-now-v7';
+const V = 'answer-now-v8';
 const FILES = ['./', 'index.html', 'sonuc.html', 'ogrenci.html', 'coktan.html', 'manifest.webmanifest', 'data/topics.js', 'data/students.example.js',
   'data/students.js', 'lib/qrcode.js', 'peerjs.min.js', 'icon-192.png', 'icon-512.png'];
 
