@@ -1214,15 +1214,7 @@ body.setup-mode .stage{ width: 100vw; height: auto; min-height: 100vh; border-ra
 #qrModal img{ width: min(68vh, 82vw) !important; }
 
 /* Sol alt bağlantı & kod rozeti */
-#remoteBadge{
-  position: fixed; bottom: 14px; left: 14px; right: auto !important; z-index: 210;
-  background: rgba(15,23,42,.92); color: #fff;
-  padding: 7px 14px; border-radius: 999px;
-  font-weight: 800; font-size: 13px;
-  border: 2px solid #22c55e; box-shadow: 0 4px 14px rgba(0,0,0,.35);
-  font-family: system-ui, sans-serif; cursor: pointer;
-}
-#remoteBadge.off{ border-color: #f59e0b; }
+/* remoteBadge removed in v8 */
 
 /* Alt butonların sol alt rozetle çakışmaması */
 body.quiz-mode .bottombar .left{ padding-left: 4px; }
@@ -1258,7 +1250,7 @@ body.setup-mode .dash-header{ display: none; }
 /* Quiz ekranı Ana Sayfa yanındaki QR/Kod butonu */
 #btnQuizQR.connected{ border-color: #22c55e; color: #22c55e; }
 #btnQuizQR.live-on{ border-color: #38bdf8; color: #38bdf8; }
-#remoteBadge{ display: none !important; }
+
 
 /* Soru metni büyüklük ve kalınlık değişkenleri */
 .q-text{
@@ -1270,6 +1262,814 @@ body.setup-mode .dash-header{ display: none; }
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* === v8 OPTİK MOD & MOBİL İYİLEŞTİRME === */
+@media (max-width: 640px){
+  .topbar{ position: static !important; }
+}
+.bento-seg{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:4px; }
+.bento-seg button{ padding:8px 4px; font-size:12px; white-space:nowrap; }
+.optik-panel{
+  margin-top:14px; background:var(--surface); border:1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius:18px; padding:16px 18px; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:12px;
+}
+.optik-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.optik-head h3{ margin:0; font-size:15px; display:flex; align-items:center; gap:8px; }
+.optik-badge{
+  font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px;
+  background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--text);
+  border:1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.optik-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.optik-chip{
+  border:1.5px solid var(--border); background:var(--surface-2); color:var(--text);
+  border-radius:10px; padding:6px 11px; font-size:12.5px; font-weight:800; cursor:pointer;
+}
+.optik-chip.active, .optik-chip:hover{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 16%, var(--surface-2)); }
+.optik-mix-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(120px,1fr)); gap:8px;
+}
+.optik-mix-item{
+  background:var(--surface-2); border:1.5px solid var(--border); border-radius:12px;
+  padding:8px 10px; display:flex; flex-direction:column; gap:4px;
+}
+.optik-mix-item label{ font-size:11.5px; font-weight:800; opacity:.85; }
+.optik-mix-item input{
+  width:100%; text-align:center; font-size:16px; font-weight:900; padding:5px 6px;
+  border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text);
+}
+.optik-modal-card{ max-width:860px !important; width:min(96vw, 860px); max-height:92vh; overflow-y:auto; }
+.optik-kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0; }
+.optik-kpi{
+  background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 8px; text-align:center;
+}
+.optik-kpi b{ display:block; font-size:22px; font-weight:900; color:var(--accent); }
+.optik-kpi small{ font-size:11.5px; opacity:.8; font-weight:700; }
+.optik-bar-row{ display:flex; align-items:center; gap:6px; font-size:12px; margin:3px 0; }
+.optik-bar-bg{ flex:1; height:10px; background:rgba(148,163,184,.22); border-radius:999px; overflow:hidden; }
+.optik-bar-fill{ height:100%; background:var(--accent); border-radius:999px; }
+.optik-bar-fill.ok{ background:#22c55e; }
+.optik-bar-fill.empty{ background:#64748b; }
+.optik-dist-card{
+  background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px;
+}
+.optik-stu-row{
+  display:flex; justify-content:space-between; align-items:center; padding:8px 10px;
+  background:var(--surface-2); border:1px solid var(--border); border-radius:10px; margin-bottom:6px; font-size:13px;
+}
+.optik-q-hint{
+  display:inline-flex; align-items:center; gap:6px; font-size:15px; font-weight:800;
+  padding:4px 12px; border-radius:999px; margin-bottom:10px;
+  background:color-mix(in srgb, var(--accent) 18%, transparent);
+  border:1.5px solid color-mix(in srgb, var(--accent) 45%, transparent); color:var(--text);
+}
+
+/* === v9 MATERIAL LIGHT PALETTES & DÜZEN B === */
+:root,
+html[data-theme="okyanus"],
+html[data-theme="material"]{
+  --bg: #f3f7fb !important;
+  --surface: #ffffff !important;
+  --surface-2: #e9f1f9 !important;
+  --text: #0f172a !important;
+  --text-dim: #334155 !important;
+  --border: #cbd5e1 !important;
+  --accent: #0369a1 !important;
+  --accent-2: #0284c7 !important;
+  --dash-text: #0f172a !important;
+  --dash-text-dim: #475569 !important;
+  --dash-bg: #f3f7fb !important;
+  --dash-card: #ffffff !important;
+  --dash-card-2: #edf4fb !important;
+  --dash-border: #cbd5e1 !important;
+  --name-box-text: #0f172a !important;
+  --streak-box-text: #0f172a !important;
+  --chip-text: #0f172a !important;
+  --shadow: 0 4px 16px rgba(15,23,42,.07) !important;
+}
+html[data-theme="indigo"],
+html[data-theme="oyunsu"]{
+  --bg: #f4f6fc !important;
+  --surface: #ffffff !important;
+  --surface-2: #e8edf8 !important;
+  --text: #0f172a !important;
+  --text-dim: #334155 !important;
+  --border: #c7d2e8 !important;
+  --accent: #1d4ed8 !important;
+  --accent-2: #b45309 !important;
+  --dash-text: #0f172a !important;
+  --dash-text-dim: #475569 !important;
+  --dash-bg: #f4f6fc !important;
+  --dash-card: #ffffff !important;
+  --dash-card-2: #eef2fb !important;
+  --dash-border: #c7d2e8 !important;
+  --name-box-text: #0f172a !important;
+  --streak-box-text: #0f172a !important;
+  --chip-text: #0f172a !important;
+  --shadow: 0 4px 16px rgba(15,23,42,.07) !important;
+}
+html[data-theme="zumrut"],
+html[data-theme="orman"]{
+  --bg: #f2f9f6 !important;
+  --surface: #ffffff !important;
+  --surface-2: #e4f3ec !important;
+  --text: #0f172a !important;
+  --text-dim: #1e3a32 !important;
+  --border: #b7d7c8 !important;
+  --accent: #047857 !important;
+  --accent-2: #0f766e !important;
+  --dash-text: #0f172a !important;
+  --dash-text-dim: #35574c !important;
+  --dash-bg: #f2f9f6 !important;
+  --dash-card: #ffffff !important;
+  --dash-card-2: #eaf5f0 !important;
+  --dash-border: #b7d7c8 !important;
+  --name-box-text: #0f172a !important;
+  --streak-box-text: #0f172a !important;
+  --chip-text: #0f172a !important;
+  --shadow: 0 4px 16px rgba(15,23,42,.07) !important;
+}
+html[data-theme="mercan"],
+html[data-theme="neo"]{
+  --bg: #faf4f5 !important;
+  --surface: #ffffff !important;
+  --surface-2: #f6e7ea !important;
+  --text: #0f172a !important;
+  --text-dim: #3f222a !important;
+  --border: #dfc0c8 !important;
+  --accent: #be123c !important;
+  --accent-2: #9f1239 !important;
+  --dash-text: #0f172a !important;
+  --dash-text-dim: #5f3742 !important;
+  --dash-bg: #faf4f5 !important;
+  --dash-card: #ffffff !important;
+  --dash-card-2: #f8ecef !important;
+  --dash-border: #dfc0c8 !important;
+  --name-box-text: #0f172a !important;
+  --streak-box-text: #0f172a !important;
+  --chip-text: #0f172a !important;
+  --shadow: 0 4px 16px rgba(15,23,42,.07) !important;
+}
+html[data-theme="gece"]{
+  --bg: #0f172a !important;
+  --surface: #1e293b !important;
+  --surface-2: #0b1220 !important;
+  --text: #f8fafc !important;
+  --text-dim: #cbd5e1 !important;
+  --border: rgba(255,255,255,.16) !important;
+  --accent: #38bdf8 !important;
+  --accent-2: #818cf8 !important;
+  --dash-text: #f8fafc !important;
+  --dash-text-dim: #cbd5e1 !important;
+  --dash-bg: #0f172a !important;
+  --dash-card: #1e293b !important;
+  --dash-card-2: #111c33 !important;
+  --dash-border: rgba(255,255,255,.16) !important;
+  --name-box-text: #f8fafc !important;
+  --streak-box-text: #f8fafc !important;
+  --chip-text: #f8fafc !important;
+  --shadow: 0 8px 24px rgba(0,0,0,.35) !important;
+}
+
+/* Yüksek kontrast düzeltmeleri: açık modda tüm metin ve butonlar jilet gibi */
+body.setup-mode{ background:var(--bg) !important; color:var(--text) !important; }
+.topbar{
+  background:var(--surface) !important;
+  border-bottom:1.5px solid var(--border) !important;
+  color:var(--text) !important;
+}
+.bento-card, .bento-drawer, .optik-panel, .modal-card, .card, .panel{
+  background:var(--surface) !important;
+  border-color:var(--border) !important;
+  color:var(--text) !important;
+}
+.bento-type-card{
+  background:var(--surface) !important;
+  border:1.5px solid var(--border) !important;
+  color:var(--text) !important;
+}
+.bento-type-card .bt-sub{ color:var(--text-dim) !important; }
+.bento-type-card.active{
+  background:linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+  border-color:transparent !important;
+  color:#fff !important;
+}
+.bento-type-card.active .bt-sub{ color:rgba(255,255,255,.9) !important; }
+.bento-seg{ background:var(--surface-2) !important; border:1px solid var(--border) !important; }
+.bento-seg button{ color:var(--text) !important; }
+.bento-seg button.active{ background:var(--accent) !important; color:#fff !important; }
+.btn.ghost, .bento-mini-btn, .optik-chip{
+  background:var(--surface-2) !important;
+  color:var(--text) !important;
+  border:1.5px solid var(--border) !important;
+}
+.optik-chip.active{ background:var(--accent) !important; color:#fff !important; border-color:var(--accent) !important; }
+.btn.btn-big, #btnStart{
+  background:linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+  color:#fff !important;
+  border:none !important;
+}
+.stb-stat, .bento-badge, .optik-badge{
+  background:var(--surface-2) !important;
+  color:var(--text) !important;
+  border:1px solid var(--border) !important;
+}
+.stb-type-badge{
+  background:var(--accent) !important;
+  color:#fff !important;
+}
+.bento-step, .optik-mix-item, .optik-kpi, .optik-dist-card, .optik-stu-row{
+  background:var(--surface-2) !important;
+  border:1.5px solid var(--border) !important;
+  color:var(--text) !important;
+}
+.bento-step input, .bento-mini-select, .optik-mix-item input, textarea, input[type="text"], input[type="number"], select{
+  color:var(--text) !important;
+  background:var(--surface) !important;
+  border-color:var(--border) !important;
+}
+.dash-tab{ color:var(--text-dim) !important; }
+.dash-tab.active{ color:#fff !important; background:var(--accent) !important; }
+
+/* Düzen B: 2 sütunlu kontrol paneli görünümü */
+.bento-wrap{ max-width:1420px !important; }
+.bento-grid{
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap:12px !important;
+}
+@media (max-width: 980px){
+  .bento-grid{ grid-template-columns:1fr !important; }
+}
+.bento-drawer{
+  display:block !important;
+  margin-top:14px !important;
+}
+.bento-drawer.hidden{ display:block !important; }
+
+/* Canlı lobi çiplerinde düzenle/at butonları */
+.lb-chip{ display:inline-flex !important; align-items:center; gap:5px; }
+.lb-chip button.lb-edit{
+  border:none; background:transparent; cursor:pointer; font-size:12px; padding:0 2px; opacity:.85;
+}
+.lb-chip button.lb-edit:hover{ opacity:1; transform:scale(1.15); }
+
+/* Görsel Soru Havuzu Düzenleyici Modalı */
+.qe-modal-card{ max-width:920px !important; width:min(96vw, 920px); max-height:92vh; display:flex; flex-direction:column; gap:10px; }
+.qe-list{ flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding-right:4px; }
+.qe-card{
+  background:var(--surface-2); border:1.5px solid var(--border); border-radius:14px; padding:12px;
+  display:flex; flex-direction:column; gap:8px;
+}
+.qe-card-head{ display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+.qe-opts{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:6px; }
+.qe-opt-row{ display:flex; align-items:center; gap:6px; }
+.qe-ans-btn{
+  min-width:34px; height:34px; border-radius:9px; border:1.5px solid var(--border);
+  background:var(--surface); color:var(--text); font-weight:900; cursor:pointer;
+}
+.qe-ans-btn.on{ background:#15803d; color:#fff; border-color:#15803d; }
+
+/* === v9.1 BODY[DATA-THEME] MATERIAL LIGHT + MODAL FIX === */
+body,
+body[data-theme="okyanus"],
+body[data-theme="material"]{
+  --bg: #f1f5f9 !important;
+  --surface: #ffffff !important;
+  --surface-2: #e6eef7 !important;
+  --text: #0f172a !important;
+  --text-dim: #334155 !important;
+  --border: #cbd5e1 !important;
+  --accent: #0369a1 !important;
+  --accent-2: #0284c7 !important;
+  --dash-bg: #f1f5f9 !important;
+  --dash-card: #ffffff !important;
+  --dash-card-2: #eef4fa !important;
+  --dash-border: #cbd5e1 !important;
+  --dash-text: #0f172a !important;
+  --dash-text-dim: #475569 !important;
+  --name-box-text: #0f172a !important;
+  --streak-box-text: #0f172a !important;
+  --chip-text: #0f172a !important;
+}
+body[data-theme="indigo"],
+body[data-theme="oyunsu"]{
+  --bg: #f2f4fa !important;
+  --surface: #ffffff !important;
+  --surface-2: #e6ebf6 !important;
+  --text: #0f172a !important;
+  --text-dim: #334155 !important;
+  --border: #c5d0e6 !important;
+  --accent: #1d4ed8 !important;
+  --accent-2: #1e40af !important;
+  --dash-bg: #f2f4fa !important;
+  --dash-card: #ffffff !important;
+  --dash-card-2: #eef2fb !important;
+  --dash-border: #c5d0e6 !important;
+  --dash-text: #0f172a !important;
+  --dash-text-dim: #475569 !important;
+}
+body[data-theme="zumrut"],
+body[data-theme="orman"]{
+  --bg: #eff7f4 !important;
+  --surface: #ffffff !important;
+  --surface-2: #e0f0e9 !important;
+  --text: #0f172a !important;
+  --text-dim: #1f3d33 !important;
+  --border: #b5d5c6 !important;
+  --accent: #047857 !important;
+  --accent-2: #065f46 !important;
+  --dash-bg: #eff7f4 !important;
+  --dash-card: #ffffff !important;
+  --dash-card-2: #e9f5ef !important;
+  --dash-border: #b5d5c6 !important;
+  --dash-text: #0f172a !important;
+  --dash-text-dim: #35574c !important;
+}
+body[data-theme="mercan"],
+body[data-theme="neo"]{
+  --bg: #f9f2f4 !important;
+  --surface: #ffffff !important;
+  --surface-2: #f4e4e8 !important;
+  --text: #0f172a !important;
+  --text-dim: #3f222a !important;
+  --border: #ddc0c7 !important;
+  --accent: #be123c !important;
+  --accent-2: #9f1239 !important;
+  --dash-bg: #f9f2f4 !important;
+  --dash-card: #ffffff !important;
+  --dash-card-2: #f7ebee !important;
+  --dash-border: #ddc0c7 !important;
+  --dash-text: #0f172a !important;
+  --dash-text-dim: #5f3742 !important;
+}
+body[data-theme="gece"]{
+  --bg: #0f172a !important;
+  --surface: #1e293b !important;
+  --surface-2: #0b1220 !important;
+  --text: #f8fafc !important;
+  --text-dim: #cbd5e1 !important;
+  --border: rgba(255,255,255,.16) !important;
+  --accent: #38bdf8 !important;
+  --accent-2: #6366f1 !important;
+  --dash-bg: #0f172a !important;
+  --dash-card: #1e293b !important;
+  --dash-card-2: #111c33 !important;
+  --dash-border: rgba(255,255,255,.16) !important;
+  --dash-text: #f8fafc !important;
+  --dash-text-dim: #cbd5e1 !important;
+}
+
+body.setup-mode,
+#setupScreen,
+.setup-page{ background: var(--bg) !important; color: var(--text) !important; }
+.topbar{ background: var(--surface) !important; color: var(--text) !important; border-bottom: 1.5px solid var(--border) !important; box-shadow: 0 2px 10px rgba(15,23,42,.05) !important; }
+.bento-card,
+.bento-drawer,
+.bento-type-card,
+.dash-tab-body,
+.set-card,
+.optik-panel{
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border) !important;
+  box-shadow: 0 3px 12px rgba(15,23,42,.05) !important;
+}
+.bento-card h3,
+.bento-card b,
+.bento-card label,
+.bento-type-card,
+.bento-type-card b,
+.bento-drawer label,
+.bento-drawer h3,
+.bento-drawer b,
+.set-card h4,
+.set-card label,
+.set-row,
+.dash-tab-body,
+.topbar .brand,
+.stb-stat,
+.stb-stat b{
+  color: var(--text) !important;
+}
+.bento-type-card.active{
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+.bento-type-card.active, .bento-type-card.active b, .bento-type-card.active small{
+  color: #fff !important;
+}
+.bento-step input,
+.bento-mini-select,
+.set-card input[type="number"],
+.set-card input[type="text"],
+.set-card select,
+.set-card textarea{
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border) !important;
+}
+.btn.ghost,
+.bento-mini-btn,
+.icon-btn,
+#btnRemoteTool,
+.stb-stat{
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border) !important;
+}
+.btn.ghost:hover, .bento-mini-btn:hover{ border-color: var(--accent) !important; }
+.dash-tab{ color: var(--text-dim) !important; background: var(--surface-2) !important; border: 1px solid var(--border) !important; }
+.dash-tab.active{ color: #fff !important; background: var(--accent) !important; border-color: var(--accent) !important; }
+.bento-step button{
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+.bento-step button:hover{ background: var(--accent) !important; color: #fff !important; }
+
+/* Fixed centered overlay modals */
+#optikModal,
+#qEditorModal{
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 950 !important;
+  background: rgba(15, 23, 42, 0.58) !important;
+  backdrop-filter: blur(4px);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+}
+#optikModal.hidden,
+#qEditorModal.hidden{ display: none !important; }
+#optikModal .modal-card,
+#qEditorModal .modal-card{
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 18px !important;
+  padding: 18px 20px !important;
+  box-shadow: 0 24px 60px rgba(15,23,42,.35) !important;
+}
+#qEditorModal input[type="text"],
+#qEditorModal select{
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border) !important;
+}
+#qEditorModal .qe-card{
+  background: var(--surface-2) !important;
+  border: 1.5px solid var(--border) !important;
+  color: var(--text) !important;
+}
+.qe-ans-btn{ color: var(--text) !important; background: var(--surface) !important; border: 1.5px solid var(--border) !important; }
+.qe-ans-btn.on{ color: #fff !important; background: #15803d !important; border-color: #15803d !important; }
+
+/* === v9.2 FINAL LIGHT POLISH === */
+html, body, .setup-page, .setup-shell, .dash-bg, #setupScreen .setup-body{
+  background: var(--bg) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+}
+.bento-stepper,
+.set-group,
+.set-box,
+.settings-group,
+.settings-card,
+.dash-section,
+.tab-panel > div,
+.bento-steppers > div{
+  background: var(--surface-2) !important;
+  border: 1.5px solid var(--border) !important;
+  color: var(--text) !important;
+}
+.bento-stepper label,
+.bento-stepper span,
+.set-group h3,
+.set-group h4,
+.set-group label,
+.set-group small,
+.settings-group label,
+.settings-group h3,
+.settings-card label{
+  color: var(--text) !important;
+}
+.bento-stepper button{
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  width: 24px !important; height: 24px !important;
+  padding: 0 !important;
+}
+.bento-stepper input{
+  width: 38px !important;
+  padding: 2px 2px !important;
+  font-size: 13px !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+.bento-steppers{
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+.bento-stepper{ padding: 7px 5px !important; overflow: hidden !important; }
+.bento-step-row{ gap: 3px !important; justify-content: center !important; }
+
+/* === v10 TRUE DÜZEN B (2 SÜTUN, SIFIR TEKRAR, %100 OKUNAKLI AÇIK MOD) === */
+#setupScreen.dash-full{
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  max-width: 1460px !important;
+  margin: 0 auto !important;
+  padding: 14px 18px 32px !important;
+  width: 100% !important;
+}
+body.setup-mode,
+body.setup-mode .app,
+body.setup-mode .stage,
+body.setup-mode main,
+body.setup-mode .main,
+body.setup-mode .wrap{
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+/* Eski tekrar eden Bento 3 kart satırı ve sekme çubuğu gizlenir */
+.layout-b-on .bento-grid,
+.layout-b-on .dash-tabs,
+.layout-b-on .bento-drawer-head,
+.layout-b-on #btnCloseDrawer{
+  display: none !important;
+}
+.layout-b-on .bento-type-row{
+  display: none !important;
+}
+/* Gerçek Düzen B 2 Sütun */
+#layoutBRoot{
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+}
+@media (max-width: 1024px){
+  #layoutBRoot{ grid-template-columns: 1fr; }
+}
+.lb-col{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.lb-sec{
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 16px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 3px 12px rgba(15,23,42,.06) !important;
+  color: #0f172a !important;
+  min-width: 0;
+}
+body[data-theme="gece"] .lb-sec{
+  background: #1e293b !important;
+  border-color: rgba(255,255,255,.16) !important;
+  color: #f8fafc !important;
+}
+.lb-sec-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+body[data-theme="gece"] .lb-sec-head{ border-bottom-color: rgba(255,255,255,.12); }
+.lb-sec-title{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #0f172a;
+}
+body[data-theme="gece"] .lb-sec-title{ color: #f8fafc; }
+.lb-num{
+  width: 26px; height: 26px; border-radius: 8px;
+  background: var(--accent); color: #ffffff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900; flex: 0 0 auto;
+}
+.lb-type-grid{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 640px){
+  .lb-type-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.lb-sec .bento-type-card{
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 10px 6px !important;
+  gap: 3px !important;
+  border-radius: 12px !important;
+  background: #f1f5f9 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  min-height: 68px !important;
+}
+.lb-sec .bento-type-card b,
+.lb-sec .bento-type-card span,
+.lb-sec .bento-type-card small{ color: #0f172a !important; }
+.lb-sec .bento-type-card.active{
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+.lb-sec .bento-type-card.active b,
+.lb-sec .bento-type-card.active span,
+.lb-sec .bento-type-card.active small{ color: #ffffff !important; }
+
+/* Tüm eski panellerin Düzen B içinde zorla görünür ve açık renk olması */
+#layoutBRoot .tab-panel{ display: block !important; background: transparent !important; border: none !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
+#layoutBRoot .tab-panel.hidden{ display: block !important; }
+#layoutBRoot .set-grid{
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: 10px !important;
+}
+#layoutBRoot .set-card,
+#layoutBRoot .dash-card,
+#layoutBRoot .q-box,
+#layoutBRoot .topic-box,
+#layoutBRoot .optik-panel,
+#layoutBRoot #lobby{
+  background: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  color: #0f172a !important;
+  box-shadow: none !important;
+  margin-top: 10px !important;
+}
+#layoutBRoot .set-card h3,
+#layoutBRoot .set-card h4,
+#layoutBRoot .set-row,
+#layoutBRoot label,
+#layoutBRoot p,
+#layoutBRoot small,
+#layoutBRoot summary,
+#layoutBRoot span,
+#layoutBRoot b{
+  color: #0f172a !important;
+}
+body[data-theme="gece"] #layoutBRoot .set-card,
+body[data-theme="gece"] #layoutBRoot .optik-panel,
+body[data-theme="gece"] #layoutBRoot #lobby{
+  background: #0f172a !important; border-color: rgba(255,255,255,.15) !important; color: #f8fafc !important;
+}
+body[data-theme="gece"] #layoutBRoot label,
+body[data-theme="gece"] #layoutBRoot h3,
+body[data-theme="gece"] #layoutBRoot h4,
+body[data-theme="gece"] #layoutBRoot span,
+body[data-theme="gece"] #layoutBRoot b,
+body[data-theme="gece"] #layoutBRoot small,
+body[data-theme="gece"] #layoutBRoot summary{ color: #f8fafc !important; }
+
+/* Kontroller, inputlar, butonlar %100 yüksek kontrast */
+#layoutBRoot input[type="text"],
+#layoutBRoot input[type="number"],
+#layoutBRoot select,
+#layoutBRoot textarea{
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1.5px solid #94a3b8 !important;
+  border-radius: 9px !important;
+}
+body[data-theme="gece"] #layoutBRoot input[type="text"],
+body[data-theme="gece"] #layoutBRoot input[type="number"],
+body[data-theme="gece"] #layoutBRoot select,
+body[data-theme="gece"] #layoutBRoot textarea{
+  background: #1e293b !important; color: #f8fafc !important; border-color: #475569 !important;
+}
+#layoutBRoot .btn:not(.ghost),
+#layoutBRoot .btn-pri{
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+#layoutBRoot .btn:not(.ghost) *{ color: #ffffff !important; }
+#layoutBRoot .btn.ghost,
+#layoutBRoot .optik-chip{
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+#layoutBRoot .optik-chip.active{
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border-color: var(--accent) !important;
+}
+#layoutBRoot .bento-seg{
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  background: #e2e8f0 !important;
+  padding: 5px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+#layoutBRoot .bento-seg button{
+  background: transparent !important;
+  color: #0f172a !important;
+  border: none !important;
+  border-radius: 9px !important;
+  padding: 9px 6px !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+}
+#layoutBRoot .bento-seg button.active{
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+/* Üst bardaki tüm yazı ve butonlar %100 okunaklı */
+.topbar{
+  background: #ffffff !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.topbar .brand, .topbar .brand span{ color: #0f172a !important; }
+.topbar .stb-stat{
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+.topbar .stb-stat b{ color: #0f172a !important; }
+.topbar .stb-type-badge{
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+.topbar #btnRemoteTool,
+.topbar .icon-btn{
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+.topbar #btnStart{
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+/* === v10.1 SPOTLESS CONTRAST FIX === */
+.topbar .stat-card,
+.setup-topbar-controls .stat-card{
+  background: #f1f5f9 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.topbar .stat-card .s-label{ color: #475569 !important; }
+.topbar .stat-card .s-value{ color: #0f172a !important; }
+#layoutBRoot .bento-type-card.active,
+#layoutBRoot .bento-type-card.active *,
+#layoutBRoot .bento-type-card.active b,
+#layoutBRoot .bento-type-card.active span,
+#layoutBRoot .bento-type-card.active small{
+  color: #ffffff !important;
+}
+#layoutBRoot .topic-empty,
+#layoutBRoot .topic-detail,
+#layoutBRoot details,
+#layoutBRoot details > summary,
+#layoutBRoot .mt-box,
+#layoutBRoot .manual-topic-box{
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+#layoutBRoot .topic-empty *,
+#layoutBRoot .mt-title,
+#layoutBRoot .mt-title *{
+  color: #334155 !important;
+}
+#layoutBRoot .grade-cards .grade-card{
+  background: #f1f5f9 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+#layoutBRoot .grade-cards .grade-card.active{
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+#layoutBRoot .grade-cards .grade-card.active *{ color: #ffffff !important; }
 </style>
 </head>
 <body data-theme="oyunsu">
@@ -1361,6 +2161,7 @@ body.setup-mode .dash-header{ display: none; }
         <option value="turn">🎓 Sınıf Sırası (tahta)</option>
         <option value="solo">🏆 Canlı Yarışma · Bireysel</option>
         <option value="team">🏆 Canlı Yarışma · Takım</option>
+        <option value="optik">📄 Optik Form (Karma)</option>
       </select>
 
       <!-- 1. SATIR: 4 Büyük Quiz Türü Kartı -->
@@ -1395,6 +2196,7 @@ body.setup-mode .dash-header{ display: none; }
             <button type="button" class="active" data-bento-mode="turn">🎓 Tahta</button>
             <button type="button" data-bento-mode="solo">🏆 Bireysel</button>
             <button type="button" data-bento-mode="team">👥 Takım</button>
+            <button type="button" data-bento-mode="optik">📄 Optik</button>
           </div>
           <select id="bentoClassQuick" class="bento-mini-select" aria-label="Hızlı sınıf seçimi">
             <option value="">— Hızlı sınıf seç —</option>
@@ -1480,6 +2282,56 @@ body.setup-mode .dash-header{ display: none; }
       </div>
 
       <!-- Açılır Detay Paneli (Konu / Sınıf / Ayarlar / Sorular) -->
+      <!-- OPTİK FORM & KARMA DAĞILIM PANELİ -->
+      <div class="optik-panel hidden" id="optikPanel">
+        <div class="optik-head">
+          <h3>📄 Optik Form &amp; Karma Soru Dağılımı <span class="optik-badge" id="optikCodeBadge">OPT-20-5-5-5-5</span></h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="optikPrintLayout" class="bento-mini-select" style="width:auto" title="A4 sayfa düzeni">
+              <option value="2">A4'e 2'li Form</option>
+              <option value="4">A4'e 4'lü (Küçük)</option>
+              <option value="1">Tam A4 (Tek Form)</option>
+            </select>
+            <button type="button" class="btn ghost" id="btnPrintOptik">🖨️ Optik Form Yazdır</button>
+            <button type="button" class="btn" id="btnOpenOptikModal">📷 Okuyucu &amp; Rapor</button>
+          </div>
+        </div>
+        <div class="optik-row">
+          <span style="font-size:12.5px;font-weight:800;opacity:.85">Toplam soru:</span>
+          <button type="button" class="optik-chip" data-optik-total="20">20</button>
+          <button type="button" class="optik-chip" data-optik-total="30">30</button>
+          <button type="button" class="optik-chip" data-optik-total="40">40</button>
+          <input type="number" id="optikTotalCustom" min="4" max="60" value="20" style="width:74px;padding:5px 8px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:800;text-align:center" title="Elle toplam soru sayısı">
+          <span style="opacity:.4">|</span>
+          <button type="button" class="optik-chip active" id="btnOptikEqual">⚖️ Eşit Dağıt</button>
+          <button type="button" class="optik-chip" data-optik-only="tf">Sadece D–Y</button>
+          <button type="button" class="optik-chip" data-optik-only="mc">Sadece ÇS</button>
+          <button type="button" class="optik-chip" data-optik-only="multi">Sadece ÇD</button>
+          <button type="button" class="optik-chip" data-optik-only="category">Sadece Kat</button>
+        </div>
+        <div class="optik-mix-grid">
+          <div class="optik-mix-item">
+            <label>✔✘ Doğru–Yanlış (D/Y)</label>
+            <input type="number" id="optikMixTf" min="0" max="60" value="5">
+          </div>
+          <div class="optik-mix-item">
+            <label>🅰 Çoktan Seçmeli (A–D)</label>
+            <input type="number" id="optikMixMc" min="0" max="60" value="5">
+          </div>
+          <div class="optik-mix-item">
+            <label>☑ Çok Doğrulu (1–4)</label>
+            <input type="number" id="optikMixMulti" min="0" max="60" value="5">
+          </div>
+          <div class="optik-mix-item">
+            <label>🏷️ Kategori (1–4)</label>
+            <input type="number" id="optikMixCat" min="0" max="60" value="5">
+          </div>
+        </div>
+        <div style="font-size:12px;opacity:.8">
+          💡 Seçtiğin dağılım anında <b>AI Prompt'a</b> yansır ve <b>Optik Form Yazdır</b> çıktısını buna göre hazırlar. İstersen tüm türlerden eşit, istersen D–Y 10 / ÇS 5 / ÇD 10 / Kat 5 gibi özel karışım yapabilirsin.
+        </div>
+      </div>
+
       <div class="bento-drawer hidden" id="bentoDrawer">
         <div class="bento-drawer-bar">
           <div class="dash-tabs">
@@ -1547,7 +2399,7 @@ body.setup-mode .dash-header{ display: none; }
             </div>
             <div class="dash-section">
               <div class="sec-title">🔠 Soru Yazı Görünümü</div>
-              <label class="set-row">Yazı büyüklüğü (<b id="qFontSizeVal">42</b>px) <input type="range" id="qFontSizeInput" min="24" max="88" step="2" value="42" style="width:140px;accent-color:var(--accent)"></label>
+              <label class="set-row">Yazı büyüklüğü (<b id="qFontSizeVal">60</b>px) <input type="range" id="qFontSizeInput" min="24" max="88" step="2" value="60" style="width:140px;accent-color:var(--accent)"></label>
               <label class="set-row">Yazı kalınlığı
                 <select id="qFontWeightInput" class="bento-mini-select" style="width:auto">
                   <option value="600">600 · Orta</option>
@@ -1606,6 +2458,7 @@ body.setup-mode .dash-header{ display: none; }
               <button class="btn ghost" id="btnLoadExample">📚 Örnek Sorular</button>
               <button class="btn ghost" id="btnCopyTemplate">📋 Şablon</button>
               <button class="btn ghost" id="btnDownloadTemplate">📥 Şablon İndir</button>
+              <button class="btn" id="btnOpenQEditor">✏️ Soruları Düzenle / Ekle</button>
               <button class="btn ghost" id="btnClearPool2">🧹 Havuzu Temizle</button>
             </div>
           </details>
@@ -1792,7 +2645,7 @@ body.setup-mode .dash-header{ display: none; }
 </div>
 
 <!-- Sağ altta bağlı badge -->
-<div id="remoteBadge" class="hidden" title="QR ve kodu büyüt">📱 <span id="remoteBadgeLabel">Bağlı ✓</span> · <span id="remoteBadgeCode">······</span></div>
+<!-- remoteBadge removed in v8 -->
 
 <!-- Toast -->
 <div id="toastContainer" class="toast-container"></div>
@@ -1805,6 +2658,7 @@ body.setup-mode .dash-header{ display: none; }
         <button class="btn" id="btnExportPNG">📸 PNG</button>
         <button class="btn" id="btnExportPDF">📄 PDF</button>
         <button class="btn" id="btnQR">📱 QR ile Telefona</button>
+        <button class="btn" id="btnResultOptik">📷 Optik Okut &amp; Rapor</button>
         <button class="btn ghost" id="btnDownloadResult">📥 JSON</button>
       </div>
       <div class="rbtns">
@@ -1840,6 +2694,56 @@ body.setup-mode .dash-header{ display: none; }
   </div>
 </div>
 
+<!-- Optik Okuyucu & Rapor Modalı -->
+<div id="optikModal" class="modal hidden" role="dialog" aria-modal="true" style="z-index:290">
+  <div class="modal-card optik-modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+      <h2 style="margin:0;font-size:20px">📷 Optik Okuyucu &amp; Sınıf Raporu</h2>
+      <button type="button" class="btn ghost" id="btnCloseOptikModal">✕ Kapat</button>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px">
+      <img id="optikQR" alt="Optik Okuyucu QR" style="width:168px;height:168px;background:#fff;border-radius:10px;padding:6px">
+      <div style="flex:1;min-width:220px">
+        <div style="font-weight:900;font-size:15px;margin-bottom:4px">Telefondan okutmak için QR'ı tara</div>
+        <div style="font-size:12.5px;opacity:.82;margin-bottom:8px">Bağlantı kodu: <b id="optikSessionCode" style="font-size:15px;letter-spacing:2px;color:var(--accent)">······</b></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn ghost" id="btnOptikPrintFromModal">🖨️ Form Yazdır</button>
+          <button type="button" class="btn ghost" id="btnOptikCsv">📊 CSV İndir</button>
+          <button type="button" class="btn ghost" id="btnOptikClearScans">🗑️ Taramaları Sil</button>
+        </div>
+      </div>
+    </div>
+    <div class="optik-kpis">
+      <div class="optik-kpi"><b id="omKpiCount">0</b><small>Okunan Kağıt</small></div>
+      <div class="optik-kpi"><b id="omKpiAvg">0</b><small>Sınıf Ort.</small></div>
+      <div class="optik-kpi"><b id="omKpiMax">0</b><small>En Yüksek</small></div>
+      <div class="optik-kpi"><b id="omKpiMin">0</b><small>En Düşük</small></div>
+    </div>
+    <div id="omHighlights" style="font-size:13px;margin-bottom:12px;line-height:1.5"></div>
+    <h3 style="margin:10px 0 6px;font-size:15px">Öğrenci Sonuçları</h3>
+    <div id="omStudentList"><div style="opacity:.7;font-size:13px">Henüz telefondan kağıt okutulmadı.</div></div>
+    <h3 style="margin:14px 0 6px;font-size:15px">Soru Bazlı &amp; Çeldirici Analizi</h3>
+    <div id="omQuestionDist"><div style="opacity:.7;font-size:13px">Veri yok.</div></div>
+  </div>
+</div>
+
+<!-- Görsel Soru Havuzu Düzenleyici Modalı -->
+<div id="qEditorModal" class="modal hidden" role="dialog" aria-modal="true" style="z-index:295">
+  <div class="modal-card qe-modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:20px">✏️ Soru Havuzu &amp; Cevap Anahtarı Düzenleyici</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn ghost" id="btnQeAdd">➕ Manuel Soru Ekle</button>
+        <button type="button" class="btn" id="btnQeSave">✅ Kaydet &amp; Uygula</button>
+        <button type="button" class="btn ghost" id="btnQeClose">✕ Kapat</button>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:var(--text-dim)">
+      Yapay zekâdan gelen veya kendi yazdığın soruların metnini, şıklarını, türünü, <b>cevap anahtarını</b>, açıklamasını ve bonus durumunu buradan düzenleyebilirsin.
+    </div>
+    <div class="qe-list" id="qeList"></div>
+  </div>
+</div>
 <script src="peerjs.min.js"></script>
 <script src="lib/qrcode.js"></script>
 <script src="data/topics.js"></script>
@@ -2121,8 +3025,9 @@ const state = {
   ui: {
     soundOn: true, theme: 'oyunsu', themePerType: true,
     themeByType: { tf:'oyunsu', mc:'material', multi:'neo', category:'orman' },
-    qFontSize: 42, qFontWeight: 800
+    qFontSize: 60, qFontWeight: 700
   },
+  optik: { mix: { tf: 5, mc: 5, multi: 5, category: 5 }, printPerPage: '2', scans: [] },
   streaks: {
     classStreak: 0, maxClassStreak: 0,
     currentStudentStreak: 0, maxStudentStreak: 0,
@@ -2246,8 +3151,7 @@ const luckyEnvelopes = $('luckyEnvelopes');
 const luckyFooter = $('luckyFooter');
 const luckyOnInput = $('luckyOn');
 const luckyPrizeInput = $('luckyPrize');
-const remoteBadge = $('remoteBadge');
-const remoteBadgeCode = $('remoteBadgeCode');
+/* remoteBadge removed in v8 */
 
 // Timer değişkenleri
 let timeLeft = 0;
@@ -2535,6 +3439,66 @@ function buildAIPrompt(){
   if(selected.length === 0 && state.topics.manualTopics.length === 0){
     return '⚠️ Henüz konu seçilmedi.\n\nLütfen "📚 Konu" sekmesinden en az bir sınıf ve konu seçin ya da manuel konu ekleyin.';
   }
+  const _isOptik = $('modeSelect') && $('modeSelect').value === 'optik';
+  const _oMix = (state.optik && state.optik.mix) ? state.optik.mix : { tf:5, mc:5, multi:5, category:5 };
+  const _oTotal = (Number(_oMix.tf)||0) + (Number(_oMix.mc)||0) + (Number(_oMix.multi)||0) + (Number(_oMix.category)||0);
+  if(_isOptik && _oTotal > 0){
+    const diff = document.querySelector('input[name="difficulty"]:checked')?.value || 'orta';
+    const diffLabels = { kolay:'Kolay', orta:'Orta', zor:'Zor', karisik:'Karışık (kolay + orta + zor dengeli)' };
+    const incExp = includeExplanationInput.checked;
+    const gMap = {};
+    selected.forEach(item => {
+      if(!gMap[item.grade]) gMap[item.grade] = { grade:item.grade, units:{} };
+      if(!gMap[item.grade].units[item.unitId]) gMap[item.grade].units[item.unitId] = { title:item.unitTitle, sections:[] };
+      gMap[item.grade].units[item.unitId].sections.push(item.sectionTitle);
+    });
+    const out = [];
+    out.push('# Quiz Soruları Üretimi — Optik Form (Karma)');
+    out.push('');
+    out.push('Sen deneyimli bir öğretmensin. **2026 Türkiye Yüzyılı Maarif Modeli** müfredatına ve öğrenme çıktılarına %100 uygun, doğrudan kullanıma hazır (düzeltme gerektirmeyen) optik form uyumlu karma quiz soruları üret.');
+    out.push('');
+    Object.values(gMap).forEach(g => {
+      out.push(`## ${g.grade}. Sınıf`);
+      Object.values(g.units).forEach(u => {
+        out.push(`### ${u.title}`);
+        u.sections.forEach(s => out.push(`- ${s}`));
+      });
+      out.push('');
+    });
+    if(state.topics.manualTopics.length){
+      out.push('## MANUEL KONULAR');
+      state.topics.manualTopics.forEach(t => out.push(`- ${t}`));
+      out.push('');
+    }
+    const totTopics = selected.length + state.topics.manualTopics.length;
+    out.push('## OPTİK / KARMA SORU DAĞILIMI (KESİN)');
+    out.push(`Bu istekte dizide TAM **${_oTotal}** soru üret ve her soruya mutlaka \`"type"\` alanını ekle:`);
+    if(_oMix.tf > 0) out.push(`- \`"type": "tf"\` (Doğru–Yanlış) → TAM **${_oMix.tf}** soru`);
+    if(_oMix.mc > 0) out.push(`- \`"type": "mc"\` (Çoktan Seçmeli, 4 şık A–D) → TAM **${_oMix.mc}** soru`);
+    if(_oMix.multi > 0) out.push(`- \`"type": "multi"\` (Çok Doğrulu, en az 2 doğru, hepsi doğru olmaz) → TAM **${_oMix.multi}** soru`);
+    if(_oMix.category > 0) out.push(`- \`"type": "category"\` (Kategori, 2–4 kısa kategori) → TAM **${_oMix.category}** soru`);
+    out.push('');
+    out.push('## SORU KURALLARI (KESİN)');
+    out.push('- **2026 Türkiye Yüzyılı Maarif Modeli:** Sorular yalnızca yukarıdaki kazanım/konulardan gelsin; kazanım dışına KESİNLİKLE çıkma.');
+    out.push(`- **Orantılı konu dağılımı:** Seçili ${totTopics} konu ile toplam ${_oTotal} soru dengeli dağılsın.`);
+    out.push('- **Desen yok:** D–Y doğru/yanlış eşit olsun; ÇS ve kategoride doğru şıklar eşit/orantılı dağılsın, arka arkaya aynı seçenek gelmesin.');
+    out.push('- 65 inç akıllı tahtada en arka sıradan okunabilmesi için soru metni ve tüm seçenekler kısa, net ve öz olsun.');
+    out.push(`- Zorluk: **${diffLabels[diff]}**, Süre: ${timeInput.value || 20} sn, Açıklama: ${incExp ? 'Evet' : 'Hayır'}`);
+    out.push('');
+    out.push('## ÇIKTI ŞABLONU (KESİN)');
+    out.push('Cevabın yalnızca tek bir json kod bloğu olsun. Her soruda `type` zorunludur:');
+    out.push('```json');
+    const ex = [];
+    if(_oMix.tf > 0) ex.push({ type:'tf', q:'Kısa D–Y soru cümlesi?', a:true });
+    if(_oMix.mc > 0) ex.push({ type:'mc', q:'Kısa çoktan seçmeli soru?', options:['Seçenek 1','Seçenek 2','Seçenek 3','Seçenek 4'], answer:1 });
+    if(_oMix.multi > 0) ex.push({ type:'multi', q:'Hangileri doğrudur?', options:['Örnek 1','Örnek 2','Örnek 3','Örnek 4'], correct:[0,2] });
+    if(_oMix.category > 0) ex.push({ type:'category', q:'Hangi kategoriye girer?', categories:['Kat 1','Kat 2','Kat 3'], answer:0 });
+    if(incExp) ex.forEach(x => x.explanation = 'Kısa 1 cümle açıklama.');
+    out.push(JSON.stringify(ex, null, 2));
+    out.push('```');
+    out.push(`Dizide tam ${_oTotal} nesne olsun ve ] ile kapansın.`);
+    return out.join('\n');
+  }
   const count = parseInt(questionCountInput.value, 10) || 10;
   const difficulty = document.querySelector('input[name="difficulty"]:checked')?.value || 'orta';
   const includeExp = includeExplanationInput.checked;
@@ -2597,6 +3561,37 @@ function buildAIPrompt(){
     typeBalanceRule = '- ÇOK DOĞRULU KURALI (KESİN): Her soruda EN AZ 2 doğru şık bulunsun; HİÇBİR ZAMAN tüm şıklar doğru olmasın. Doğru şık kombinasyonları arka arkaya tekrarlanmasın.';
   } else if(type === 'category'){
     typeBalanceRule = '- KATEGORİ DAĞILIMI (KESİN): Doğru cevaplar tüm kategorilere eşit/orantılı dağılsın; arka arkaya aynı kategori doğru olmasın.';
+  }
+  const isOptikMode = $('modeSelect') && $('modeSelect').value === 'optik';
+  const oMix = state.optik.mix || { tf:5, mc:5, multi:5, category:5 };
+  const oActive = Object.entries(oMix).filter(([,v]) => Number(v) > 0);
+  const oTotal = oActive.reduce((a, [,v]) => a + Number(v), 0);
+  if(isOptikMode && oTotal > 0){
+    lines.push('## OPTİK / KARMA SORU DAĞILIMI (KESİN)');
+    lines.push(`- Toplam **${oTotal}** soru üret ve her soruya mutlaka \`"type"\` alanını ekle:`);
+    if(oMix.tf > 0) lines.push(`  - \`"type": "tf"\` (Doğru–Yanlış) → TAM **${oMix.tf}** soru`);
+    if(oMix.mc > 0) lines.push(`  - \`"type": "mc"\` (Çoktan Seçmeli, 4 şık A–D) → TAM **${oMix.mc}** soru`);
+    if(oMix.multi > 0) lines.push(`  - \`"type": "multi"\` (Çok Doğrulu, en az 2 doğru, hepsi doğru olmaz) → TAM **${oMix.multi}** soru`);
+    if(oMix.category > 0) lines.push(`  - \`"type": "category"\` (Kategori, 2–4 kısa kategori) → TAM **${oMix.category}** soru`);
+    lines.push('- **2026 Türkiye Yüzyılı Maarif Modeli:** Sorular yalnızca seçili sınıf, ünite ve öğrenme çıktılarından gelsin; kazanım dışına KESİNLİKLE çıkma.');
+    lines.push(`- **Orantılı konu dağılımı:** Seçili ${totalTopicsCount} konu/bölüm ile toplam ${oTotal} soru dengeli dağılsın.`);
+    lines.push('- **Desen yok:** D–Y doğru/yanlış eşit olsun; ÇS ve kategoride doğru şıklar eşit/orantılı dağılsın, arka arkaya aynı harf/seçenek gelmesin.');
+    lines.push('- 65 inç tahtada en arka sıradan okunabilmesi için soru ve tüm seçenekler kısa, net ve öz olsun.');
+    lines.push(`- Zorluk = ${difficultyLabels[difficulty]}, Süre = ${timeInput.value || 20} sn, Açıklama = ${includeExp ? 'Evet' : 'Hayır'}`);
+    lines.push('');
+    lines.push('## ÇIKTI ŞABLONU (KESİN)');
+    lines.push('Cevabın yalnızca tek bir json kod bloğu olsun. Her soruda `type` zorunludur:');
+    lines.push('```json');
+    const optEx = [];
+    if(oMix.tf > 0) optEx.push({ type:'tf', q:'Kısa D–Y soru cümlesi?', a:true });
+    if(oMix.mc > 0) optEx.push({ type:'mc', q:'Kısa çoktan seçmeli soru?', options:['Seçenek 1','Seçenek 2','Seçenek 3','Seçenek 4'], answer:1 });
+    if(oMix.multi > 0) optEx.push({ type:'multi', q:'Hangileri doğrudur?', options:['Örnek 1','Örnek 2','Örnek 3','Örnek 4'], correct:[0,2] });
+    if(oMix.category > 0) optEx.push({ type:'category', q:'Hangi kategoriye girer?', categories:['Kat 1','Kat 2','Kat 3'], answer:0 });
+    if(includeExp) optEx.forEach(x => x.explanation = 'Kısa 1 cümle açıklama.');
+    lines.push(JSON.stringify(optEx, null, 2));
+    lines.push('```');
+    lines.push(`Dizide tam ${oTotal} nesne olsun ve ] ile kapansın.`);
+    return lines.join('\n');
   }
   lines.push('## SORU KURALLARI (KESİN — DÜZELTME GEREKTİRMEYECEK)');
   lines.push('- **2026 Türkiye Yüzyılı Maarif Modeli:** Sorular yalnızca aşağıda belirtilen sınıf, ünite ve öğrenme çıktılarından gelsin; kazanım dışına KESİNLİKLE çıkma.');
@@ -2870,7 +3865,8 @@ function saveState(){
     ui: { soundOn: state.ui.soundOn, theme: state.ui.theme, themePerType: state.ui.themePerType, themeByType: state.ui.themeByType, qFontSize: state.ui.qFontSize, qFontWeight: state.ui.qFontWeight },
     students: state.students.list,
     jsonText: jsonText.value,
-    lucky: { on: luckyOnInput.checked, prize: luckyPrizeInput.value }
+    lucky: { on: luckyOnInput.checked, prize: luckyPrizeInput.value },
+    optik: { mix: state.optik.mix, printPerPage: state.optik.printPerPage }
   };
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); }
   catch(e){ st.jsonText = ''; try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch(e2){ showToast('⚠️ Depolama dolu', 'warn', 5000); } }
@@ -2898,13 +3894,13 @@ function loadState(){
       allowSkipInput.checked = st.settings.allowSkip !== false;
       allowPrevInput.checked = st.settings.allowPrev !== false;
       bonusCountInput.value = st.settings.bonusCount ?? 3;
-      useBonusPoolInput.checked = num(bonusCountInput.value, 3) > 0;
+      useBonusPoolInput.checked = typeof st.settings.useBonusPool === 'boolean' ? st.settings.useBonusPool : (num(bonusCountInput.value, 3) > 0);
       studentIntroSecInput.value = st.settings.studentIntroSec ?? 3;
       if(typeof st.settings.auraOn === 'boolean') $('auraOn').checked = st.settings.auraOn;
     }
     if(st.ui){
       state.ui.soundOn = st.ui.soundOn !== false;
-      state.ui.theme = st.ui.theme || 'oyunsu';
+      state.ui.theme = st.ui.theme || 'okyanus';
       state.ui.themePerType = !!st.ui.themePerType;
       if(st.ui.themeByType) Object.assign(state.ui.themeByType, st.ui.themeByType);
       if(st.ui.qFontSize) state.ui.qFontSize = st.ui.qFontSize;
@@ -2920,6 +3916,7 @@ function loadState(){
     if(typeof st.jsonText === 'string') jsonText.value = st.jsonText;
     if(st.presetKey) presetClassSelect.value = st.presetKey;
     if(st.lucky){ luckyOnInput.checked = !!st.lucky.on; luckyPrizeInput.value = st.lucky.prize || 'Çikolata'; }
+    if(st.optik){ if(st.optik.mix) Object.assign(state.optik.mix, st.optik.mix); if(st.optik.printPerPage) state.optik.printPerPage = st.optik.printPerPage; }
     applyTheme();
     const msBox = document.getElementById('multiScoringBox'); if(msBox) msBox.classList.toggle('hidden', state.config.quizType !== 'multi');
   }catch(e){}
@@ -3119,8 +4116,8 @@ function beginQuestion(){
   } else renderQuestion();
 }
 function applyQuestionTypography(){
-  const sz = Math.max(24, Math.min(88, parseInt(state.ui.qFontSize, 10) || 42));
-  const wt = parseInt(state.ui.qFontWeight, 10) || 800;
+  const sz = Math.max(24, Math.min(88, parseInt(state.ui.qFontSize, 10) || 60));
+  const wt = parseInt(state.ui.qFontWeight, 10) || 700;
   document.documentElement.style.setProperty('--q-font-size', sz + 'px');
   document.documentElement.style.setProperty('--q-font-weight', String(wt));
   if($('qFontSizeInput')) $('qFontSizeInput').value = sz;
@@ -3131,7 +4128,7 @@ function fitQuestionText(){
   if(quizScreen.classList.contains('hidden')) return;
   applyQuestionTypography();
   questionText.style.fontSize = '';
-  const maxPx = Math.max(24, Math.min(88, parseInt(state.ui.qFontSize, 10) || 42));
+  const maxPx = Math.max(24, Math.min(88, parseInt(state.ui.qFontSize, 10) || 60));
   const minPx = 18;
   const strip = quizScreen.querySelector('.timer-strip');
   const maxCardH = Math.max(180, quizScreen.clientHeight - (strip ? strip.offsetHeight + 16 : 24));
@@ -3395,7 +4392,7 @@ function setPaused(p){
   playClick();
 }
 function updatePauseMenu(){
-  const isLive = liveMode() !== 'turn';
+  const isLive = (liveMode() === 'solo' || liveMode() === 'team');
   pausePhoneBox.classList.remove('hidden');
   if(isLive){
     if(!live.code && !REMOTE_ID) liveHostStart();
@@ -3781,7 +4778,7 @@ $('btnQRClose').addEventListener('click', () => $('qrModal').classList.add('hidd
 
 /* ═══ [36] CANLI YARIŞMA ═══ */
 const TEAMS = [['Kırmızı','#ef4444'],['Mavi','#3b82f6'],['Yeşil','#22c55e'],['Sarı','#eab308'],['Mor','#a855f7'],['Turuncu','#f97316']];
-const live = { peer: null, code: null, qr: null, players: [], phase: 'lobby', qs: [], idx: -1, T: 20, qStart: 0, revealAt: 0, dist: null, timer: null, teamN: 2, retry: 0 };
+const live = { peer: null, code: null, qr: null, players: [], bannedTokens: new Set(), bannedNames: new Set(), phase: 'lobby', qs: [], idx: -1, T: 20, qStart: 0, revealAt: 0, teamN: 2, dist: null, timer: null, retry: 0 };
 const liveMode = () => $('modeSelect').value;
 const online = p => !!(p.conn && p.conn.open) && Date.now() - p.seen < 30000;
 function rankList(){ return live.players.slice().sort((a,b) => b.score - a.score || b.correct - a.correct || a.name.localeCompare(b.name, 'tr')); }
@@ -3798,15 +4795,26 @@ function liveHostStart(){
   peer.on('connection', c => c.on('data', m => onLiveMsg(c, m)));
 }
 function onLiveMsg(c, m){
+  if(!m || typeof m !== 'object') return;
+  if(m.t === 'ping'){ try{ c.send({ t: 'pong' }); }catch(e){} const pp = live.players.find(x => x.conn === c); if(pp) pp.seen = Date.now(); return; }
   if(m.t === 'hello'){
-    let p = m.token && live.players.find(x => x.token === m.token);
+    const rawName = (m.name || '').trim().slice(0, 28);
+    const nName = normName(rawName);
+    if((m.token && live.bannedTokens.has(m.token)) || (nName && live.bannedNames.has(nName))){
+      try{ c.send({ t: 'kicked', m: 'Bu oturuma tekrar katılamazsınız.' }); }catch(e){}
+      setTimeout(() => { try{ c.close(); }catch(e){} }, 120);
+      return;
+    }
+    // Kaldığı yerden devam: Önce token, yoksa AYNI İSİM ile eşleştir!
+    let p = (m.token && live.players.find(x => x.token === m.token))
+         || (nName && live.players.find(x => normName(x.name) === nName));
     if(!p){
-      const name = normName((m.name || '').trim().slice(0, 28));
       const roster = state.students.list.filter(n => !live.players.some(x => normName(x.name) === normName(n)));
-      if(!name){ c.send({ t: 'need', roster }); return; }
-      if(live.players.some(x => normName(x.name) === normName(name))){ c.send({ t: 'err', m: 'Bu isim kullanımda' }); c.send({ t: 'need', roster }); return; }
-      p = { name, token: m.token || Math.random().toString(36).slice(2), team: -1, score: 0, correct: 0, wrong: 0, ans: null, res: null, conn: null, seen: 0 };
+      if(!rawName){ c.send({ t: 'need', roster }); return; }
+      p = { name: rawName, token: m.token || Math.random().toString(36).slice(2), team: -1, score: 0, correct: 0, wrong: 0, ans: null, res: null, conn: null, seen: Date.now() };
       live.players.push(p); assignTeam(p);
+    } else if(m.token){
+      p.token = m.token; // yeni sekmeden aynı isimle geldiyse cihaz kimliğini güncelle
     }
     if(p.conn && p.conn !== c){ try{ p.conn.close(); }catch(e){} }
     p.conn = c; p.seen = Date.now();
@@ -3886,7 +4894,7 @@ function renderLive(){
   $('lvBody').innerHTML = h;
 }
 function renderLobby(){
-  const mode = liveMode(), box = $('lobby'), isLive = mode !== 'turn';
+  const mode = liveMode(), box = $('lobby'), isLive = (mode === 'solo' || mode === 'team');
   box.classList.toggle('hidden', !isLive); $('teamRow').classList.toggle('hidden', mode !== 'team');
   if(!REMOTE_ID) btnStart.textContent = isLive ? '🚀 Yarışmayı Başlat' : "🚀 Quiz'i Başlat";
   if(!isLive) return;
@@ -3896,10 +4904,27 @@ function renderLobby(){
   if(live.qr){ $('lbQr').src = live.qr; $('lbQr').classList.remove('hidden'); }
   const list = $('lbList'); list.innerHTML = '';
   live.players.forEach(p => {
-    const c = document.createElement('span'); c.className = 'lb-chip' + (online(p) ? ' on' : ''); c.textContent = (online(p) ? '🟢 ' : '⚪ ') + p.name;
-    const x = document.createElement('button'); x.textContent = '✕';
-    x.addEventListener('click', () => { try{ p.conn && p.conn.close(); }catch(e){} live.players.splice(live.players.indexOf(p), 1); renderLobby(); });
-    c.append(x); list.append(c);
+    const c = document.createElement('span'); c.className = 'lb-chip' + (online(p) ? ' on' : '');
+    const lbl = document.createElement('span'); lbl.textContent = (online(p) ? '🟢 ' : '⚪ ') + p.name;
+    const ed = document.createElement('button'); ed.className = 'lb-edit'; ed.title = 'İsmi düzelt'; ed.textContent = '✏️';
+    ed.addEventListener('click', () => {
+      const next = prompt('Öğrenci adını düzelt:', p.name);
+      if(!next || !next.trim()) return;
+      p.name = next.trim().slice(0, 28);
+      if(p.conn && p.conn.open){ try{ p.conn.send({ t:'rename', name:p.name }); }catch(e){} pushOne(p); }
+      renderLobby(); if(typeof renderLive === 'function') renderLive();
+    });
+    const x = document.createElement('button'); x.title = 'At ve engelle'; x.textContent = '✕';
+    x.addEventListener('click', () => {
+      if(p.token) live.bannedTokens.add(p.token);
+      if(p.name) live.bannedNames.add(normName(p.name));
+      if(p.conn && p.conn.open){ try{ p.conn.send({ t:'kicked', m:'Öğretmen tarafından oturumdan çıkarıldınız.' }); }catch(e){} }
+      setTimeout(() => { try{ p.conn && p.conn.close(); }catch(e){} }, 120);
+      live.players.splice(live.players.indexOf(p), 1);
+      renderLobby(); if(typeof renderLive === 'function') renderLive();
+      showToast(`⛔ ${p.name} çıkarıldı ve engellendi`, 'warn', 2200);
+    });
+    c.append(lbl, ed, x); list.append(c);
   });
 }
 function liveReset(newSession){
@@ -3912,11 +4937,11 @@ $('lbClear').addEventListener('click', () => liveReset(false));
 $('lvSkip').addEventListener('click', () => { if(live.phase === 'question') liveEndQuestion(); else if(live.phase === 'reveal') liveNext(); });
 $('lvEnd').addEventListener('click', () => { if(confirm('Yarışma bitirilsin mi?')){ if(live.phase === 'question') liveEndQuestion(); live.phase = 'final'; clearInterval(live.timer); pushAll(); renderLive(); } });
 $('lvClose').addEventListener('click', () => { clearInterval(live.timer); live.phase = 'lobby'; $('liveScreen').classList.add('hidden'); live.players.forEach(p => { p.ans = null; p.res = null; }); pushAll(); renderLobby(); });
-btnStart.addEventListener('click', e => { if(!REMOTE_ID && liveMode() !== 'turn'){ e.preventDefault(); e.stopImmediatePropagation(); liveStartGame(); } }, true);
+btnStart.addEventListener('click', e => { if(!REMOTE_ID && (liveMode() === 'solo' || liveMode() === 'team')){ e.preventDefault(); e.stopImmediatePropagation(); liveStartGame(); } }, true);
 try{ const sm = localStorage.getItem('an-mode'); if(sm && ['turn','solo','team'].includes(sm)) $('modeSelect').value = sm; }catch(e){}
-$('modeSelect').addEventListener('change', () => { try{ localStorage.setItem('an-mode', liveMode()); }catch(e){} if(liveMode() !== 'turn') liveHostStart(); live.players.forEach(assignTeam); renderLobby(); });
+$('modeSelect').addEventListener('change', () => { try{ localStorage.setItem('an-mode', liveMode()); }catch(e){} if(liveMode() === 'solo' || liveMode() === 'team') liveHostStart(); live.players.forEach(assignTeam); renderLobby(); });
 $('teamCount').addEventListener('input', () => { live.players.forEach(assignTeam); renderLobby(); });
-if(!REMOTE_ID){ if(liveMode() !== 'turn') liveHostStart(); renderLobby(); setInterval(() => { if(liveMode() !== 'turn') renderLobby(); }, 2000); }
+if(!REMOTE_ID){ if(liveMode() === 'solo' || liveMode() === 'team') liveHostStart(); renderLobby(); setInterval(() => { if(liveMode() === 'solo' || liveMode() === 'team') renderLobby(); }, 2000); }
 
 /* ═══ [37] REMOTE (Telefonla Yönet) ═══ */
 const rm = { peer: null, conn: null, timer: null, done: false, code: null, qr: null, res: null, sent: null };
@@ -3936,6 +4961,23 @@ async function pushState(){
   if(rm.res && rm.res !== 'pending' && rm.sent !== rm.res && rm.conn && rm.conn.open){ rm.sent = rm.res; rm.conn.send({ t: 'res', url: rm.res }); }
 }
 function onRemoteMsg(m){
+  if(m.t === 'optik_hello' && rm.conn && rm.conn.open){
+    const qs = getPool().map(item => normalizeForOptik(item));
+    rm.conn.send({ t:'optik_init', questions:qs, students:state.students.list, multiScoring:state.config.multiScoring || 'exact' });
+    return;
+  }
+  if(m.t === 'optik_scan' && m.scan){
+    const idx = state.optik.scans.findIndex(x => x.num === m.scan.num && m.scan.num !== '0000');
+    if(idx >= 0) state.optik.scans[idx] = m.scan; else state.optik.scans.push(m.scan);
+    if(typeof renderOptikReport === 'function') renderOptikReport();
+    showToast(`📄 ${m.scan.name} (${m.scan.score} puan)`, 'ok', 2400);
+    return;
+  }
+  if(m.t === 'optik_sync' && Array.isArray(m.scans)){
+    state.optik.scans = m.scans;
+    if(typeof renderOptikReport === 'function') renderOptikReport();
+    return;
+  }
   if(m.t === 'start'){
     const S = m.s || {};
     if(S.qt && QUIZ_TYPES[S.qt]){
@@ -3972,7 +5014,7 @@ function onRemoteMsg(m){
 function updateRemoteBadge(){
   const btn = $('btnQuizQR');
   if(!btn) return;
-  const isLive = liveMode() !== 'turn';
+  const isLive = (liveMode() === 'solo' || liveMode() === 'team');
   btn.classList.remove('connected', 'live-on');
   if(isLive && live.code){
     btn.classList.add('live-on');
@@ -4016,7 +5058,7 @@ function hostStart(force){
 function openRemote(){ $('remoteModal').classList.remove('hidden'); hostStart(false); renderRemoteModal(); }
 $('btnRemote').addEventListener('click', openRemote);
 $('btnQuizQR').addEventListener('click', () => { if(!quizScreen.classList.contains('hidden') && !state.quiz.paused) setPaused(true); openRemote(); });
-remoteBadge.addEventListener('click', () => { if(!quizScreen.classList.contains('hidden') && !state.quiz.paused) setPaused(true); openRemote(); });
+/* remoteBadge listener removed in v8 */
 $('btnRemoteClose').addEventListener('click', () => $('remoteModal').classList.add('hidden'));
 $('btnRemoteNew').addEventListener('click', () => hostStart(true));
 $('btnRemoteKick').addEventListener('click', () => { if(rm.conn){ try{ rm.conn.close(); }catch(e){} rm.conn = null; clearInterval(rm.timer); } renderRemoteModal(); showToast('Telefon bağlantısı kesildi', 'warn'); });
@@ -4286,12 +5328,12 @@ resizeConfetti();
 
   // Yazı boyutu ve kalınlığı kontrolleri
   if($('qFontSizeInput')) $('qFontSizeInput').addEventListener('input', e => {
-    state.ui.qFontSize = parseInt(e.target.value, 10) || 42;
+    state.ui.qFontSize = parseInt(e.target.value, 10) || 60;
     applyQuestionTypography(); fitQuestionText(); saveState();
   });
   if($('qFontWeightInput')) $('qFontWeightInput').addEventListener('change', e => {
-    state.ui.qFontWeight = parseInt(e.target.value, 10) || 800;
-    applyQuestionTypography(); saveState();
+    state.ui.qFontWeight = parseInt(e.target.value, 10) || 700;
+    applyQuestionTypography(); fitQuestionText(); saveState();
   });
   applyQuestionTypography();
   fillBentoClasses();
@@ -4299,6 +5341,410 @@ resizeConfetti();
   // Olası dış değişiklikler için periyodik hafif senkron
   setInterval(syncBentoStats, 600);
 })();
+
+/* ═══ [42] OPTİK MOD, FORM YAZICI & CANLI RAPOR ═══ */
+function normalizeForOptik(item){
+  const t = String(item.type || state.config.quizType || 'tf').toLowerCase();
+  const q = String(item.q || item.question || '').trim();
+  if(t === 'tf' || typeof item.a === 'boolean' || typeof item.answer === 'boolean'){
+    const val = typeof item.a === 'boolean' ? item.a : (typeof item.answer === 'boolean' ? item.answer : String(item.a || item.answer).toLowerCase().startsWith('d'));
+    return { type:'tf', q, opts:['Doğru','Yanlış'], answer:[val ? 0 : 1], optCount:2 };
+  }
+  if(t === 'multi' || Array.isArray(item.correct)){
+    const opts = item.options || item.opts || [];
+    const corr = Array.isArray(item.correct) ? item.correct.map(Number) : [];
+    return { type:'multi', q, opts, answer:corr, optCount:Math.min(6, Math.max(2, opts.length || 4)) };
+  }
+  if(t === 'category' || Array.isArray(item.categories)){
+    const opts = item.categories || item.options || item.opts || [];
+    let ans = typeof item.answer === 'number' ? item.answer : (typeof item.correct === 'number' ? item.correct : 0);
+    return { type:'category', q, opts, answer:[ans], optCount:Math.min(4, Math.max(2, opts.length || 4)) };
+  }
+  const opts = item.options || item.opts || ['A','B','C','D'];
+  let ans = typeof item.answer === 'number' ? item.answer : (typeof item.a === 'number' ? item.a : 0);
+  return { type:'mc', q, opts, answer:[ans], optCount:Math.min(4, Math.max(2, opts.length || 4)) };
+}
+
+function getOptikRowTypes(){
+  const m = state.optik.mix;
+  const rows = [];
+  for(let i=0; i<(m.tf||0); i++) rows.push('tf');
+  for(let i=0; i<(m.mc||0); i++) rows.push('mc');
+  for(let i=0; i<(m.multi||0); i++) rows.push('multi');
+  for(let i=0; i<(m.category||0); i++) rows.push('category');
+  return rows.length ? rows : Array(20).fill('mc');
+}
+
+function getOptikCode(){
+  const m = state.optik.mix;
+  const tot = (m.tf||0) + (m.mc||0) + (m.multi||0) + (m.category||0);
+  return `OPT-${tot}-${m.tf||0}-${m.mc||0}-${m.multi||0}-${m.category||0}`;
+}
+
+function syncOptikUI(){
+  const m = state.optik.mix;
+  if($('optikMixTf')) $('optikMixTf').value = m.tf || 0;
+  if($('optikMixMc')) $('optikMixMc').value = m.mc || 0;
+  if($('optikMixMulti')) $('optikMixMulti').value = m.multi || 0;
+  if($('optikMixCat')) $('optikMixCat').value = m.category || 0;
+  const tot = (m.tf||0) + (m.mc||0) + (m.multi||0) + (m.category||0);
+  if($('optikTotalCustom')) $('optikTotalCustom').value = tot;
+  if($('optikCodeBadge')) $('optikCodeBadge').textContent = getOptikCode();
+  if($('optikPrintLayout')) $('optikPrintLayout').value = state.optik.printPerPage || '2';
+  document.querySelectorAll('[data-optik-total]').forEach(b => b.classList.toggle('active', Number(b.dataset.optikTotal) === tot));
+  const isOptik = $('modeSelect') && $('modeSelect').value === 'optik';
+  if($('optikPanel')) $('optikPanel').classList.toggle('hidden', !isOptik);
+  if(isOptik) updatePrompt();
+}
+
+function distributeOptikEqual(total){
+  total = Math.max(4, Math.min(60, parseInt(total, 10) || 20));
+  const base = Math.floor(total / 4);
+  let rem = total % 4;
+  const vals = [base, base, base, base];
+  for(let i=0; i<rem; i++) vals[i]++;
+  state.optik.mix = { tf:vals[0], mc:vals[1], multi:vals[2], category:vals[3] };
+  syncOptikUI(); saveState();
+}
+
+// Yazdırılabilir Optik Form (optik.html ile BİREBİR aynı koordinat sistemi: 800×1120)
+function buildOptikCardSVG(){
+  const rowTypes = getOptikRowTypes();
+  const total = rowTypes.length;
+  const code = getOptikCode();
+  const NW = 800, NH = 1120;
+  let layout;
+  if(total <= 20) layout = { cols:1, rowsPerCol:20, xStarts:[265], yStart:158, rowStep:44, bubStep:58, bubR:14 };
+  else if(total <= 40) layout = { cols:2, rowsPerCol:20, xStarts:[265, 540], yStart:158, rowStep:44, bubStep:40, bubR:12 };
+  else layout = { cols:3, rowsPerCol:20, xStarts:[248, 432, 616], yStart:158, rowStep:44, bubStep:31, bubR:10 };
+
+  let els = [];
+  // 4 kalın siyah köşe işareti (kamera perspektif düzeltmesi için)
+  const ms = 36, mp = 10;
+  els.push(`<rect x="${mp}" y="${mp}" width="${ms}" height="${ms}" fill="#000"/>`);
+  els.push(`<rect x="${NW-mp-ms}" y="${mp}" width="${ms}" height="${ms}" fill="#000"/>`);
+  els.push(`<rect x="${mp}" y="${NH-mp-ms}" width="${ms}" height="${ms}" fill="#000"/>`);
+  els.push(`<rect x="${NW-mp-ms}" y="${NH-mp-ms}" width="${ms}" height="${ms}" fill="#000"/>`);
+  // Başlık & Ad Soyad & Form Kodu
+  els.push(`<rect x="64" y="20" width="${NW-128}" height="92" rx="10" fill="none" stroke="#111" stroke-width="2"/>`);
+  els.push(`<text x="80" y="50" font-family="sans-serif" font-size="22" font-weight="900" fill="#111">ANSWER NOW · OPTİK FORM</text>`);
+  els.push(`<text x="${NW-80}" y="48" text-anchor="end" font-family="monospace" font-size="16" font-weight="700" fill="#111">${code}</text>`);
+  els.push(`<text x="80" y="88" font-family="sans-serif" font-size="15" font-weight="700" fill="#333">Ad Soyad: ________________________________________</text>`);
+  els.push(`<text x="${NW-80}" y="88" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#333">Sınıf: ________</text>`);
+
+  // Öğrenci numarası ızgarası (4 hane × 0-9)
+  els.push(`<rect x="24" y="126" width="194" height="296" rx="10" fill="none" stroke="#111" stroke-width="1.8"/>`);
+  els.push(`<text x="121" y="148" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="900" fill="#111">ÖĞRENCİ NO</text>`);
+  for(let d=0; d<4; d++){
+    const cx = 56 + d * 42;
+    els.push(`<line x1="${cx}" y1="158" x2="${cx}" y2="395" stroke="#ddd" stroke-width="1"/>`);
+    for(let r=0; r<10; r++){
+      const cy = 168 + r * 24;
+      els.push(`<circle cx="${cx}" cy="${cy}" r="9.5" fill="#fff" stroke="#222" stroke-width="1.4"/>`);
+      els.push(`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#333">${r}</text>`);
+    }
+  }
+  els.push(`<text x="121" y="458" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#444">Tam karala: ●</text>`);
+  els.push(`<text x="121" y="480" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#666">D–Y: D / Y</text>`);
+  els.push(`<text x="121" y="498" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#666">ÇS: A / B / C / D</text>`);
+  els.push(`<text x="121" y="516" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#666">ÇD & Kat: 1 / 2 / 3 / 4</text>`);
+
+  // Soru satırları
+  for(let i=0; i<total; i++){
+    const t = rowTypes[i];
+    const lbls = t === 'tf' ? ['D','Y'] : (t === 'mc' ? ['A','B','C','D'] : ['1','2','3','4']);
+    const col = Math.floor(i / layout.rowsPerCol);
+    const row = i % layout.rowsPerCol;
+    const cy = layout.yStart + row * layout.rowStep;
+    const numX = layout.xStarts[col] - (layout.cols === 1 ? 30 : (layout.cols === 2 ? 26 : 22));
+    if(row % 2 === 1){
+      els.push(`<rect x="${numX-14}" y="${cy-layout.rowStep/2}" width="${layout.cols===1?460:(layout.cols===2?258:172)}" height="${layout.rowStep}" fill="#f3f4f6" opacity="0.8"/>`);
+    }
+    els.push(`<text x="${numX}" y="${cy+5}" text-anchor="end" font-family="sans-serif" font-size="${layout.cols===3?12:14}" font-weight="900" fill="#111">${i+1}</text>`);
+    lbls.forEach((lbl, j) => {
+      const cx = layout.xStarts[col] + j * layout.bubStep;
+      els.push(`<circle cx="${cx}" cy="${cy}" r="${layout.bubR}" fill="#fff" stroke="#111" stroke-width="1.6"/>`);
+      els.push(`<text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-family="sans-serif" font-size="${layout.cols===3?10:12}" font-weight="800" fill="#333">${lbl}</text>`);
+    });
+  }
+  return `<svg viewBox="0 0 ${NW} ${NH}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:#fff">${els.join('')}</svg>`;
+}
+
+function openOptikPrintWindow(){
+  const perPage = Number(state.optik.printPerPage || 2);
+  const card = buildOptikCardSVG();
+  const cols = perPage === 4 ? 2 : (perPage === 2 ? 2 : 1);
+  const rows = perPage === 4 ? 2 : 1;
+  const cells = Array(perPage).fill(`<div class="cell">${card}</div>`).join('');
+  const win = window.open('', '_blank');
+  if(!win){ showToast('Tarayıcı açılır pencereyi engelledi. İzin ver.', 'warn', 3500); return; }
+  win.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Optik Form Yazdır - ${getOptikCode()}</title>
+  <style>
+    @page{ size: A4 ${perPage===2?'landscape':'portrait'}; margin: 6mm; }
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    body{ font-family:sans-serif; background:#e5e7eb; }
+    .toolbar{ padding:10px 14px; background:#0f172a; color:#fff; display:flex; gap:10px; align-items:center; justify-content:center; }
+    .toolbar button{ padding:8px 16px; border:none; border-radius:8px; font-weight:800; cursor:pointer; background:#38bdf8; color:#0f172a; font-size:14px; }
+    .sheet{
+      width:${perPage===2?'285mm':'198mm'}; height:${perPage===2?'196mm':'285mm'}; margin:10px auto; background:#fff;
+      display:grid; grid-template-columns:repeat(${cols},1fr); grid-template-rows:repeat(${rows},1fr); gap:6mm; padding:3mm;
+    }
+    .cell{ border:1px dashed #999; padding:2mm; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    @media print{ .toolbar{ display:none; } body{ background:#fff; } .sheet{ margin:0; width:100%; height:100vh; } }
+  </style></head><body>
+  <div class="toolbar"><span>${getOptikCode()} · A4'e ${perPage}'li</span><button onclick="window.print()">🖨️ Yazdır / PDF Kaydet</button></div>
+  <div class="sheet">${cells}</div>
+  </body></html>`);
+  win.document.close();
+}
+
+function renderOptikReport(){
+  const scans = state.optik.scans || [];
+  if($('omKpiCount')) $('omKpiCount').textContent = scans.length;
+  if(!scans.length){
+    if($('omKpiAvg')) $('omKpiAvg').textContent = '0';
+    if($('omKpiMax')) $('omKpiMax').textContent = '0';
+    if($('omKpiMin')) $('omKpiMin').textContent = '0';
+    if($('omHighlights')) $('omHighlights').textContent = '';
+    if($('omStudentList')) $('omStudentList').innerHTML = '<div style="opacity:.7;font-size:13px">Henüz telefondan kağıt okutulmadı.</div>';
+    if($('omQuestionDist')) $('omQuestionDist').innerHTML = '<div style="opacity:.7;font-size:13px">Veri yok.</div>';
+    return;
+  }
+  const scores = scans.map(s => s.score);
+  $('omKpiAvg').textContent = Math.round(scores.reduce((a,b)=>a+b,0) / scores.length);
+  $('omKpiMax').textContent = Math.max(...scores);
+  $('omKpiMin').textContent = Math.min(...scores);
+  const sorted = [...scans].sort((a,b) => b.score - a.score);
+  $('omStudentList').innerHTML = sorted.map((s,i) => `<div class="optik-stu-row"><span><b>${i+1}. ${s.name}</b> <small style="opacity:.7">(No: ${s.num} · D:${s.correct} Y:${s.wrong} Boş:${s.blank})</small></span><b style="color:var(--accent);font-size:16px">${s.score}</b></div>`).join('');
+
+  const qs = getPool().map(normalizeForOptik);
+  const totalQ = qs.length || (scans[0]?.answers?.length || 0);
+  const stats = [];
+  for(let i=0; i<totalQ; i++){
+    const q = qs[i] || { type:'mc', q:'', optCount:4, answer:[] };
+    const lbls = q.type==='tf' ? ['D','Y'] : (q.type==='mc' ? ['A','B','C','D'].slice(0,q.optCount||4) : ['1','2','3','4','5','6'].slice(0,q.optCount||4));
+    const counts = lbls.map(()=>0);
+    let empty=0, okCnt=0;
+    scans.forEach(s => {
+      const p = s.answers[i] || [];
+      if(!p.length) empty++;
+      else {
+        p.forEach(x => { if(x < counts.length) counts[x]++; });
+        const same = p.length === (q.answer||[]).length && [...p].sort().every((v,k) => v === [...(q.answer||[])].sort()[k]);
+        if(same) okCnt++;
+      }
+    });
+    stats.push({ i, q, lbls, counts, empty, rate: Math.round((okCnt/scans.length)*100) });
+  }
+  const best = [...stats].sort((a,b)=>b.rate-a.rate)[0];
+  const worst = [...stats].sort((a,b)=>a.rate-b.rate)[0];
+  $('omHighlights').innerHTML = best && worst
+    ? `🟢 <b>En çok doğru yapılan:</b> Soru ${best.i+1} (%${best.rate}) &nbsp;·&nbsp; 🔴 <b>En çok yanlış yapılan:</b> Soru ${worst.i+1} (%${worst.rate})`
+    : '';
+  $('omQuestionDist').innerHTML = stats.map(st => {
+    const bars = st.lbls.map((lbl, j) => {
+      const pct = Math.round((st.counts[j]/scans.length)*100);
+      const isOk = (st.q.answer||[]).includes(j);
+      return `<div class="optik-bar-row"><span style="min-width:26px;font-weight:800">${lbl}${isOk?'✓':''}</span><div class="optik-bar-bg"><div class="optik-bar-fill ${isOk?'ok':''}" style="width:${pct}%"></div></div><span style="min-width:56px;text-align:right;opacity:.8">${st.counts[j]} (%${pct})</span></div>`;
+    }).join('');
+    return `<div class="optik-dist-card"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><b>Soru ${st.i+1}</b><span>%${st.rate} doğru</span></div>${st.q.q?`<div style="font-size:12px;opacity:.75;margin-bottom:4px">${st.q.q}</div>`:''}${bars}</div>`;
+  }).join('');
+}
+
+function openOptikModal(){
+  if(typeof startRemote === 'function' && !rm.code) startRemote();
+  const base = location.href.replace(/[^/?#]+([?#].*)?$/, '');
+  const url = base + 'optik.html' + (rm.code ? '?code=' + rm.code : '');
+  if($('optikSessionCode')) $('optikSessionCode').textContent = rm.code || '······';
+  if($('optikQR') && typeof qrcode !== 'undefined'){
+    const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+    $('optikQR').src = qr.createDataURL(8, 4);
+  }
+  renderOptikReport();
+  $('optikModal').classList.remove('hidden');
+}
+
+// Event bağlantıları
+if($('btnPrintOptik')) $('btnPrintOptik').addEventListener('click', openOptikPrintWindow);
+if($('btnOptikPrintFromModal')) $('btnOptikPrintFromModal').addEventListener('click', openOptikPrintWindow);
+if($('btnOpenOptikModal')) $('btnOpenOptikModal').addEventListener('click', openOptikModal);
+if($('btnResultOptik')) $('btnResultOptik').addEventListener('click', openOptikModal);
+if($('btnCloseOptikModal')) $('btnCloseOptikModal').addEventListener('click', () => $('optikModal').classList.add('hidden'));
+if($('optikPrintLayout')) $('optikPrintLayout').addEventListener('change', e => { state.optik.printPerPage = e.target.value; saveState(); });
+if($('btnOptikEqual')) $('btnOptikEqual').addEventListener('click', () => distributeOptikEqual($('optikTotalCustom').value));
+document.querySelectorAll('[data-optik-total]').forEach(btn => btn.addEventListener('click', () => distributeOptikEqual(btn.dataset.optikTotal)));
+document.querySelectorAll('[data-optik-only]').forEach(btn => btn.addEventListener('click', () => {
+  const tot = Math.max(4, Math.min(60, parseInt($('optikTotalCustom').value, 10) || 20));
+  const t = btn.dataset.optikOnly;
+  state.optik.mix = { tf:0, mc:0, multi:0, category:0 };
+  state.optik.mix[t] = tot;
+  syncOptikUI(); saveState();
+}));
+if($('optikTotalCustom')) $('optikTotalCustom').addEventListener('change', e => distributeOptikEqual(e.target.value));
+[['optikMixTf','tf'],['optikMixMc','mc'],['optikMixMulti','multi'],['optikMixCat','category']].forEach(([id,key]) => {
+  if($(id)) $(id).addEventListener('input', e => {
+    state.optik.mix[key] = Math.max(0, Math.min(60, parseInt(e.target.value, 10) || 0));
+    syncOptikUI(); saveState();
+  });
+});
+if($('btnOptikCsv')) $('btnOptikCsv').addEventListener('click', () => {
+  const scans = state.optik.scans || [];
+  if(!scans.length){ showToast('İndirilecek tarama yok.', 'warn', 2400); return; }
+  const rows = [['No','Ad Soyad','Doğru','Yanlış','Boş','Net','Puan']];
+  scans.forEach(s => rows.push([s.num, s.name, s.correct, s.wrong, s.blank, s.net ?? s.correct, s.score]));
+  const csv = '\uFEFF' + rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
+  a.download = 'optik-sinif-raporu.csv'; a.click();
+});
+if($('btnOptikClearScans')) $('btnOptikClearScans').addEventListener('click', () => {
+  if(!confirm('Tüm optik taramalarını temizlemek istiyor musun?')) return;
+  state.optik.scans = []; renderOptikReport();
+});
+// Mod değişince optik panelini göster/gizle
+if($('modeSelect')) $('modeSelect').addEventListener('change', syncOptikUI);
+syncOptikUI();
+
+/* ═══ [43] GÖRSEL SORU HAVUZU DÜZENLEYİCİ ═══ */
+let qeItems = [];
+function qeParseCurrent(){
+  const raw = jsonText.value.trim();
+  if(!raw) return [];
+  try{
+    const cleaned = cleanRawJSON(raw);
+    const arr = JSON.parse(cleaned);
+    if(!Array.isArray(arr)) return [];
+    return arr.map(it => {
+      const t = String(it.type || state.config.quizType || 'tf').toLowerCase();
+      if(t === 'tf' || typeof it.a === 'boolean' || typeof it.answer === 'boolean'){
+        const val = typeof it.a === 'boolean' ? it.a : (typeof it.answer === 'boolean' ? it.answer : true);
+        return { type:'tf', q:String(it.q || it.question || ''), a:val, explanation:String(it.explanation||''), bonus:!!it.bonus };
+      }
+      if(t === 'multi' || Array.isArray(it.correct)){
+        return { type:'multi', q:String(it.q || it.question || ''), options:(it.options||it.opts||['Seçenek 1','Seçenek 2','Seçenek 3','Seçenek 4']).slice(), correct:Array.isArray(it.correct)?it.correct.map(Number):[0,1], explanation:String(it.explanation||''), bonus:!!it.bonus };
+      }
+      if(t === 'category' || Array.isArray(it.categories)){
+        return { type:'category', q:String(it.q || it.question || ''), categories:(it.categories||it.options||['Kat 1','Kat 2','Kat 3']).slice(), answer:Number(it.answer ?? it.correct ?? 0), explanation:String(it.explanation||''), bonus:!!it.bonus };
+      }
+      return { type:'mc', q:String(it.q || it.question || ''), options:(it.options||it.opts||['Seçenek 1','Seçenek 2','Seçenek 3','Seçenek 4']).slice(), answer:Number(it.answer ?? it.a ?? 0), explanation:String(it.explanation||''), bonus:!!it.bonus };
+    });
+  }catch(e){ return []; }
+}
+function qeRender(){
+  const list = $('qeList');
+  if(!list) return;
+  if(!qeItems.length){
+    list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-dim)">Henüz soru yok. <b>➕ Manuel Soru Ekle</b> butonuna basarak başlayabilirsin.</div>';
+    return;
+  }
+  list.innerHTML = '';
+  qeItems.forEach((it, i) => {
+    const card = document.createElement('div');
+    card.className = 'qe-card';
+    card.innerHTML = `
+      <div class="qe-card-head">
+        <b>Soru ${i+1}</b>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <select data-qe-type="${i}" style="padding:4px 8px;border-radius:8px;font-weight:700;font-size:12px">
+            <option value="tf" ${it.type==='tf'?'selected':''}>Doğru–Yanlış</option>
+            <option value="mc" ${it.type==='mc'?'selected':''}>Çoktan Seçmeli</option>
+            <option value="multi" ${it.type==='multi'?'selected':''}>Çok Doğrulu</option>
+            <option value="category" ${it.type==='category'?'selected':''}>Kategori</option>
+          </select>
+          <label style="font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" data-qe-bonus="${i}" ${it.bonus?'checked':''}> ⭐ Bonus</label>
+          <button type="button" class="btn ghost" style="padding:4px 8px;font-size:12px" data-qe-up="${i}">↑</button>
+          <button type="button" class="btn ghost" style="padding:4px 8px;font-size:12px" data-qe-down="${i}">↓</button>
+          <button type="button" class="btn ghost" style="padding:4px 8px;font-size:12px" data-qe-del="${i}">🗑</button>
+        </div>
+      </div>
+      <input type="text" data-qe-q="${i}" value="${String(it.q||'').replace(/"/g,'&quot;')}" placeholder="Soru metni..." style="width:100%;padding:8px 10px;border-radius:9px;font-weight:700">
+      <div class="qe-opts" data-qe-opts="${i}"></div>
+      <input type="text" data-qe-exp="${i}" value="${String(it.explanation||'').replace(/"/g,'&quot;')}" placeholder="Açıklama (isteğe bağlı)..." style="width:100%;padding:6px 10px;border-radius:9px;font-size:12.5px">
+    `;
+    const optBox = card.querySelector('[data-qe-opts]');
+    if(it.type === 'tf'){
+      const d = document.createElement('button'); d.type='button'; d.className='qe-ans-btn'+(it.a?' on':''); d.textContent='✔ Doğru'; d.style.padding='0 14px';
+      const y = document.createElement('button'); y.type='button'; y.className='qe-ans-btn'+(!it.a?' on':''); y.textContent='✘ Yanlış'; y.style.padding='0 14px';
+      d.onclick = () => { it.a = true; qeRender(); };
+      y.onclick = () => { it.a = false; qeRender(); };
+      optBox.append(d, y);
+    } else {
+      const arr = it.type === 'category' ? (it.categories || (it.categories=['Kat 1','Kat 2','Kat 3'])) : (it.options || (it.options=['Seçenek 1','Seçenek 2','Seçenek 3','Seçenek 4']));
+      arr.forEach((val, j) => {
+        const lbl = it.type === 'mc' ? String.fromCharCode(65+j) : String(j+1);
+        const isRight = it.type === 'multi' ? (it.correct||[]).includes(j) : Number(it.answer) === j;
+        const row = document.createElement('div'); row.className='qe-opt-row';
+        const ab = document.createElement('button'); ab.type='button'; ab.className='qe-ans-btn'+(isRight?' on':''); ab.textContent=lbl; ab.title='Doğru cevap olarak işaretle';
+        ab.onclick = () => {
+          if(it.type === 'multi'){
+            it.correct = it.correct || [];
+            const pos = it.correct.indexOf(j);
+            if(pos>=0) it.correct.splice(pos,1); else it.correct.push(j);
+            it.correct.sort((a,b)=>a-b);
+          } else { it.answer = j; }
+          qeRender();
+        };
+        const inp = document.createElement('input'); inp.type='text'; inp.value=val; inp.style.cssText='flex:1;padding:6px 8px;border-radius:8px;font-size:13px';
+        inp.oninput = e => { arr[j] = e.target.value; };
+        row.append(ab, inp);
+        if(arr.length > 2){
+          const rm = document.createElement('button'); rm.type='button'; rm.className='btn ghost'; rm.textContent='×'; rm.style.cssText='padding:4px 7px;font-size:12px';
+          rm.onclick = () => { arr.splice(j,1); qeRender(); };
+          row.append(rm);
+        }
+        optBox.append(row);
+      });
+      if(arr.length < (it.type==='multi'?6:4)){
+        const addO = document.createElement('button'); addO.type='button'; addO.className='btn ghost'; addO.textContent='+ Şık ekle'; addO.style.cssText='padding:5px 10px;font-size:12px;width:fit-content';
+        addO.onclick = () => { arr.push(it.type==='category'?'Yeni kategori':'Yeni şık'); qeRender(); };
+        optBox.append(addO);
+      }
+    }
+    list.append(card);
+  });
+  // Listeners
+  list.querySelectorAll('[data-qe-q]').forEach(el => el.oninput = e => { qeItems[e.target.dataset.qeQ].q = e.target.value; });
+  list.querySelectorAll('[data-qe-exp]').forEach(el => el.oninput = e => { qeItems[e.target.dataset.qeExp].explanation = e.target.value; });
+  list.querySelectorAll('[data-qe-bonus]').forEach(el => el.onchange = e => { qeItems[e.target.dataset.qeBonus].bonus = e.target.checked; });
+  list.querySelectorAll('[data-qe-type]').forEach(el => el.onchange = e => {
+    const idx = Number(e.target.dataset.qeType), nt = e.target.value, old = qeItems[idx];
+    if(nt === 'tf') qeItems[idx] = { type:'tf', q:old.q, a:true, explanation:old.explanation, bonus:old.bonus };
+    else if(nt === 'multi') qeItems[idx] = { type:'multi', q:old.q, options:old.options||old.categories||['Şık 1','Şık 2','Şık 3','Şık 4'], correct:[0,1], explanation:old.explanation, bonus:old.bonus };
+    else if(nt === 'category') qeItems[idx] = { type:'category', q:old.q, categories:old.categories||old.options||['Kat 1','Kat 2','Kat 3'], answer:0, explanation:old.explanation, bonus:old.bonus };
+    else qeItems[idx] = { type:'mc', q:old.q, options:old.options||old.categories||['Şık 1','Şık 2','Şık 3','Şık 4'], answer:0, explanation:old.explanation, bonus:old.bonus };
+    qeRender();
+  });
+  list.querySelectorAll('[data-qe-del]').forEach(el => el.onclick = e => { qeItems.splice(Number(e.target.dataset.qeDel), 1); qeRender(); });
+  list.querySelectorAll('[data-qe-up]').forEach(el => el.onclick = e => { const i=Number(e.target.dataset.qeUp); if(i>0){ [qeItems[i-1],qeItems[i]]=[qeItems[i],qeItems[i-1]]; qeRender(); } });
+  list.querySelectorAll('[data-qe-down]').forEach(el => el.onclick = e => { const i=Number(e.target.dataset.qeDown); if(i<qeItems.length-1){ [qeItems[i+1],qeItems[i]]=[qeItems[i],qeItems[i+1]]; qeRender(); } });
+}
+function openQEditor(){ qeItems = qeParseCurrent(); qeRender(); $('qEditorModal').classList.remove('hidden'); }
+if($('btnOpenQEditor')) $('btnOpenQEditor').addEventListener('click', openQEditor);
+if($('btnQeClose')) $('btnQeClose').addEventListener('click', () => $('qEditorModal').classList.add('hidden'));
+if($('btnQeAdd')) $('btnQeAdd').addEventListener('click', () => {
+  const t = state.config.quizType || 'tf';
+  if(t === 'tf') qeItems.push({ type:'tf', q:'', a:true, explanation:'', bonus:false });
+  else if(t === 'multi') qeItems.push({ type:'multi', q:'', options:['Şık 1','Şık 2','Şık 3','Şık 4'], correct:[0,1], explanation:'', bonus:false });
+  else if(t === 'category') qeItems.push({ type:'category', q:'', categories:['Kat 1','Kat 2','Kat 3'], answer:0, explanation:'', bonus:false });
+  else qeItems.push({ type:'mc', q:'', options:['Şık 1','Şık 2','Şık 3','Şık 4'], answer:0, explanation:'', bonus:false });
+  qeRender();
+  const l = $('qeList'); if(l) l.scrollTop = l.scrollHeight;
+});
+if($('btnQeSave')) $('btnQeSave').addEventListener('click', () => {
+  const clean = qeItems.map(it => {
+    const o = Object.assign({}, it);
+    if(!o.explanation) delete o.explanation;
+    if(!o.bonus) delete o.bonus;
+    return o;
+  });
+  jsonText.value = JSON.stringify(clean, null, 2);
+  jsonText.dispatchEvent(new Event('input', { bubbles:true }));
+  updateQuestionCount(); saveState();
+  $('qEditorModal').classList.add('hidden');
+  showToast(`✅ ${clean.length} soru kaydedildi`, 'ok', 2400);
+});
+
+
 
 })();
 </script>
@@ -4316,6 +5762,68 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   new MutationObserver(sync).observe(qs, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') sync(); });
 })();
+
+/* ═══ [44] DÜZEN B (2 SÜTUN, GERÇEK DOM YERLEŞİMİ — SIFIR TEKRAR) ═══ */
+(function initLayoutB(){
+  const setup = document.getElementById('setupScreen');
+  if(!setup || document.getElementById('layoutBRoot')) return;
+  setup.classList.add('layout-b-on');
+
+  const root = document.createElement('div');
+  root.id = 'layoutBRoot';
+  const left = document.createElement('div'); left.className = 'lb-col';
+  const right = document.createElement('div'); right.className = 'lb-col';
+
+  function makeSec(num, title){
+    const s = document.createElement('div'); s.className = 'lb-sec';
+    s.innerHTML = `<div class="lb-sec-head"><div class="lb-sec-title"><span class="lb-num">${num}</span>${title}</div></div>`;
+    return s;
+  }
+
+  // 1 · Oyun Modu & Soru Türü
+  const sec1 = makeSec('1', 'Oyun Modu & Soru Türü');
+  const seg = document.getElementById('bentoModeSeg');
+  if(seg) sec1.appendChild(seg);
+  const typeGrid = document.createElement('div'); typeGrid.className = 'lb-type-grid';
+  document.querySelectorAll('[data-bento-type]').forEach(el => typeGrid.appendChild(el));
+  if(typeGrid.children.length) sec1.appendChild(typeGrid);
+  const lobby = document.getElementById('lobby');
+  if(lobby) sec1.appendChild(lobby);
+  const optikPanel = document.getElementById('optikPanel');
+  if(optikPanel) sec1.appendChild(optikPanel);
+
+  // 3 · Sınıf & Öğrenciler
+  const sec3 = makeSec('3', 'Sınıf & Öğrenciler');
+  const tStu = document.getElementById('tab-students');
+  if(tStu){ tStu.classList.remove('hidden'); sec3.appendChild(tStu); }
+
+  // 4 · Süre, Puan & Görünüm
+  const sec4 = makeSec('4', 'Süre, Puan & Görünüm');
+  const tSet = document.getElementById('tab-settings');
+  if(tSet){ tSet.classList.remove('hidden'); sec4.appendChild(tSet); }
+
+  // 2 · Konu, Prompt & Sorular
+  const sec2 = makeSec('2', 'Konu, Prompt & Sorular');
+  const tTop = document.getElementById('tab-topic');
+  if(tTop){ tTop.classList.remove('hidden'); sec2.appendChild(tTop); }
+  const tQ = document.getElementById('tab-questions');
+  if(tQ){ tQ.classList.remove('hidden'); sec2.appendChild(tQ); }
+
+  left.append(sec1, sec3, sec4);
+  right.append(sec2);
+  root.append(left, right);
+  setup.insertBefore(root, setup.firstChild);
+
+  // Eski boş drawer ve bento kutularını tamamen gizle
+  const oldDrawer = document.getElementById('bentoDrawer');
+  if(oldDrawer) oldDrawer.style.display = 'none';
+  const oldWrap = setup.querySelector('.bento-wrap');
+  if(oldWrap) oldWrap.style.display = 'none';
+})();
+
 </script>
+
+
+
 </body>
 </html>

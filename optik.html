@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>Answer Now · Optik Okuyucu</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#0b1220; --line:rgba(255,255,255,.12);
+    --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --accent2:#6366f1;
+    --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    background:var(--bg); color:var(--text); min-height:100dvh; padding-bottom:84px;
+  }
+  .topbar{
+    position:sticky; top:0; z-index:40; background:rgba(15,23,42,.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line); padding:10px 14px;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .brand{ font-weight:900; font-size:16px; display:flex; align-items:center; gap:6px; }
+  .pill{
+    font-size:12px; font-weight:700; padding:5px 10px; border-radius:999px;
+    background:rgba(255,255,255,.08); border:1px solid var(--line); color:var(--muted);
+  }
+  .pill.ok{ color:#86efac; border-color:rgba(34,197,94,.4); background:rgba(34,197,94,.12); }
+  .pill.warn{ color:#fcd34d; border-color:rgba(245,158,11,.4); background:rgba(245,158,11,.12); }
+  .wrap{ max-width:720px; margin:0 auto; padding:12px; display:flex; flex-direction:column; gap:12px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; }
+  .card h3{ font-size:14px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .btn{
+    border:none; border-radius:12px; padding:11px 14px; font-weight:800; font-size:14px;
+    cursor:pointer; color:#fff; background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .btn:active{ transform:scale(.98); }
+  .btn.ghost{ background:rgba(255,255,255,.08); border:1px solid var(--line); color:var(--text); }
+  .btn.ok{ background:linear-gradient(135deg,#16a34a,#15803d); }
+  .btn.bad{ background:rgba(239,68,68,.18); border:1px solid rgba(239,68,68,.4); color:#fca5a5; }
+  .btn.sm{ padding:7px 10px; font-size:12px; border-radius:9px; }
+  .btn-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .btn-row > .btn{ flex:1 1 auto; }
+  input, select, textarea{
+    background:var(--card2); border:1px solid var(--line); color:var(--text);
+    border-radius:10px; padding:9px 11px; font-size:14px; font-family:inherit; width:100%;
+  }
+  textarea{ min-height:80px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12px; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .kpi{
+    background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:10px 8px; text-align:center;
+  }
+  .kpi b{ display:block; font-size:20px; font-weight:900; color:var(--accent); }
+  .kpi small{ font-size:11px; color:var(--muted); font-weight:700; }
+
+  /* Tabs */
+  .tabs{
+    position:fixed; bottom:0; left:0; right:0; z-index:40;
+    background:rgba(15,23,42,.96); border-top:1px solid var(--line);
+    display:grid; grid-template-columns:repeat(3,1fr); padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tab{
+    background:transparent; border:none; color:var(--muted); font-weight:800; font-size:12px;
+    padding:8px 4px; border-radius:10px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px;
+  }
+  .tab.active{ color:#fff; background:rgba(56,189,248,.16); }
+  .hidden{ display:none !important; }
+
+  /* Camera stage */
+  .cam-wrap{
+    position:relative; width:100%; aspect-ratio:3/4; background:#000; border-radius:14px; overflow:hidden;
+    border:2px solid var(--line);
+  }
+  .cam-wrap video, .cam-wrap canvas.overlay{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  }
+  .cam-guide{
+    position:absolute; inset:6% 5%; border:2px dashed rgba(56,189,248,.55); border-radius:10px; pointer-events:none;
+    box-shadow:0 0 0 999px rgba(0,0,0,.28);
+  }
+  .cam-guide.locked{ border-color:#22c55e; border-style:solid; box-shadow:0 0 0 999px rgba(0,0,0,.18), 0 0 24px rgba(34,197,94,.45); }
+  .cam-status{
+    position:absolute; left:10px; right:10px; bottom:10px; text-align:center;
+    background:rgba(15,23,42,.82); color:#fff; padding:7px 10px; border-radius:10px; font-size:12px; font-weight:700;
+  }
+  .warp-preview{ width:100%; max-height:260px; object-fit:contain; background:#fff; border-radius:10px; border:1px solid var(--line); }
+
+  /* Bubble editor */
+  .q-review-list{ display:flex; flex-direction:column; gap:6px; max-height:52vh; overflow-y:auto; }
+  .q-row{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:7px 10px;
+  }
+  .q-row.warn{ border-color:var(--warn); background:rgba(245,158,11,.10); }
+  .q-row.ok-ans{ border-color:rgba(34,197,94,.35); }
+  .q-row.bad-ans{ border-color:rgba(239,68,68,.35); }
+  .q-num{ font-weight:900; min-width:52px; font-size:13px; }
+  .q-num small{ display:block; font-size:10px; color:var(--muted); font-weight:700; }
+  .bubbles{ display:flex; gap:5px; flex-wrap:wrap; }
+  .bub{
+    width:32px; height:32px; border-radius:50%; border:2px solid var(--line);
+    background:transparent; color:var(--text); font-weight:900; font-size:12px; cursor:pointer;
+  }
+  .bub.on{ background:var(--accent); border-color:var(--accent); color:#0f172a; }
+  .bub.right{ box-shadow:0 0 0 2px var(--ok); }
+  .q-mark{ font-weight:900; font-size:14px; min-width:24px; text-align:right; }
+
+  /* Report bars */
+  .dist-row{ display:flex; flex-direction:column; gap:5px; padding:9px 0; border-bottom:1px solid var(--line); }
+  .dist-row:last-child{ border-bottom:none; }
+  .dist-bar-wrap{ display:flex; align-items:center; gap:6px; font-size:12px; }
+  .dist-bar-bg{ flex:1; height:12px; background:rgba(255,255,255,.07); border-radius:999px; overflow:hidden; }
+  .dist-bar-fill{ height:100%; background:var(--accent); border-radius:999px; }
+  .dist-bar-fill.correct{ background:var(--ok); }
+  .dist-bar-fill.empty{ background:#64748b; }
+  .stu-item{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:9px 10px; border-radius:10px; background:var(--card2); border:1px solid var(--line); margin-bottom:6px;
+  }
+  .stu-score{ font-weight:900; font-size:17px; color:var(--accent); }
+  .toast{
+    position:fixed; top:60px; left:50%; transform:translateX(-50%); z-index:90;
+    background:#0f172a; border:1px solid var(--accent); color:#fff; padding:9px 14px;
+    border-radius:12px; font-weight:700; font-size:13px; box-shadow:0 10px 25px rgba(0,0,0,.45);
+    max-width:92vw; text-align:center;
+  }
+  label.small{ display:block; font-size:11px; color:var(--muted); font-weight:700; margin-bottom:4px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">📷 Optik Okuyucu</div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <span class="pill" id="connPill">Bağlı değil</span>
+    <span class="pill ok" id="scanCountPill">0 kağıt</span>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- TAB 1: TARA -->
+<div class="wrap" id="panel-scan">
+  <div class="card">
+    <h3>
+      <span>Kamera ile Tara</span>
+      <span class="pill" id="keyBadge">Anahtar: yok</span>
+    </h3>
+    <div class="cam-wrap" id="camWrap">
+      <video id="video" playsinline muted></video>
+      <canvas id="camOverlay" class="overlay"></canvas>
+      <div class="cam-guide" id="camGuide"></div>
+      <div class="cam-status" id="camStatus">Kamerayı başlatıp 4 siyah köşeyi çerçeveye oturt</div>
+    </div>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn" id="btnStartCam">🎥 Kamerayı Başlat</button>
+      <button class="btn ok hidden" id="btnSnap">📸 Şimdi Oku</button>
+      <label class="btn ghost" style="cursor:pointer">
+        🖼️ Fotoğraf Seç
+        <input type="file" id="filePhoto" accept="image/*" capture="environment" class="hidden">
+      </label>
+    </div>
+  </div>
+
+  <!-- Okuma doğrulama kartı -->
+  <div class="card hidden" id="reviewCard">
+    <h3>
+      <span>Okuma Kontrolü</span>
+      <span class="pill warn" id="warnPill">0 uyarı</span>
+    </h3>
+    <canvas id="warpCanvas" class="warp-preview"></canvas>
+    <div class="grid2" style="margin-top:10px">
+      <div>
+        <label class="small">Öğrenci No (4 hane)</label>
+        <input type="text" id="revNum" maxlength="4" inputmode="numeric" placeholder="0000">
+      </div>
+      <div>
+        <label class="small">Öğrenci Adı</label>
+        <input type="text" id="revName" placeholder="Listeden eşleşir veya yaz">
+      </div>
+    </div>
+    <div style="margin:8px 0;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:13px;font-weight:800" id="revScoreLine">Puan: —</span>
+      <span style="font-size:12px;color:var(--muted)" id="revDetailLine"></span>
+    </div>
+    <div class="q-review-list" id="revList"></div>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn ghost" id="btnDiscard">✕ İptal</button>
+      <button class="btn ok" id="btnConfirmSave">✅ Onayla &amp; Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: RAPOR -->
+<div class="wrap hidden" id="panel-report">
+  <div class="card">
+    <h3>
+      <span>Sınıf Özeti</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn sm ghost" id="btnExportCsv">📊 CSV İndir</button>
+        <button class="btn sm bad" id="btnClearScans">🗑️ Temizle</button>
+      </div>
+    </h3>
+    <div class="grid4">
+      <div class="kpi"><b id="kpiCount">0</b><small>Kağıt</small></div>
+      <div class="kpi"><b id="kpiAvg">0</b><small>Ortalama</small></div>
+      <div class="kpi"><b id="kpiMax">0</b><small>En Yüksek</small></div>
+      <div class="kpi"><b id="kpiMin">0</b><small>En Düşük</small></div>
+    </div>
+    <div id="highlightsBox" style="margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5"></div>
+  </div>
+
+  <div class="card">
+    <h3>Öğrenci Sonuçları</h3>
+    <div id="studentList"><div style="color:var(--muted);font-size:13px">Henüz okutulan kağıt yok.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Soru Bazlı &amp; Çeldirici Analizi</h3>
+    <div id="questionAnalysis"><div style="color:var(--muted);font-size:13px">Veri yok.</div></div>
+  </div>
+</div>
+
+<!-- TAB 3: AYAR & BAĞLANTI -->
+<div class="wrap hidden" id="panel-setup">
+  <div class="card">
+    <h3>Tahta Bağlantısı (Canlı Aktarım)</h3>
+    <div class="btn-row">
+      <input type="text" id="boardCodeInput" maxlength="6" placeholder="Tahtadaki 6 haneli kod" style="text-transform:uppercase;font-weight:800;letter-spacing:2px;flex:1">
+      <button class="btn" id="btnConnectBoard" style="flex:0 0 auto">Bağlan</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:8px">
+      Tahtadaki QR kodu okutunca bağlantı otomatik kurulur; cevap anahtarı ve sınıf listesi buraya iner, okutulan her kağıt tahtaya anında düşer.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Puanlama Ayarı</h3>
+    <div class="grid2">
+      <div>
+        <label class="small">Yanlış doğruyu götürsün</label>
+        <select id="penaltySelect">
+          <option value="0">Kapalı (sadece doğru)</option>
+          <option value="3">3 yanlış 1 doğru götürür</option>
+          <option value="4">4 yanlış 1 doğru götürür</option>
+        </select>
+      </div>
+      <div>
+        <label class="small">Çok doğrulu puanlama</label>
+        <select id="multiScoringSelect">
+          <option value="exact">Tam eşleşme</option>
+          <option value="partial">Kısmi puan</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Cevap Anahtarı (Elle Yedek)</h3>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:8px">
+      Tahtaya bağlı değilsen quiz JSON'ını buraya yapıştırıp bağımsız da okutabilirsin.
+    </p>
+    <textarea id="manualKeyInput" placeholder='[{"type":"tf","q":"...","a":true}, ...]'></textarea>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn ghost" id="btnLoadManualKey">Anahtarı Yükle</button>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="scan">📷<span>Tara</span></button>
+  <button class="tab" data-tab="report">📊<span>Rapor</span></button>
+  <button class="tab" data-tab="setup">⚙️<span>Bağlantı</span></button>
+</div>
+
+<canvas id="workCanvas" class="hidden"></canvas>
+
+<script src="peerjs.min.js"></script>
+<script>
+(() => {
+  const STORE_KEY = 'answer-now-optik-v1';
+  const $ = id => document.getElementById(id);
+
+  // Sabit optik koordinat sistemi (index.html yazdırıcı ile BİREBİR aynı!)
+  const NW = 800, NH = 1120;
+  function getGridLayout(totalQ){
+    const n = Math.max(1, Math.min(60, totalQ || 20));
+    if(n <= 20) return { cols:1, rowsPerCol:20, xStarts:[265], yStart:158, rowStep:44, bubStep:58, bubR:14 };
+    if(n <= 40) return { cols:2, rowsPerCol:20, xStarts:[265, 540], yStart:158, rowStep:44, bubStep:40, bubR:12 };
+    return { cols:3, rowsPerCol:20, xStarts:[248, 432, 616], yStart:158, rowStep:44, bubStep:31, bubR:10 };
+  }
+  function getNumGrid(){ return { digits:4, xStart:56, colStep:42, yStart:168, rowStep:24, bubR:9.5 }; }
+
+  function labelsForType(type, optCount){
+    if(type === 'tf') return ['D', 'Y'];
+    if(type === 'mc') return ['A', 'B', 'C', 'D'].slice(0, Math.max(2, Math.min(4, optCount || 4)));
+    return ['1', '2', '3', '4', '5', '6'].slice(0, Math.max(2, Math.min(6, optCount || 4)));
+  }
+
+  let app = {
+    code: '',
+    questions: [], // [{ type, q, opts, answer, optCount }]
+    students: [],  // [{ name, no? }]
+    scans: [],     // [{ id, num, name, answers:[[]], score, correct, wrong, blank, ts }]
+    penalty: 0,
+    multiScoring: 'exact'
+  };
+
+  let peer = null, conn = null;
+  let stream = null, rafId = null, autoLockFrames = 0;
+  let currentDraft = null;
+
+  function loadStore(){
+    try{
+      const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      if(Array.isArray(raw.questions)) app.questions = raw.questions;
+      if(Array.isArray(raw.students)) app.students = raw.students;
+      if(Array.isArray(raw.scans)) app.scans = raw.scans;
+      if(raw.penalty !== undefined) app.penalty = Number(raw.penalty) || 0;
+      if(raw.multiScoring) app.multiScoring = raw.multiScoring;
+      if(raw.code) app.code = raw.code;
+    }catch(e){}
+    $('penaltySelect').value = String(app.penalty);
+    $('multiScoringSelect').value = app.multiScoring;
+    updateBadges();
+  }
+  function saveStore(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(app)); }catch(e){}
+    updateBadges();
+  }
+  function toast(msg, ms=2600){
+    const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add('hidden'), ms);
+  }
+  function beep(ok=true){
+    try{
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = ok ? 880 : 320;
+      g.gain.value = 0.08; o.start(); o.stop(ctx.currentTime + (ok ? 0.12 : 0.22));
+    }catch(e){}
+    if(navigator.vibrate) navigator.vibrate(ok ? 60 : [80, 40, 80]);
+  }
+  function updateBadges(){
+    $('scanCountPill').textContent = `${app.scans.length} kağıt`;
+    $('keyBadge').textContent = app.questions.length ? `Anahtar: ${app.questions.length} soru` : 'Anahtar: yok';
+    $('keyBadge').className = 'pill ' + (app.questions.length ? 'ok' : 'warn');
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+      ['scan','report','setup'].forEach(k => $('panel-' + k).classList.toggle('hidden', k !== t));
+      if(t === 'report') renderReport();
+    });
+  });
+
+  // PeerJS bağlantısı
+  function connectBoard(code){
+    code = String(code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if(!code){ toast('Lütfen 6 haneli kodu gir.'); return; }
+    app.code = code; $('boardCodeInput').value = code;
+    if(typeof Peer === 'undefined'){ $('connPill').textContent = 'peerjs yok'; return; }
+    try{ if(peer) peer.destroy(); }catch(e){}
+    $('connPill').textContent = 'Bağlanıyor…'; $('connPill').className = 'pill warn';
+    peer = new Peer();
+    peer.on('open', () => {
+      conn = peer.connect('quiz-remote-' + code, { reliable: true });
+      conn.on('open', () => {
+        $('connPill').textContent = 'Bağlı ✓ ' + code;
+        $('connPill').className = 'pill ok';
+        conn.send({ t: 'optik_hello' });
+        toast('Tahtaya bağlanıldı ✓');
+      });
+      conn.on('data', onBoardData);
+      conn.on('close', () => {
+        $('connPill').textContent = 'Bağlantı koptu';
+        $('connPill').className = 'pill warn';
+      });
+    });
+    peer.on('error', () => {
+      $('connPill').textContent = 'Bağlantı hatası';
+      $('connPill').className = 'pill warn';
+    });
+  }
+  function onBoardData(msg){
+    if(!msg || typeof msg !== 'object') return;
+    if(msg.t === 'optik_init'){
+      if(Array.isArray(msg.questions)) app.questions = msg.questions;
+      if(Array.isArray(msg.students)) app.students = msg.students;
+      if(msg.multiScoring) { app.multiScoring = msg.multiScoring; $('multiScoringSelect').value = msg.multiScoring; }
+      saveStore();
+      toast(`Cevap anahtarı alındı (${app.questions.length} soru)`);
+      // Önceden taranmış kağıtlar varsa tahtaya gönder
+      if(app.scans.length && conn && conn.open) conn.send({ t: 'optik_sync', scans: app.scans });
+    }
+  }
+  $('btnConnectBoard').addEventListener('click', () => connectBoard($('boardCodeInput').value));
+
+  // Manuel anahtar yükle
+  function normalizeQuestion(item){
+    const rawType = String(item.type || item.t || '').toLowerCase();
+    const q = String(item.q || item.question || '').trim();
+    if(rawType === 'tf' || typeof item.a === 'boolean' || typeof item.answer === 'boolean'){
+      const val = typeof item.a === 'boolean' ? item.a : (typeof item.answer === 'boolean' ? item.answer : String(item.a || item.answer).toLowerCase().startsWith('d'));
+      return { type:'tf', q, opts:['Doğru','Yanlış'], answer:[val ? 0 : 1], optCount:2 };
+    }
+    if(rawType === 'multi' || Array.isArray(item.correct)){
+      const opts = item.options || item.opts || [];
+      const corr = Array.isArray(item.correct) ? item.correct.map(Number) : [];
+      return { type:'multi', q, opts, answer:corr, optCount:Math.min(6, Math.max(2, opts.length || 4)) };
+    }
+    if(rawType === 'category' || Array.isArray(item.categories)){
+      const opts = item.categories || item.options || item.opts || [];
+      let ans = 0;
+      if(typeof item.answer === 'number') ans = item.answer;
+      else if(typeof item.correct === 'number') ans = item.correct;
+      else if(typeof item.answer === 'string'){
+        const idx = opts.findIndex(o => String(o).toLowerCase() === item.answer.toLowerCase());
+        if(idx >= 0) ans = idx;
+      }
+      return { type:'category', q, opts, answer:[ans], optCount:Math.min(4, Math.max(2, opts.length || 4)) };
+    }
+    const opts = item.options || item.opts || ['A','B','C','D'];
+    let ans = 0;
+    if(typeof item.answer === 'number') ans = item.answer;
+    else if(typeof item.a === 'number') ans = item.a;
+    else if(typeof item.answer === 'string' && /^[A-Da-d]$/.test(item.answer.trim())) ans = item.answer.trim().toUpperCase().charCodeAt(0) - 65;
+    return { type:'mc', q, opts, answer:[ans], optCount:Math.min(4, Math.max(2, opts.length || 4)) };
+  }
+  $('btnLoadManualKey').addEventListener('click', () => {
+    try{
+      const data = JSON.parse($('manualKeyInput').value.trim());
+      if(!Array.isArray(data) || !data.length) throw new Error();
+      app.questions = data.map(normalizeQuestion);
+      saveStore();
+      toast(`${app.questions.length} soruluk anahtar yüklendi ✓`);
+    }catch(e){ toast('JSON geçersiz görünüyor.'); }
+  });
+
+  $('penaltySelect').addEventListener('change', e => { app.penalty = Number(e.target.value) || 0; saveStore(); });
+  $('multiScoringSelect').addEventListener('change', e => { app.multiScoring = e.target.value; saveStore(); });
+
+  // ══════ OMR GÖRÜNTÜ İŞLEME (4 Köşe İşaret + Perspektif Düzeltme) ══════
+  function findCornersFromImageData(imgData, w, h){
+    const d = imgData.data;
+    // Hızlı gri + ortalama parlaklık eşiği
+    const step = Math.max(1, Math.floor(Math.min(w, h) / 260));
+    const sw = Math.floor(w / step), sh = Math.floor(h / step);
+    const gray = new Uint8Array(sw * sh);
+    let sum = 0;
+    for(let y = 0; y < sh; y++){
+      for(let x = 0; x < sw; x++){
+        const idx = ((y * step) * w + (x * step)) * 4;
+        const g = (d[idx] * 299 + d[idx+1] * 587 + d[idx+2] * 114) / 1000;
+        gray[y * sw + x] = g; sum += g;
+      }
+    }
+    const mean = sum / (sw * sh);
+    const thr = Math.max(40, Math.min(130, mean * 0.58));
+
+    // 4 köşe kadranında en yoğun siyah kare merkezini bul
+    function bestInQuad(x0, x1, y0, y1){
+      const win = Math.max(4, Math.floor(Math.min(sw, sh) * 0.035));
+      let bestScore = -1, bx = -1, by = -1;
+      for(let y = y0 + win; y < y1 - win; y += 2){
+        for(let x = x0 + win; x < x1 - win; x += 2){
+          let dark = 0, total = 0;
+          for(let dy = -win; dy <= win; dy += 2){
+            for(let dx = -win; dx <= win; dx += 2){
+              total++;
+              if(gray[(y+dy)*sw + (x+dx)] < thr) dark++;
+            }
+          }
+          const ratio = dark / total;
+          if(ratio > 0.68 && ratio > bestScore){
+            bestScore = ratio; bx = x; by = y;
+          }
+        }
+      }
+      if(bestScore < 0) return null;
+      // Küçük pencerede ağırlık merkezi (centroid) iyileştirme
+      let sx = 0, sy = 0, cnt = 0;
+      const r2 = Math.floor(win * 1.4);
+      for(let y = Math.max(0, by - r2); y < Math.min(sh, by + r2); y++){
+        for(let x = Math.max(0, bx - r2); x < Math.min(sw, bx + r2); x++){
+          if(gray[y*sw + x] < thr){ sx += x; sy += y; cnt++; }
+        }
+      }
+      return cnt ? { x: (sx / cnt) * step, y: (sy / cnt) * step, score: bestScore } : null;
+    }
+
+    const qx = Math.floor(sw * 0.34), qy = Math.floor(sh * 0.28);
+    const tl = bestInQuad(0, qx, 0, qy);
+    const tr = bestInQuad(sw - qx, sw, 0, qy);
+    const bl = bestInQuad(0, qx, sh - qy, sh);
+    const br = bestInQuad(sw - qx, sw, sh - qy, sh);
+    if(tl && tr && bl && br) return { tl, tr, bl, br };
+    return null;
+  }
+
+  function warpPerspective(srcCanvas, corners, dstCanvas){
+    dstCanvas.width = NW; dstCanvas.height = NH;
+    const sctx = srcCanvas.getContext('2d');
+    const sw = srcCanvas.width, sh = srcCanvas.height;
+    const sdata = sctx.getImageData(0, 0, sw, sh).data;
+    const dctx = dstCanvas.getContext('2d');
+    const out = dctx.createImageData(NW, NH);
+    const od = out.data;
+    const { tl, tr, bl, br } = corners;
+    // Bilinear interpolation between the 4 fiducial centers (fast, accurate on near-planar pages)
+    for(let y = 0; y < NH; y++){
+      const v = y / (NH - 1);
+      const lx = tl.x + (bl.x - tl.x) * v, ly = tl.y + (bl.y - tl.y) * v;
+      const rx = tr.x + (br.x - tr.x) * v, ry = tr.y + (br.y - tr.y) * v;
+      for(let x = 0; x < NW; x++){
+        const u = x / (NW - 1);
+        const sx = Math.max(0, Math.min(sw - 1, Math.round(lx + (rx - lx) * u)));
+        const sy = Math.max(0, Math.min(sh - 1, Math.round(ly + (ry - ly) * u)));
+        const si = (sy * sw + sx) * 4;
+        const di = (y * NW + x) * 4;
+        od[di] = sdata[si]; od[di+1] = sdata[si+1]; od[di+2] = sdata[si+2]; od[di+3] = 255;
+      }
+    }
+    dctx.putImageData(out, 0, 0);
+  }
+
+  function sampleFill(ctx, cx, cy, r){
+    const rr = Math.max(3, Math.floor(r * 0.72));
+    const img = ctx.getImageData(Math.round(cx - rr), Math.round(cy - rr), rr*2, rr*2).data;
+    let sum = 0, dark = 0, n = 0;
+    for(let i = 0; i < img.length; i += 4){
+      const g = (img[i]*299 + img[i+1]*587 + img[i+2]*114) / 1000;
+      sum += g; n++;
+      if(g < 145) dark++;
+    }
+    return { darkRatio: dark / n, avgGray: sum / n };
+  }
+
+  function readWarpedSheet(canvas){
+    const ctx = canvas.getContext('2d');
+    const ng = getNumGrid();
+    // 1. Öğrenci numarası (4 hane)
+    let numStr = '';
+    for(let d = 0; d < ng.digits; d++){
+      let bestR = -1, bestVal = 0.25;
+      const cx = ng.xStart + d * ng.colStep;
+      for(let r = 0; r < 10; r++){
+        const cy = ng.yStart + r * ng.rowStep;
+        const f = sampleFill(ctx, cx, cy, ng.bubR);
+        if(f.darkRatio > bestVal){ bestVal = f.darkRatio; bestR = r; }
+      }
+      numStr += bestR >= 0 ? String(bestR) : '0';
+    }
+    // 2. Sorular
+    const total = app.questions.length || 20;
+    const layout = getGridLayout(total);
+    const answers = [];
+    const warnings = [];
+    for(let i = 0; i < total; i++){
+      const qObj = app.questions[i] || { type:'mc', optCount:4 };
+      const lbls = labelsForType(qObj.type, qObj.optCount);
+      const col = Math.floor(i / layout.rowsPerCol);
+      const row = i % layout.rowsPerCol;
+      const cy = layout.yStart + row * layout.rowStep;
+      const scores = lbls.map((_, j) => {
+        const cx = layout.xStarts[col] + j * layout.bubStep;
+        return sampleFill(ctx, cx, cy, layout.bubR).darkRatio;
+      });
+      const picked = [];
+      let near = 0;
+      scores.forEach((sc, j) => {
+        if(sc >= 0.42) picked.push(j);
+        else if(sc >= 0.26) near++;
+      });
+      if((qObj.type !== 'multi' && picked.length > 1) || near > 0){
+        warnings.push(i);
+      }
+      answers.push(picked);
+    }
+    return { numStr, answers, warnings };
+  }
+
+  function lookupStudentName(numStr){
+    const clean = String(numStr || '').replace(/^0+/, '');
+    const found = app.students.find(s => {
+      const sn = String(s.no || s.number || '').trim();
+      return sn && (sn === numStr || sn.replace(/^0+/, '') === clean);
+    });
+    return found ? found.name : '';
+  }
+
+  function scoreAnswers(answers){
+    let correct = 0, wrong = 0, blank = 0;
+    const total = app.questions.length || answers.length;
+    for(let i = 0; i < total; i++){
+      const q = app.questions[i];
+      const pick = (answers[i] || []).slice().sort((a,b) => a - b);
+      if(!q){ if(!pick.length) blank++; continue; }
+      const ans = (q.answer || []).slice().sort((a,b) => a - b);
+      if(!pick.length){ blank++; continue; }
+      if(q.type === 'multi' && app.multiScoring === 'partial'){
+        const hit = pick.filter(x => ans.includes(x)).length;
+        const bad = pick.filter(x => !ans.includes(x)).length;
+        const part = Math.max(0, (hit - bad) / Math.max(1, ans.length));
+        if(part >= 0.99) correct++;
+        else if(part > 0) correct += part;
+        else wrong++;
+      } else {
+        const same = pick.length === ans.length && pick.every((v, idx) => v === ans[idx]);
+        if(same) correct++; else wrong++;
+      }
+    }
+    const net = app.penalty > 0 ? Math.max(0, correct - wrong / app.penalty) : correct;
+    const score = total > 0 ? Math.round((net / total) * 100) : 0;
+    return { correct: Number(correct.toFixed(1)), wrong, blank, net: Number(net.toFixed(1)), score };
+  }
+
+  function openReview(srcCanvas, corners){
+    const wc = $('warpCanvas');
+    warpPerspective(srcCanvas, corners, wc);
+    const res = readWarpedSheet(wc);
+    currentDraft = { num: res.numStr, name: lookupStudentName(res.numStr), answers: res.answers, warnings: res.warnings };
+    $('revNum').value = currentDraft.num;
+    $('revName').value = currentDraft.name;
+    $('reviewCard').classList.remove('hidden');
+    renderReviewList();
+    beep(res.warnings.length === 0);
+    $('reviewCard').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  function renderReviewList(){
+    if(!currentDraft) return;
+    const sc = scoreAnswers(currentDraft.answers);
+    $('revScoreLine').textContent = app.questions.length ? `Puan: ${sc.score} / 100` : 'Anahtar yok (sadece kodlar)';
+    $('revDetailLine').textContent = `D: ${sc.correct} · Y: ${sc.wrong} · Boş: ${sc.blank}`;
+    $('warnPill').textContent = currentDraft.warnings.length ? `${currentDraft.warnings.length} uyarı` : 'Temiz ✓';
+    $('warnPill').className = 'pill ' + (currentDraft.warnings.length ? 'warn' : 'ok');
+
+    const list = $('revList');
+    list.innerHTML = '';
+    const total = currentDraft.answers.length;
+    for(let i = 0; i < total; i++){
+      const q = app.questions[i] || { type:'mc', optCount:4, answer:[] };
+      const lbls = labelsForType(q.type, q.optCount);
+      const pick = currentDraft.answers[i] || [];
+      const ans = q.answer || [];
+      const isWarn = currentDraft.warnings.includes(i);
+      const row = document.createElement('div');
+      row.className = 'q-row' + (isWarn ? ' warn' : '');
+      const tMap = { tf:'D–Y', mc:'ÇS', multi:'ÇD', category:'Kat' };
+      let mark = '—';
+      if(app.questions.length){
+        if(!pick.length) mark = '○';
+        else {
+          const same = pick.length === ans.length && [...pick].sort().every((v,k) => v === [...ans].sort()[k]);
+          mark = same ? '✅' : '❌';
+        }
+      }
+      row.innerHTML = `<div class="q-num">S${i+1}<small>${tMap[q.type]||'ÇS'}${isWarn?' ⚠️':''}</small></div><div class="bubbles"></div><div class="q-mark">${mark}</div>`;
+      const bubBox = row.querySelector('.bubbles');
+      lbls.forEach((lbl, j) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'bub' + (pick.includes(j) ? ' on' : '') + (ans.includes(j) ? ' right' : '');
+        b.textContent = lbl;
+        b.addEventListener('click', () => {
+          if(q.type === 'multi'){
+            const pos = pick.indexOf(j);
+            if(pos >= 0) pick.splice(pos, 1); else pick.push(j);
+            currentDraft.answers[i] = pick;
+          } else {
+            currentDraft.answers[i] = (pick.length === 1 && pick[0] === j) ? [] : [j];
+          }
+          currentDraft.warnings = currentDraft.warnings.filter(x => x !== i);
+          renderReviewList();
+        });
+        bubBox.appendChild(b);
+      });
+      list.appendChild(row);
+    }
+  }
+
+  $('revNum').addEventListener('input', e => {
+    const found = lookupStudentName(e.target.value);
+    if(found) $('revName').value = found;
+  });
+  $('btnDiscard').addEventListener('click', () => { currentDraft = null; $('reviewCard').classList.add('hidden'); });
+  $('btnConfirmSave').addEventListener('click', () => {
+    if(!currentDraft) return;
+    const sc = scoreAnswers(currentDraft.answers);
+    const num = $('revNum').value.trim() || '0000';
+    const name = $('revName').value.trim() || ('Öğrenci #' + num);
+    const rec = {
+      id: Date.now() + '-' + Math.random().toString(36).slice(2,6),
+      num, name, answers: currentDraft.answers,
+      score: sc.score, correct: sc.correct, wrong: sc.wrong, blank: sc.blank, net: sc.net,
+      ts: new Date().toISOString()
+    };
+    const existIdx = app.scans.findIndex(x => x.num === num && num !== '0000');
+    if(existIdx >= 0) app.scans[existIdx] = rec; else app.scans.push(rec);
+    saveStore();
+    if(conn && conn.open) conn.send({ t: 'optik_scan', scan: rec });
+    toast(`✅ ${name} kaydedildi (${sc.score} puan)`);
+    currentDraft = null;
+    $('reviewCard').classList.add('hidden');
+  });
+
+  // Fotoğraf yükle / çek fallback
+  $('filePhoto').addEventListener('change', e => {
+    const file = e.target.files?.[0]; if(!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const c = $('workCanvas');
+      const maxDim = 1400;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      const corners = findCornersFromImageData(ctx.getImageData(0, 0, c.width, c.height), c.width, c.height);
+      if(!corners){
+        toast('4 siyah köşe işareti net görünmüyor. Daha düz ve aydınlık çek.', 3800);
+        beep(false);
+        return;
+      }
+      openReview(c, corners);
+    };
+    img.src = URL.createObjectURL(file);
+    e.target.value = '';
+  });
+
+  // Canlı kamera
+  $('btnStartCam').addEventListener('click', async () => {
+    if(stream){
+      stream.getTracks().forEach(t => t.stop()); stream = null;
+      cancelAnimationFrame(rafId);
+      $('btnStartCam').textContent = '🎥 Kamerayı Başlat';
+      $('btnSnap').classList.add('hidden');
+      $('camStatus').textContent = 'Kamera kapatıldı';
+      return;
+    }
+    try{
+      stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment', width:{ ideal:1280 }, height:{ ideal:960 } }, audio:false });
+      $('video').srcObject = stream;
+      await $('video').play();
+      $('btnStartCam').textContent = '⏹ Durdur';
+      $('btnSnap').classList.remove('hidden');
+      loopDetect();
+    }catch(e){
+      toast('Kamera açılamadı. "Fotoğraf Seç" butonunu kullanabilirsin.', 3500);
+    }
+  });
+  let lastCorners = null;
+  function snapCurrentFrame(){
+    const v = $('video'); if(!v.videoWidth) return;
+    const c = $('workCanvas');
+    c.width = v.videoWidth; c.height = v.videoHeight;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(v, 0, 0, c.width, c.height);
+    const corners = findCornersFromImageData(ctx.getImageData(0, 0, c.width, c.height), c.width, c.height);
+    if(!corners){ toast('4 siyah köşe bulunamadı.', 2400); beep(false); return; }
+    openReview(c, corners);
+  }
+  $('btnSnap').addEventListener('click', snapCurrentFrame);
+  function loopDetect(){
+    if(!stream) return;
+    const v = $('video');
+    if(v.videoWidth && !currentDraft){
+      const c = $('workCanvas');
+      const sc = 0.45;
+      c.width = Math.round(v.videoWidth * sc);
+      c.height = Math.round(v.videoHeight * sc);
+      const ctx = c.getContext('2d');
+      ctx.drawImage(v, 0, 0, c.width, c.height);
+      const corners = findCornersFromImageData(ctx.getImageData(0, 0, c.width, c.height), c.width, c.height);
+      $('camGuide').classList.toggle('locked', !!corners);
+      if(corners){
+        lastCorners = corners; autoLockFrames++;
+        $('camStatus').textContent = `Köşeler kilitlendi (${autoLockFrames}/5)…`;
+        if(autoLockFrames >= 5){ autoLockFrames = 0; snapCurrentFrame(); }
+      } else {
+        autoLockFrames = 0;
+        $('camStatus').textContent = '4 siyah köşeyi çerçeveye oturt';
+      }
+    }
+    rafId = requestAnimationFrame(loopDetect);
+  }
+
+  // ══════ RAPOR & ÇELDİRİCİ ANALİZİ ══════
+  function renderReport(){
+    const scans = app.scans;
+    $('kpiCount').textContent = scans.length;
+    if(!scans.length){
+      $('kpiAvg').textContent = '0'; $('kpiMax').textContent = '0'; $('kpiMin').textContent = '0';
+      $('highlightsBox').textContent = '';
+      $('studentList').innerHTML = '<div style="color:var(--muted);font-size:13px">Henüz okutulan kağıt yok.</div>';
+      $('questionAnalysis').innerHTML = '<div style="color:var(--muted);font-size:13px">Veri yok.</div>';
+      return;
+    }
+    const scores = scans.map(s => s.score);
+    const avg = Math.round(scores.reduce((a,b) => a+b, 0) / scores.length);
+    $('kpiAvg').textContent = avg;
+    $('kpiMax').textContent = Math.max(...scores);
+    $('kpiMin').textContent = Math.min(...scores);
+
+    // Öğrenci listesi
+    const sorted = [...scans].sort((a,b) => b.score - a.score);
+    $('studentList').innerHTML = sorted.map((s, idx) => `
+      <div class="stu-item">
+        <div>
+          <b>${idx+1}. ${s.name}</b>
+          <div style="font-size:11px;color:var(--muted)">No: ${s.num} · D:${s.correct} · Y:${s.wrong} · Boş:${s.blank}</div>
+        </div>
+        <div class="stu-score">${s.score}</div>
+      </div>
+    `).join('');
+
+    // Soru bazlı çeldirici analizi
+    const totalQ = app.questions.length || (scans[0]?.answers?.length || 0);
+    const stats = [];
+    for(let i = 0; i < totalQ; i++){
+      const q = app.questions[i] || { type:'mc', q:'', optCount:4, answer:[] };
+      const lbls = labelsForType(q.type, q.optCount);
+      const counts = lbls.map(() => 0);
+      let empty = 0, okCnt = 0;
+      scans.forEach(s => {
+        const pick = s.answers[i] || [];
+        if(!pick.length) empty++;
+        else {
+          pick.forEach(p => { if(p < counts.length) counts[p]++; });
+          const same = pick.length === (q.answer||[]).length && [...pick].sort().every((v,k) => v === [...(q.answer||[])].sort()[k]);
+          if(same) okCnt++;
+        }
+      });
+      const rate = Math.round((okCnt / scans.length) * 100);
+      stats.push({ i, q, lbls, counts, empty, rate });
+    }
+    const best = [...stats].sort((a,b) => b.rate - a.rate)[0];
+    const worst = [...stats].sort((a,b) => a.rate - b.rate)[0];
+    $('highlightsBox').innerHTML = best && worst
+      ? `🟢 <b>En çok doğru yapılan:</b> Soru ${best.i+1} (%${best.rate})<br>🔴 <b>En çok yanlış yapılan:</b> Soru ${worst.i+1} (%${worst.rate})`
+      : '';
+
+    $('questionAnalysis').innerHTML = stats.map(st => {
+      const bars = st.lbls.map((lbl, j) => {
+        const pct = Math.round((st.counts[j] / scans.length) * 100);
+        const isRight = (st.q.answer || []).includes(j);
+        return `<div class="dist-bar-wrap">
+          <span style="min-width:26px;font-weight:800">${lbl}${isRight?'✓':''}</span>
+          <div class="dist-bar-bg"><div class="dist-bar-fill ${isRight?'correct':''}" style="width:${pct}%"></div></div>
+          <span style="min-width:54px;text-align:right;color:var(--muted)">${st.counts[j]} (%${pct})</span>
+        </div>`;
+      }).join('');
+      const empPct = Math.round((st.empty / scans.length) * 100);
+      return `<div class="dist-row">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><b>Soru ${st.i+1}</b><span class="pill ${st.rate>=70?'ok':(st.rate<40?'warn':'')}">%${st.rate} doğru</span></div>
+        ${st.q.q ? `<div style="font-size:12px;color:var(--muted)">${st.q.q}</div>` : ''}
+        ${bars}
+        ${st.empty ? `<div class="dist-bar-wrap"><span style="min-width:26px;font-weight:800">Boş</span><div class="dist-bar-bg"><div class="dist-bar-fill empty" style="width:${empPct}%"></div></div><span style="min-width:54px;text-align:right;color:var(--muted)">${st.empty} (%${empPct})</span></div>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  $('btnExportCsv').addEventListener('click', () => {
+    if(!app.scans.length){ toast('İndirilecek veri yok.'); return; }
+    const rows = [['No','Ad Soyad','Doğru','Yanlış','Boş','Net','Puan']];
+    app.scans.forEach(s => rows.push([s.num, s.name, s.correct, s.wrong, s.blank, s.net ?? s.correct, s.score]));
+    const csv = '\uFEFF' + rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(';')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
+    a.download = 'optik-sonuclar.csv'; a.click();
+  });
+  $('btnClearScans').addEventListener('click', () => {
+    if(!confirm('Okutulan tüm kağıtları silmek istiyor musun?')) return;
+    app.scans = []; saveStore(); renderReport();
+  });
+
+  // Başlatma
+  loadStore();
+  const params = new URLSearchParams(location.search);
+  const urlCode = params.get('code');
+  if(urlCode) connectBoard(urlCode);
+  else if(app.code) $('boardCodeInput').value = app.code;
+})();
+</script>
+</body>
+</html>
