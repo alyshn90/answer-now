@@ -287,16 +287,17 @@
   const NW = 800, NH = 1120;
   function getGridLayout(totalQ){
     const n = Math.max(1, Math.min(60, totalQ || 20));
-    if(n <= 20) return { cols:1, rowsPerCol:20, xStarts:[265], yStart:158, rowStep:44, bubStep:58, bubR:14 };
-    if(n <= 40) return { cols:2, rowsPerCol:20, xStarts:[265, 540], yStart:158, rowStep:44, bubStep:40, bubR:12 };
-    return { cols:3, rowsPerCol:20, xStarts:[248, 432, 616], yStart:158, rowStep:44, bubStep:31, bubR:10 };
+    if(n <= 20) return { cols:1, rowsPerCol:20, xStarts:[270], yStart:158, rowStep:44, bubStep:56, bubR:13 };
+    if(n <= 40) return { cols:2, rowsPerCol:20, xStarts:[265, 535], yStart:158, rowStep:44, bubStep:34, bubR:11 };
+    return { cols:3, rowsPerCol:20, xStarts:[246, 430, 614], yStart:158, rowStep:44, bubStep:26, bubR:9 };
   }
   function getNumGrid(){ return { digits:4, xStart:56, colStep:42, yStart:168, rowStep:24, bubR:9.5 }; }
 
   function labelsForType(type, optCount){
     if(type === 'tf') return ['D', 'Y'];
-    if(type === 'mc') return ['A', 'B', 'C', 'D'].slice(0, Math.max(2, Math.min(4, optCount || 4)));
-    return ['1', '2', '3', '4', '5', '6'].slice(0, Math.max(2, Math.min(6, optCount || 4)));
+    if(type === 'mc') return ['A', 'B', 'C', 'D'];
+    if(type === 'multi') return ['1', '2', '3', '4', '5', '6'];
+    return ['1', '2', '3', '4'];
   }
 
   let app = {

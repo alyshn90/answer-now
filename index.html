@@ -2070,6 +2070,49 @@ body[data-theme="gece"] #layoutBRoot textarea{
   color: #ffffff !important;
 }
 #layoutBRoot .grade-cards .grade-card.active *{ color: #ffffff !important; }
+
+/* === v13 FLAT (SIFIR GÖLGE) + KONU SEÇİMİ NETLİK === */
+*, *::before, *::after{
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+#tab-topic,
+#tab-topic *,
+#layoutBRoot .topic-detail,
+#layoutBRoot .unit-card,
+#layoutBRoot .unit-item,
+#layoutBRoot .sec-item,
+#layoutBRoot .topic-section,
+#layoutBRoot .topic-empty{
+  opacity: 1 !important;
+  filter: none !important;
+}
+#tab-topic,
+#layoutBRoot .topic-detail,
+#layoutBRoot .unit-card,
+#layoutBRoot .topic-empty{
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+#tab-topic label,
+#tab-topic small,
+#tab-topic span,
+#tab-topic p,
+#tab-topic div,
+#tab-topic summary{
+  color: #0f172a !important;
+}
+#tab-topic .grade-card.active,
+#tab-topic .grade-card.active *{
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+#layoutBRoot .lb-sec,
+#layoutBRoot .set-card,
+.topbar{
+  border-color: #cbd5e1 !important;
+}
 </style>
 </head>
 <body data-theme="oyunsu">
@@ -3934,7 +3977,7 @@ function buildStudentAssignment(totalQuestions){
   return assignment;
 }
 function prepareQuizQuestions(list, targetCount, useBonusPool, doShuffle){
-  const src = doShuffle ? shuffle(list) : list.slice();
+  const src = (doShuffle && $('modeSelect')?.value !== 'optik') ? shuffle(list) : list.slice();
   const normal = src.filter(q => !q.bonus), flagged = src.filter(q => q.bonus), quiz = normal.slice(0, targetCount);
   while(quiz.length < targetCount && flagged.length) quiz.push(flagged.shift());
   const b = Math.max(0, num(bonusCountInput.value, 3));
@@ -5414,9 +5457,9 @@ function buildOptikCardSVG(){
   const code = getOptikCode();
   const NW = 800, NH = 1120;
   let layout;
-  if(total <= 20) layout = { cols:1, rowsPerCol:20, xStarts:[265], yStart:158, rowStep:44, bubStep:58, bubR:14 };
-  else if(total <= 40) layout = { cols:2, rowsPerCol:20, xStarts:[265, 540], yStart:158, rowStep:44, bubStep:40, bubR:12 };
-  else layout = { cols:3, rowsPerCol:20, xStarts:[248, 432, 616], yStart:158, rowStep:44, bubStep:31, bubR:10 };
+  if(total <= 20) layout = { cols:1, rowsPerCol:20, xStarts:[270], yStart:158, rowStep:44, bubStep:56, bubR:13 };
+  else if(total <= 40) layout = { cols:2, rowsPerCol:20, xStarts:[265, 535], yStart:158, rowStep:44, bubStep:34, bubR:11 };
+  else layout = { cols:3, rowsPerCol:20, xStarts:[246, 430, 614], yStart:158, rowStep:44, bubStep:26, bubR:9 };
 
   let els = [];
   // 4 kalın siyah köşe işareti (kamera perspektif düzeltmesi için)
@@ -5447,12 +5490,12 @@ function buildOptikCardSVG(){
   els.push(`<text x="121" y="458" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#444">Tam karala: ●</text>`);
   els.push(`<text x="121" y="480" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#666">D–Y: D / Y</text>`);
   els.push(`<text x="121" y="498" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#666">ÇS: A / B / C / D</text>`);
-  els.push(`<text x="121" y="516" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#666">ÇD & Kat: 1 / 2 / 3 / 4</text>`);
+  els.push(`<text x="121" y="516" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#666">ÇD: 1–6 · Kat: 1–4</text>`);
 
   // Soru satırları
   for(let i=0; i<total; i++){
     const t = rowTypes[i];
-    const lbls = t === 'tf' ? ['D','Y'] : (t === 'mc' ? ['A','B','C','D'] : ['1','2','3','4']);
+    const lbls = t === 'tf' ? ['D','Y'] : (t === 'mc' ? ['A','B','C','D'] : (t === 'multi' ? ['1','2','3','4','5','6'] : ['1','2','3','4']));
     const col = Math.floor(i / layout.rowsPerCol);
     const row = i % layout.rowsPerCol;
     const cy = layout.yStart + row * layout.rowStep;
@@ -5471,7 +5514,14 @@ function buildOptikCardSVG(){
 }
 
 function openOptikPrintWindow(){
-  const perPage = Number(state.optik.printPerPage || 2);
+  let perPage = Number(state.optik.printPerPage || 2);
+  const _tot = getOptikRowTypes().length;
+  const _hasMulti = (state.optik.mix?.multi || 0) > 0;
+  if(_tot > 40 && perPage !== 1){
+    perPage = 1; showToast('40+ soru olduğu için otomatik Tam A4 seçildi.', 'ok', 2800);
+  } else if((_tot > 20 || _hasMulti) && perPage === 4){
+    perPage = 2; showToast('Soru sayısı / 6 şıklı çok doğrulu için otomatik A4\'e 2\'li seçildi.', 'ok', 2800);
+  }
   const card = buildOptikCardSVG();
   const cols = perPage === 4 ? 2 : (perPage === 2 ? 2 : 1);
   const rows = perPage === 4 ? 2 : 1;
